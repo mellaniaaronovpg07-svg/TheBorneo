@@ -210,7 +210,6 @@ input, textarea { font-family: var(--font); }
 }
 .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
 .nav-right { display: flex; align-items: center; gap: 16px; }
-/* Theme Toggle */
 .theme-toggle {
   width: 56px; height: 28px; border-radius: 50px;
   background: var(--bg-alt); border: 1px solid var(--card-border);
@@ -465,7 +464,6 @@ input, textarea { font-family: var(--font); }
   font-size: 1rem; color: var(--text-muted); text-align: center;
   max-width: 600px; margin: 0 auto 48px auto; line-height: 1.7;
 }
-/* Scroll Anim */
 .reveal {
   opacity: 0;
   transform: translateY(36px) scale(0.98);
@@ -998,7 +996,6 @@ footer {
 
 
 
-/* Unified Navbar DONATION Button */
 .nav-donation-btn {
     display: inline-flex;
     align-items: center;
@@ -1038,9 +1035,6 @@ footer {
 }
 
 
-/* ============================================
-   UNIFIED FOOTER (LIGHT & DARK MODE)
-   ============================================ */
 .ge-footer {
     background: #e6ebe0;
     color: #424D2C;
@@ -1177,9 +1171,6 @@ footer {
 
 
 
-/* ============================================
-   WHITE (LIGHT) & BLACK (DARK) GLASSMORPHISM
-   ============================================ */
 [data-theme="light"] body {
     background: linear-gradient(160deg, #ffffff 0%, #f6f8fa 50%, #eef2f6 100%) !important;
     background-attachment: fixed !important;
@@ -1189,7 +1180,6 @@ footer {
     background-attachment: fixed !important;
 }
 
-/* White Glassmorphism in Light Mode */
 [data-theme="light"] .navbar,
 [data-theme="light"] .nav-dropdown-menu,
 [data-theme="light"] .mobile-menu,
@@ -1214,7 +1204,6 @@ footer {
     box-shadow: 0 12px 36px rgba(0, 0, 0, 0.06) !important;
 }
 
-/* Black Glassmorphism in Dark Mode */
 [data-theme="dark"] .navbar,
 [data-theme="dark"] .nav-dropdown-menu,
 [data-theme="dark"] .mobile-menu,
@@ -1239,7 +1228,6 @@ footer {
     box-shadow: 0 16px 42px rgba(0, 0, 0, 0.45) !important;
 }
 
-/* Transparent section wrappers so body White/Black background shows cleanly */
 .inovasi-section, .donasi-section, .kontak-section, .game-section,
 .carousel-section, .dampak-section,
 .mascot-section, .section-wrap, .map-section {
@@ -1248,9 +1236,6 @@ footer {
 
 
 
-/* ============================================
-   HUTAN KALIMANTAN INTRO SECTION
-   ============================================ */
 .kalimantan-intro-section {
     position: relative;
     z-index: 2;
@@ -1330,9 +1315,6 @@ footer {
 
 
 
-/* ============================================
-   3D FLIP CARDS FOR PROGRAM UNGGULAN KAMI
-   ============================================ */
 .program-card.flip-card {
     perspective: 1400px;
     background: transparent !important;
@@ -1479,9 +1461,6 @@ footer {
 
 
 
-/* ============================================
-   UNIVERSAL RESPONSIVE DESIGN (MOBILE & TABLET)
-   ============================================ */
 html, body {
     max-width: 100%;
     overflow-x: hidden !important;
@@ -2548,7 +2527,6 @@ document.getElementById('resetBtn').addEventListener('click', resetGame);
 
 
 
-// 3D Flip Card Toggle
 document.querySelectorAll('.flip-card').forEach(card => {
     card.addEventListener('click', function() {
         this.classList.toggle('flipped');
