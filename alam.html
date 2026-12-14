@@ -13,47 +13,49 @@
     <style>
         :root {
             --font: 'Plus Jakarta Sans', sans-serif;
-            --accent: #2ecc71;
-            --accent-glow: rgba(46, 204, 113, 0.35);
+            --accent: #636D4B;
+            --accent-glow: rgba(99, 109, 75, 0.14);
             --transition: 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
         }
 
         [data-theme="dark"] {
-            --bg-primary: #070c08;
-            --bg-secondary: #0d1510;
-            --bg-card: rgba(18, 28, 22, 0.78);
-            --glass-bg-strong: rgba(14, 22, 17, 0.96);
+            --accent: #8B9878;
+            --bg-primary: #050507;
+            --bg-secondary: #0b0c10;
+            --bg-card: rgba(16, 17, 21, 0.72);
+            --glass-bg-strong: rgba(16, 17, 21, 0.92);
             --card-border: rgba(255, 255, 255, 0.1);
-            --card-shadow: rgba(0, 0, 0, 0.55);
-            --nav-bg: rgba(7, 12, 8, 0.85);
-            --text-main: #f0f7f3;
-            --text-primary: #f0f7f3;
-            --text-secondary: #a8b8af;
-            --text-muted: #95a59c;
-            --accent-light: rgba(46, 204, 113, 0.14);
-            --glass-tag: rgba(46, 204, 113, 0.15);
-            --glass-tag-text: #2ecc71;
-            --glass-border: rgba(46, 204, 113, 0.3);
-            --modal-bg: rgba(10, 16, 12, 0.95);
+            --card-shadow: rgba(0, 0, 0, 0.45);
+            --nav-bg: rgba(8, 9, 12, 0.78);
+            --text-main: #f3f4f6;
+            --text-primary: #f3f4f6;
+            --text-secondary: #d1d5db;
+            --text-muted: #9ca3af;
+            --accent-light: rgba(139, 152, 120, 0.16);
+            --glass-tag: rgba(139, 152, 120, 0.16);
+            --glass-tag-text: #C8D0BF;
+            --glass-border: rgba(255, 255, 255, 0.12);
+            --modal-bg: rgba(16, 17, 21, 0.96);
         }
 
         [data-theme="light"] {
-            --bg-primary: #f6faf7;
-            --bg-secondary: #eef5f0;
-            --bg-card: rgba(255, 255, 255, 0.88);
-            --glass-bg-strong: rgba(255, 255, 255, 0.94);
-            --card-border: rgba(46, 204, 113, 0.2);
-            --card-shadow: rgba(0, 40, 20, 0.08);
-            --nav-bg: rgba(255, 255, 255, 0.88);
-            --text-main: #132418;
-            --text-primary: #132418;
-            --text-secondary: #4e6556;
-            --text-muted: #4e6556;
-            --accent-light: rgba(39, 174, 96, 0.12);
-            --glass-tag: rgba(39, 174, 96, 0.12);
-            --glass-tag-text: #1b7a42;
-            --glass-border: rgba(39, 174, 96, 0.25);
-            --modal-bg: rgba(255, 255, 255, 0.98);
+            --accent: #424D2C;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f6f8fa;
+            --bg-card: rgba(255, 255, 255, 0.72);
+            --glass-bg-strong: rgba(255, 255, 255, 0.9);
+            --card-border: rgba(0, 0, 0, 0.08);
+            --card-shadow: rgba(0, 0, 0, 0.06);
+            --nav-bg: rgba(255, 255, 255, 0.78);
+            --text-main: #111827;
+            --text-primary: #111827;
+            --text-secondary: #374151;
+            --text-muted: #4b5563;
+            --accent-light: rgba(99, 109, 75, 0.12);
+            --glass-tag: rgba(99, 109, 75, 0.12);
+            --glass-tag-text: #424D2C;
+            --glass-border: rgba(0, 0, 0, 0.1);
+            --modal-bg: rgba(255, 255, 255, 0.96);
         }
 
         * {
@@ -90,7 +92,7 @@
             height: 100%;
             width: 0%;
             background: linear-gradient(90deg, #2ecc71, #27ae60);
-            box-shadow: 0 0 10px #2ecc71;
+            box-shadow: none;
             transition: width 0.1s linear;
         }
 
@@ -1022,7 +1024,6 @@
         .tip-card:nth-child(3) { transition-delay: 0.26s; }
         .tip-card:nth-child(4) { transition-delay: 0.36s; }
 
-        /* Floating Scroll To Top Button */
         .scroll-top-btn {
             position: fixed;
             bottom: 95px;
@@ -2287,6 +2288,427 @@
     padding: 0 !important;
 }
 
+
+
+.nav-donation-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 16px;
+    border-radius: 50px;
+    background: #424D2C;
+    color: #ffffff !important;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-decoration: none;
+    border: 1px solid rgba(200, 208, 191, 0.25);
+    transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+    white-space: nowrap;
+}
+.nav-donation-btn:hover {
+    background: #636D4B;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(22, 29, 8, 0.22);
+}
+.nav-donation-btn::after {
+    display: none !important;
+}
+[data-theme="dark"] .nav-donation-btn {
+    background: #636D4B;
+    color: #ffffff !important;
+    border-color: rgba(200, 208, 191, 0.22);
+}
+[data-theme="dark"] .nav-donation-btn:hover {
+    background: #8B9878;
+    color: #161D08 !important;
+}
+@media (max-width: 480px) {
+    .nav-donation-btn span { display: none; }
+    .nav-donation-btn { padding: 8px 10px; }
+}
+
+
+/* ============================================
+   UNIFIED FOOTER (LIGHT & DARK MODE)
+   ============================================ */
+.ge-footer {
+    background: #e6ebe0;
+    color: #424D2C;
+    padding: 64px clamp(20px, 5vw, 80px) 32px;
+    border-top: 1px solid rgba(66, 77, 44, 0.16);
+    transition: background 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+}
+[data-theme="dark"] .ge-footer {
+    background: #111706;
+    color: #8B9878;
+    border-top: 1px solid rgba(200, 208, 191, 0.12);
+}
+.ge-footer-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.8fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+.ge-footer-brand h3 {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #293416;
+    margin-bottom: 14px;
+}
+[data-theme="dark"] .ge-footer-brand h3 {
+    color: #C8D0BF;
+}
+.ge-footer-brand h3 i {
+    color: #424D2C;
+}
+[data-theme="dark"] .ge-footer-brand h3 i {
+    color: #8B9878;
+}
+.ge-footer-brand p {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: #424D2C;
+    max-width: 380px;
+    margin-bottom: 20px;
+}
+[data-theme="dark"] .ge-footer-brand p {
+    color: #8B9878;
+}
+.ge-footer-social {
+    display: flex;
+    gap: 12px;
+}
+.ge-footer-social a {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(66, 77, 44, 0.1);
+    color: #293416;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+[data-theme="dark"] .ge-footer-social a {
+    background: rgba(200, 208, 191, 0.1);
+    color: #C8D0BF;
+}
+.ge-footer-social a:hover {
+    background: #424D2C;
+    color: #ffffff;
+    transform: translateY(-3px);
+}
+[data-theme="dark"] .ge-footer-social a:hover {
+    background: #8B9878;
+    color: #161D08;
+}
+.ge-footer-col h4 {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: #161D08;
+    margin-bottom: 16px;
+}
+[data-theme="dark"] .ge-footer-col h4 {
+    color: #C8D0BF;
+}
+.ge-footer-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.ge-footer-col ul a {
+    font-size: 0.88rem;
+    color: #424D2C;
+    text-decoration: none;
+    transition: color 0.25s ease, transform 0.25s ease;
+    display: inline-block;
+}
+[data-theme="dark"] .ge-footer-col ul a {
+    color: #8B9878;
+}
+.ge-footer-col ul a:hover {
+    color: #161D08;
+    transform: translateX(4px);
+}
+[data-theme="dark"] .ge-footer-col ul a:hover {
+    color: #C8D0BF;
+}
+.ge-footer-bottom {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+    padding-top: 24px;
+    border-top: 1px solid rgba(66, 77, 44, 0.14);
+    font-size: 0.84rem;
+    color: #636D4B;
+}
+[data-theme="dark"] .ge-footer-bottom {
+    border-top-color: rgba(200, 208, 191, 0.12);
+    color: #8B9878;
+}
+@media (max-width: 768px) {
+    .ge-footer-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    .ge-footer-brand p { margin: 0 auto 20px; }
+    .ge-footer-social { justify-content: center; }
+}
+
+
+
+[data-theme="light"] body {
+    background: linear-gradient(160deg, #ffffff 0%, #f6f8fa 50%, #eef2f6 100%) !important;
+    background-attachment: fixed !important;
+}
+[data-theme="dark"] body {
+    background: linear-gradient(160deg, #040406 0%, #090a0d 50%, #050507 100%) !important;
+    background-attachment: fixed !important;
+}
+
+[data-theme="light"] .navbar,
+[data-theme="light"] .nav-dropdown-menu,
+[data-theme="light"] .mobile-menu,
+[data-theme="light"] .program-card,
+[data-theme="light"] .donasi-card,
+[data-theme="light"] .kontak-item,
+[data-theme="light"] .kontak-form,
+[data-theme="light"] .carousel-container,
+[data-theme="light"] .dampak-card,
+[data-theme="light"] .combined-card,
+[data-theme="light"] .stat-card,
+[data-theme="light"] .accordion-item,
+[data-theme="light"] .mascot-showcase-box,
+[data-theme="light"] .eco-card,
+[data-theme="light"] .prinsip-card,
+[data-theme="light"] .map-showcase-card,
+[data-theme="light"] .ge-footer {
+    background: rgba(255, 255, 255, 0.72) !important;
+    backdrop-filter: blur(24px) saturate(150%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(150%) !important;
+    border-color: rgba(0, 0, 0, 0.08) !important;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.06) !important;
+}
+
+[data-theme="dark"] .navbar,
+[data-theme="dark"] .nav-dropdown-menu,
+[data-theme="dark"] .mobile-menu,
+[data-theme="dark"] .program-card,
+[data-theme="dark"] .donasi-card,
+[data-theme="dark"] .kontak-item,
+[data-theme="dark"] .kontak-form,
+[data-theme="dark"] .carousel-container,
+[data-theme="dark"] .dampak-card,
+[data-theme="dark"] .combined-card,
+[data-theme="dark"] .stat-card,
+[data-theme="dark"] .accordion-item,
+[data-theme="dark"] .mascot-showcase-box,
+[data-theme="dark"] .eco-card,
+[data-theme="dark"] .prinsip-card,
+[data-theme="dark"] .map-showcase-card,
+[data-theme="dark"] .ge-footer {
+    background: rgba(16, 17, 21, 0.72) !important;
+    backdrop-filter: blur(24px) saturate(140%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(140%) !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+    box-shadow: 0 16px 42px rgba(0, 0, 0, 0.45) !important;
+}
+
+.inovasi-section, .donasi-section, .kontak-section, .game-section,
+.carousel-section, .dampak-section,
+.mascot-section, .section-wrap, .map-section {
+    background: transparent !important;
+}
+
+
+
+.mascot-stage {
+    width: 100%;
+    min-height: 410px;
+    border-radius: 22px;
+    padding: 20px 16px 0;
+    background:
+        radial-gradient(ellipse 70% 55% at 50% 18%, rgba(255, 249, 214, 0.45) 0%, transparent 70%),
+        linear-gradient(180deg, #86ad56 0%, #527932 52%, #284218 100%);
+    border: 1px solid rgba(200, 208, 191, 0.25);
+    box-shadow: inset 0 -24px 40px rgba(15, 28, 8, 0.45), 0 16px 38px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    position: relative;
+}
+.mascot-stage::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 12% 20%, rgba(28, 48, 16, 0.55) 0%, transparent 40%),
+        radial-gradient(circle at 88% 25%, rgba(28, 48, 16, 0.55) 0%, transparent 42%);
+    pointer-events: none;
+}
+.mascot-svg-wrap {
+    width: 100%;
+    max-width: 310px;
+    height: 310px;
+    position: relative;
+    z-index: 2;
+}
+.mascot-speech-bubble {
+    position: relative;
+    z-index: 3;
+    margin-bottom: 8px;
+}
+
+.rex-bee-chaser {
+    position: absolute;
+    top: 18px;
+    right: 12px;
+    z-index: 15;
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.5);
+    transition: opacity 0.25s ease;
+}
+.mascot-svg-wrap.bee-chase .rex-bee-chaser,
+.rex-avatar-wrap.bee-chase .rex-bee-chaser {
+    opacity: 1;
+    animation: beeChaseOrbit 0.85s ease-in-out infinite;
+}
+.mascot-svg-wrap.bee-chase .kawaii-dino-root,
+.rex-avatar-wrap.bee-chase .kawaii-dino-root {
+    animation: beePanicRun 0.22s ease-in-out infinite alternate !important;
+}
+.mascot-svg-wrap.bee-chase .rex-sweat-drop,
+.rex-avatar-wrap.bee-chase .rex-sweat-drop {
+    display: block !important;
+}
+@keyframes beeChaseOrbit {
+    0%   { transform: translate(10px, -6px) rotate(-10deg) scale(1); }
+    25%  { transform: translate(-55px, -18px) rotate(12deg) scale(1.06); }
+    50%  { transform: translate(-85px, 12px) rotate(-8deg) scale(0.95); }
+    75%  { transform: translate(-35px, 24px) rotate(14deg) scale(1.05); }
+    100% { transform: translate(10px, -6px) rotate(-10deg) scale(1); }
+}
+@keyframes beePanicRun {
+    0%   { transform: translate(-4px, 0) rotate(-3deg); }
+    100% { transform: translate(4px, -6px) rotate(3deg); }
+}
+
+
+
+.mascot-stage {
+    width: 100%;
+    min-height: 430px;
+    border-radius: 22px;
+    padding: 58px 16px 12px;
+    background:
+        radial-gradient(ellipse 75% 55% at 50% 18%, rgba(233, 196, 106, 0.24) 0%, transparent 70%),
+        linear-gradient(180deg, #274429 0%, #172b1b 55%, #0d1710 100%);
+    border: 1px solid rgba(167, 201, 87, 0.25);
+    box-shadow: inset 0 -24px 40px rgba(0, 0, 0, 0.45), 0 18px 42px rgba(0, 0, 0, 0.22);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    position: relative;
+    user-select: none;
+}
+.mascot-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 380px;
+    height: 340px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 2;
+    outline: none;
+}
+.mascot-svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.4));
+}
+.speech-bubble {
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%) translateY(6px) scale(0.95);
+    max-width: 310px;
+    width: max-content;
+    background: #f8f6ee;
+    color: #1f2d1e;
+    padding: 10px 16px;
+    border-radius: 16px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.4;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    border: 2px solid #d5dec1;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 10;
+    text-align: center;
+}
+.speech-bubble.visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+}
+.speech-bubble::after {
+    content: "";
+    position: absolute;
+    bottom: -9px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-top: 9px solid #f8f6ee;
+}
+.fx-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: visible;
+    z-index: 12;
+}
+.particle {
+    position: absolute;
+    font-weight: 700;
+    font-size: 16px;
+    pointer-events: none;
+    animation: floatUpParticle 1.1s ease-out forwards;
+}
+@keyframes floatUpParticle {
+    0% { opacity: 0; transform: translateY(8px) scale(0.7); }
+    20% { opacity: 1; transform: translateY(-4px) scale(1.1); }
+    100% { opacity: 0; transform: translateY(-54px) scale(0.9); }
+}
+.bee-chaser {
+    animation: beeHover 0.32s ease-in-out infinite alternate;
+    transform-origin: center;
+}
+@keyframes beeHover {
+    0% { transform: translate(0, 0) rotate(-6deg); }
+    100% { transform: translate(4px, -6px) rotate(6deg); }
+}
+
 </style>
 </head>
 <body>
@@ -2376,6 +2798,12 @@
                 </div>
             </li>
             <li>
+                <a href="dampak.html" class="nav-link ">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Dampak</span>
+                </a>
+            </li>
+            <li>
                 <a href="alam.html" class="nav-link active">
                     <i class="fa-solid fa-mountain-sun"></i>
                     <span>Keindahan Alam</span>
@@ -2383,6 +2811,10 @@
             </li>
         </ul>
         <div class="nav-right">
+            <a href="https://kitabisa.com/" target="_blank" rel="noopener noreferrer" class="nav-donation-btn" title="Donasi sekarang di Kitabisa">
+                <i class="fa-solid fa-hand-holding-heart"></i>
+                <span>DONATION</span>
+            </a>
             <button class="theme-toggle" id="themeToggle" aria-label="Ganti mode gelap atau terang" title="Ganti mode tema">
                 <div class="toggle-knob" id="toggleKnob">
                     <i class="fa-solid fa-sun" id="toggleIcon"></i>
@@ -2421,6 +2853,7 @@
                 <a href="program.html#dampakSection"><i class="fa-solid fa-chart-line"></i> Dampak Lingkungan</a>
             </div>
         </div>
+        <a href="dampak.html"><i class="fa-solid fa-chart-line"></i> Dampak</a>
         <a href="alam.html" class="active"><i class="fa-solid fa-mountain-sun"></i> Keindahan Alam</a>
     </div>
 
@@ -2605,244 +3038,297 @@
             <button class="rex-dock-btn" onclick="triggerDinoExpression('curious')" title="Kepo Rimba">
                 <i class="fa-solid fa-lightbulb"></i> Kepo
             </button>
+            <button class="rex-dock-btn" onclick="triggerDinoExpression('bee')" title="Dikejar Lebah!">
+                <i class="fa-solid fa-bug"></i> Lebah!
+            </button>
             
         </div>
 
-        <div class="rex-avatar-wrap" id="rexAvatarWrap" title="Klik Rexy untuk memunculkan pilihan ekspresi atau seret aku!">
-            <div class="rex-drag-pill"><i class="fa-solid fa-arrows-up-down-left-right"></i> Rexy</div>
-            <div class="rex-float-svg" id="rexFloatSvg">
-                <svg viewBox="0 0 240 240" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg" class="kawaii-dino-svg">
-        <defs>
-            <radialGradient id="blushGlow_float" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#ff7675" stop-opacity="0.85"/>
-                <stop offset="100%" stop-color="#ff7675" stop-opacity="0"/>
-            </radialGradient>
-            <linearGradient id="dinoBodyGrad_float" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#3edb85"/>
-                <stop offset="100%" stop-color="#22b563"/>
-            </linearGradient>
-            <linearGradient id="dinoBellyGrad_float" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#fffef2"/>
-                <stop offset="100%" stop-color="#f5eed2"/>
-            </linearGradient>
-            <filter id="softShadow_float" x="-10%" y="-10%" width="120%" height="120%">
-                <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#05140b" flood-opacity="0.22"/>
-            </filter>
-        </defs>
+        <div class="rex-avatar-wrap" id="rexAvatarWrap" title="Klik untuk membuka ekspresi, atau seret aku!">
+            <div class="rex-drag-pill"><i class="fa-solid fa-arrows-up-down-left-right"></i> DinoScout</div>
+            <svg class="mascot-svg" id="mascot-svg-float" viewBox="-80 0 580 440" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="dinoGreen_f" x1="20%" y1="0%" x2="80%" y2="100%">
+                  <stop offset="0%" stop-color="#88AC49" />
+                  <stop offset="55%" stop-color="#6B8E38" />
+                  <stop offset="100%" stop-color="#4A6824" />
+                </linearGradient>
 
-        <ellipse cx="120" cy="222" rx="55" ry="10" fill="rgba(0,0,0,0.22)" class="kawaii-shadow"/>
+                <linearGradient id="dinoHeadGrad_f" x1="15%" y1="5%" x2="85%" y2="95%">
+                  <stop offset="0%" stop-color="#96B856" />
+                  <stop offset="50%" stop-color="#70943B" />
+                  <stop offset="100%" stop-color="#4F6E27" />
+                </linearGradient>
 
-        <g class="kawaii-dino-root">
-            <g class="kawaii-tail">
-                <path d="M72 168 C42 162 20 180 15 190 C28 200 62 196 78 180 Z" fill="url(#dinoBodyGrad_float)" stroke="#1a8c4c" stroke-width="2.5" stroke-linejoin="round"/>
-                <circle cx="36" cy="180" r="5" fill="#fbc531"/>
-                <circle cx="54" cy="172" r="6.5" fill="#fbc531"/>
-            </g>
+                <linearGradient id="dinoBelly_f" x1="30%" y1="0%" x2="70%" y2="100%">
+                  <stop offset="0%" stop-color="#DCE3B8" />
+                  <stop offset="65%" stop-color="#C5D095" />
+                  <stop offset="100%" stop-color="#A6B472" />
+                </linearGradient>
 
-            <g class="kawaii-body">
-                <ellipse cx="88" cy="210" rx="16" ry="11" fill="#1e8449"/>
-                <circle cx="80" cy="216" r="3" fill="#ffffff"/>
-                <circle cx="88" cy="218" r="3" fill="#ffffff"/>
+                <linearGradient id="bandanaGrad_f" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#665838" />
+                  <stop offset="55%" stop-color="#51452B" />
+                  <stop offset="100%" stop-color="#3C331E" />
+                </linearGradient>
 
-                <path d="M72 135 C70 95 106 95 138 108 C166 120 178 145 174 182 C170 212 126 218 96 210 C80 204 74 175 72 135 Z" fill="url(#dinoBodyGrad_float)" stroke="#1a8c4c" stroke-width="3" filter="url(#softShadow_float)"/>
+                <radialGradient id="eyeIris_f" cx="42%" cy="40%" r="58%">
+                  <stop offset="0%" stop-color="#5A331D" />
+                  <stop offset="60%" stop-color="#361C0E" />
+                  <stop offset="100%" stop-color="#1E0E06" />
+                </radialGradient>
 
-                <path d="M106 126 C124 130 152 144 148 182 C145 204 125 210 108 204 C96 194 94 165 106 126 Z" fill="url(#dinoBellyGrad_float)"/>
-                <path d="M112 154 Q124 158 136 153" stroke="#e0d5aa" stroke-width="2" stroke-linecap="round" fill="none"/>
-                <path d="M110 172 Q122 176 134 170" stroke="#e0d5aa" stroke-width="2" stroke-linecap="round" fill="none"/>
+                <linearGradient id="mossGrad_f" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#7EA63C" />
+                  <stop offset="100%" stop-color="#46661D" />
+                </linearGradient>
 
-                <circle cx="71" cy="122" r="6" fill="#fbc531"/>
-                <circle cx="67" cy="138" r="6.5" fill="#fbc531"/>
-                <circle cx="66" cy="155" r="6.5" fill="#fbc531"/>
+                <clipPath id="eyeSocketClip_f">
+                  <ellipse cx="204" cy="133" rx="22" ry="24" />
+                </clipPath>
+              </defs>
 
-                <g class="kawaii-foot-front">
-                    <ellipse cx="126" cy="214" rx="20" ry="12" fill="#22b563" stroke="#1a8c4c" stroke-width="2.5"/>
-                    <circle cx="116" cy="222" r="3.5" fill="#ffffff"/>
-                    <circle cx="126" cy="224" r="3.5" fill="#ffffff"/>
-                    <circle cx="136" cy="222" r="3.5" fill="#ffffff"/>
+              <g id="moss-ground_f">
+                <ellipse cx="205" cy="396" rx="135" ry="24" fill="#0B140C" opacity="0.55" />
+                <path d="M78,386 C75,365 112,352 205,352 C298,352 335,365 332,386 C329,405 275,412 205,412 C135,412 81,405 78,386 Z" fill="url(#mossGrad_f)" stroke="#2E4213" stroke-width="2.5" />
+                <path d="M98,383 C110,368 152,364 205,364 C258,364 300,368 312,383 C296,395 256,400 205,400 C154,400 114,395 98,383 Z" fill="#6F9433" opacity="0.65" />
+
+                <ellipse id="dino-shadow_f" cx="202" cy="376" rx="68" ry="13" fill="#1E300D" opacity="0.55" />
+
+                <g stroke="#2B3E11" stroke-width="1.5" fill="#6C9332">
+                  <path d="M118,370 C100,355 86,338 78,318 C92,324 106,342 120,366 Z" />
+                  <path d="M110,374 C90,368 72,360 58,348 C74,348 92,357 112,370 Z" />
+                  <path d="M126,368 C118,348 112,330 112,310 C122,324 127,344 129,366 Z" />
                 </g>
 
-                <g class="kawaii-arm">
-                    <path d="M136 148 C150 148 162 154 158 162 C154 168 142 165 132 158 Z" fill="#22b563" stroke="#1a8c4c" stroke-width="2.5" stroke-linecap="round"/>
-                    <circle cx="157" cy="160" r="2" fill="#ffffff"/>
-                    <circle cx="154" cy="164" r="2" fill="#ffffff"/>
-                </g>
-            </g>
-
-            <g class="kawaii-head">
-                <path d="M96 78 C96 42 136 36 178 44 C210 50 220 74 212 104 C202 126 168 128 145 125 C120 122 96 112 96 78 Z" fill="url(#dinoBodyGrad_float)" stroke="#1a8c4c" stroke-width="3" filter="url(#softShadow_float)"/>
-
-                <circle cx="204" cy="74" r="2.5" fill="#1a8c4c"/>
-                <circle cx="110" cy="45" r="5.5" fill="#fbc531"/>
-                <circle cx="128" cy="38" r="6" fill="#fbc531"/>
-
-                <ellipse cx="145" cy="98" rx="12" ry="7" fill="url(#blushGlow_float)" class="kawaii-blush"/>
-
-                <g class="kawaii-eye">
-                    <ellipse cx="152" cy="72" rx="14" ry="16" fill="#1a252f"/>
-                    <ellipse cx="152" cy="74" rx="12" ry="14" fill="#0f171e"/>
-                    <circle cx="147" cy="66" r="6" fill="#ffffff"/>
-                    <circle cx="158" cy="78" r="3" fill="#ffffff"/>
-                    <circle cx="150" cy="82" r="1.8" fill="#ffffff"/>
-                    <path d="M140 60 Q152 54 165 62" stroke="#1a8c4c" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                <g stroke="#2B3E11" stroke-width="1.5" fill="#6C9332">
+                  <path d="M286,370 C304,354 318,338 326,320 C312,326 298,344 284,366 Z" />
+                  <path d="M294,375 C314,369 332,361 344,350 C328,350 310,358 292,371 Z" />
                 </g>
 
-                <g class="kawaii-eye-happy">
-                    <path d="M140 76 Q152 62 164 76" stroke="#1a252f" stroke-width="4" stroke-linecap="round" fill="none"/>
-                    <path d="M142 74 Q152 60 162 74" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+                <path d="M135,388 Q131,375 126,372 M138,388 Q140,374 144,370 M265,388 Q269,375 274,372 M262,388 Q260,376 256,371" stroke="#364E15" stroke-width="2" stroke-linecap="round" fill="none" />
+                <ellipse cx="155" cy="393" rx="6" ry="3.5" fill="#8BB347" stroke="#2D4112" stroke-width="1.2" transform="rotate(-18 155 393)" />
+                <ellipse cx="242" cy="394" rx="6" ry="3.5" fill="#8BB347" stroke="#2D4112" stroke-width="1.2" transform="rotate(15 242 394)" />
+              </g>
+
+              <g id="dino-rig_f">
+                <g id="dino-tail_f">
+                  <path d="M262,315 Q272,306 278,315" fill="#A6BE5B" stroke="#2C3D14" stroke-width="2" />
+                  <path d="M284,302 Q295,292 301,303" fill="#A6BE5B" stroke="#2C3D14" stroke-width="2" />
+                  <path d="M306,282 Q318,273 321,284" fill="#A6BE5B" stroke="#2C3D14" stroke-width="2" />
+                  <path d="M322,255 Q334,249 334,261" fill="#A6BE5B" stroke="#2C3D14" stroke-width="2" />
+
+                  <path d="M236,286 C268,292 306,274 326,228 C331,216 339,218 338,232 C336,276 308,328 242,336 Z"
+                        fill="url(#dinoGreen_f)" stroke="#2C3D14" stroke-width="3" stroke-linejoin="round" />
+
+                  <ellipse cx="282" cy="306" rx="9" ry="6" fill="#466320" opacity="0.72" transform="rotate(-22 282 306)" />
+                  <ellipse cx="305" cy="290" rx="7" ry="5" fill="#466320" opacity="0.72" transform="rotate(-35 305 290)" />
+                  <ellipse cx="322" cy="264" rx="5.5" ry="4" fill="#466320" opacity="0.65" transform="rotate(-55 322 264)" />
                 </g>
 
-                <g class="kawaii-eye-sleepy">
-                    <path d="M140 70 Q152 82 164 70" stroke="#1a252f" stroke-width="4" stroke-linecap="round" fill="none"/>
+                <g id="dino-leg-back_f">
+                  <path d="M150,315 C140,335 144,358 148,368 L134,373 C128,376 132,382 142,382 L176,382 C182,382 184,375 178,370 L175,365 C177,348 180,332 178,315 Z"
+                        fill="#5B7C2D" stroke="#2C3D14" stroke-width="3" stroke-linejoin="round" />
+                  <path d="M134,379 Q127,382 132,385 Q138,385 140,381 Z" fill="#DFCBA8" stroke="#2C3D14" stroke-width="1.6" />
+                  <path d="M148,381 Q143,385 148,387 Q154,386 155,381 Z" fill="#DFCBA8" stroke="#2C3D14" stroke-width="1.6" />
+                  <path d="M164,381 Q160,385 166,386 Q171,385 171,380 Z" fill="#DFCBA8" stroke="#2C3D14" stroke-width="1.6" />
                 </g>
 
-                <g class="kawaii-mouth">
-                    <path class="mouth-smile" d="M165 96 Q182 108 198 94" fill="none" stroke="#1a8c4c" stroke-width="3" stroke-linecap="round"/>
-                    <path class="mouth-tongue" d="M176 101 Q184 108 190 98" fill="#ff7675" stroke="#e84118" stroke-width="1.5"/>
+                <g id="dino-arm-left_f">
+                  <path d="M152,238 C134,238 118,229 112,217 C109,211 114,207 119,212 L121,214 C121,207 126,206 128,213 L130,217 C134,212 139,215 135,221 C141,226 148,227 156,227 Z"
+                        fill="#6F943B" stroke="#2C3D14" stroke-width="2.8" stroke-linejoin="round" />
                 </g>
-            </g>
-        </g>
-    </svg>
-            </div>
+
+                <g id="dino-body_f">
+                  <path d="M242,244 Q252,240 250,252" fill="#A6BE5B" stroke="#2C3D14" stroke-width="2" />
+                  <path d="M249,264 Q260,262 256,274" fill="#A6BE5B" stroke="#2C3D14" stroke-width="2" />
+
+                  <path d="M150,215 C135,250 132,300 156,332 C178,354 226,352 246,326 C262,304 260,252 240,215 Z"
+                        fill="url(#dinoGreen_f)" stroke="#2C3D14" stroke-width="3" stroke-linejoin="round" />
+
+                  <path d="M148,238 C138,274 144,322 174,337 C196,346 212,332 212,300 C212,268 198,242 184,230 Z"
+                        fill="url(#dinoBelly_f)" />
+
+                  <circle cx="164" cy="272" r="4" fill="#8AA257" opacity="0.55" />
+                  <circle cx="179" cy="292" r="5" fill="#8AA257" opacity="0.5" />
+                  <circle cx="162" cy="306" r="3.5" fill="#8AA257" opacity="0.55" />
+                  <circle cx="192" cy="316" r="4" fill="#8AA257" opacity="0.45" />
+                  <ellipse cx="232" cy="285" rx="8" ry="6" fill="#466320" opacity="0.7" />
+                  <ellipse cx="242" cy="306" rx="6" ry="5" fill="#466320" opacity="0.65" />
+
+                  <g id="bentol-body_f" opacity="0">
+                    <ellipse cx="176" cy="284" rx="10" ry="7.5" fill="#EF6461" stroke="#A62B28" stroke-width="1.8" />
+                    <ellipse cx="173" cy="282" rx="3.5" ry="2" fill="#FFABA9" opacity="0.85" />
+                    <ellipse cx="198" cy="318" rx="8.5" ry="6.5" fill="#EF6461" stroke="#A62B28" stroke-width="1.8" />
+                    <ellipse cx="196" cy="316" rx="3" ry="1.8" fill="#FFABA9" opacity="0.85" />
+                    <path d="M162,277 Q157,282 162,287 M189,278 Q194,283 189,288" fill="none" stroke="#FF8A80" stroke-width="1.8" stroke-linecap="round" />
+                  </g>
+                </g>
+
+                <g id="dino-leg-front_f">
+                  <path d="M204,312 C196,332 198,356 202,368 L190,374 C185,377 188,383 198,383 L232,383 C239,383 241,376 235,370 L230,364 C236,346 242,328 234,308 Z"
+                        fill="url(#dinoGreen_f)" stroke="#2C3D14" stroke-width="3" stroke-linejoin="round" />
+                  <ellipse cx="218" cy="332" rx="7" ry="5.5" fill="#466320" opacity="0.7" />
+                  <ellipse cx="210" cy="346" rx="4.5" ry="3.5" fill="#466320" opacity="0.65" />
+                  <path d="M190,380 Q183,383 188,386 Q194,386 196,382 Z" fill="#DFCBA8" stroke="#2C3D14" stroke-width="1.6" />
+                  <path d="M205,382 Q200,386 206,388 Q211,387 212,382 Z" fill="#DFCBA8" stroke="#2C3D14" stroke-width="1.6" />
+                  <path d="M221,381 Q217,386 223,387 Q228,386 228,381 Z" fill="#DFCBA8" stroke="#2C3D14" stroke-width="1.6" />
+                </g>
+
+                <g id="dino-bandana_f">
+                  <g id="bandana-ties_f">
+                    <path d="M244,212 C258,204 274,202 280,210 C272,216 258,219 246,218 Z"
+                          fill="#5D4F31" stroke="#2A2212" stroke-width="2.2" stroke-linejoin="round" />
+                    <path d="M246,217 C262,218 275,226 277,234 C266,232 254,227 244,221 Z"
+                          fill="#4A3E26" stroke="#2A2212" stroke-width="2.2" stroke-linejoin="round" />
+                  </g>
+                  <path d="M144,205 C166,218 214,220 244,210 C248,214 247,221 240,225 C215,244 190,264 172,268 C164,258 148,236 140,218 C138,212 140,207 144,205 Z"
+                        fill="url(#bandanaGrad_f)" stroke="#2A2212" stroke-width="2.8" stroke-linejoin="round" />
+                  <path d="M150,214 Q188,230 236,217" fill="none" stroke="#362C19" stroke-width="1.8" opacity="0.7" />
+                  <ellipse cx="244" cy="215" rx="6.5" ry="5.5" fill="#6B5C3A" stroke="#2A2212" stroke-width="2.2" />
+
+                  <g transform="translate(160, 226) scale(0.75)" fill="#F3EFE2">
+                    <path d="M14,2 C20,1 26,4 28,7 C23,7 19,6 16,8 C17,12 15,18 11,23 L13,29 L9,28 L7,24 C4,22 4,15 8,10 C9,7 10,4 14,2 Z" />
+                    <path d="M14,2 C10,0 5,2 2,6 C6,5 10,5 13,6 Z" />
+                  </g>
+
+                  <!-- White Leaf Icon -->
+                  <g transform="translate(186, 228) scale(0.72)" fill="#F3EFE2">
+                    <path d="M16,2 C9,4 3,12 4,22 C13,22 21,15 20,5 C19,3 17,2 16,2 Z" />
+                    <path d="M6,20 L16,7" stroke="#51452B" stroke-width="1.8" stroke-linecap="round" />
+                  </g>
+                </g>
+
+                <!-- Right Arm (foreground, waves & gestures!) -->
+                <g id="dino-arm-right_f">
+                  <path d="M235,244 C252,246 266,238 273,224 C275,218 270,215 266,220 L264,222 C264,215 258,214 256,221 L254,225 C250,220 245,223 249,229 C244,234 238,235 231,235 Z"
+                        fill="#789D41" stroke="#2C3D14" stroke-width="2.8" stroke-linejoin="round" />
+                </g>
+
+                <!-- Head Group (tracks cursor!) -->
+                <g id="dino-head_f">
+                  <!-- Top head & neck dorsal bumps -->
+                  <path d="M174,80 Q181,69 189,79" fill="#A6BE5B" stroke="#2C3D14" stroke-width="2.2" />
+                  <path d="M202,75 Q211,65 218,77" fill="#A6BE5B" stroke="#2C3D14" stroke-width="2.2" />
+                  <path d="M227,89 Q238,83 240,95" fill="#A6BE5B" stroke="#2C3D14" stroke-width="2.2" />
+                  <path d="M242,113 Q253,110 252,122" fill="#A6BE5B" stroke="#2C3D14" stroke-width="2.2" />
+
+                  <!-- Head Base Silhouette -->
+                  <path d="M160,92
+                           C186,70 228,74 246,104
+                           C258,125 255,164 238,188
+                           C218,215 170,222 132,212
+                           C104,205 94,186 101,168
+                           C90,156 91,134 109,122
+                           C124,111 142,104 160,92 Z"
+                        fill="url(#dinoHeadGrad_f)" stroke="#2C3D14" stroke-width="3.2" stroke-linejoin="round" />
+
+                  <!-- Creamy Under-Jaw / Chin -->
+                  <path d="M104,174 C124,186 156,188 188,178 C204,172 222,168 232,182 C214,208 170,218 132,208 C110,202 99,188 104,174 Z"
+                        fill="url(#dinoBelly_f)" />
+
+                  <!-- Snout & Brow Mottled Scales -->
+                  <ellipse cx="148" cy="115" rx="10" ry="6" fill="#4C6B23" opacity="0.6" transform="rotate(-18 148 115)" />
+                  <ellipse cx="168" cy="96" rx="8" ry="5" fill="#4C6B23" opacity="0.6" transform="rotate(-10 168 96)" />
+                  <ellipse cx="122" cy="134" rx="7" ry="4.5" fill="#4C6B23" opacity="0.55" transform="rotate(-22 122 134)" />
+                  <circle cx="195" cy="89" r="5" fill="#4C6B23" opacity="0.55" />
+                  <circle cx="234" cy="150" r="5.5" fill="#4C6B23" opacity="0.5" />
+                  <circle cx="222" cy="164" r="4" fill="#4C6B23" opacity="0.45" />
+
+                  <!-- Nostrils -->
+                  <ellipse cx="111" cy="144" rx="3" ry="4" fill="#283A10" transform="rotate(-15 111 144)" />
+                  <ellipse cx="124" cy="148" rx="2.5" ry="3.4" fill="#283A10" transform="rotate(-10 124 148)" />
+
+                  <!-- Rosy Cheek Blush (fades in when happy/petted) -->
+                  <ellipse id="dino-blush_f" cx="206" cy="166" rx="13" ry="7" fill="#F28482" opacity="0" />
+
+                  <!-- Head Bentol-Bentol (Bee Sting Bumps) -->
+                  <g id="bentol-head_f" opacity="0">
+                    <ellipse cx="132" cy="122" rx="10" ry="7" fill="#EF6461" stroke="#A62B28" stroke-width="1.8" transform="rotate(-18 132 122)" />
+                    <ellipse cx="130" cy="120" rx="3.5" ry="2" fill="#FFABA9" opacity="0.85" transform="rotate(-18 130 120)" />
+                    <ellipse cx="215" cy="164" rx="11" ry="8" fill="#EF6461" stroke="#A62B28" stroke-width="1.8" />
+                    <ellipse cx="212" cy="161" rx="4" ry="2.2" fill="#FFABA9" opacity="0.85" />
+                    <ellipse cx="166" cy="196" rx="9" ry="6.5" fill="#EF6461" stroke="#A62B28" stroke-width="1.8" />
+                    <ellipse cx="164" cy="194" rx="3" ry="1.8" fill="#FFABA9" opacity="0.85" />
+                    <!-- Itchy squiggle lines -->
+                    <path d="M230,154 Q236,160 230,166 M120,111 Q125,105 131,109" fill="none" stroke="#FF8A80" stroke-width="2" stroke-linecap="round" />
+                  </g>
+
+                  <!-- Panic Sweat Drops -->
+                  <g id="sweat-drops_f" opacity="0">
+                    <path d="M248,108 C254,116 255,123 248,125 C241,123 242,116 248,108 Z" fill="#8FE3FF" stroke="#1E4D6B" stroke-width="1.6" />
+                    <path d="M158,86 C162,92 163,97 158,99 C153,97 154,92 158,86 Z" fill="#8FE3FF" stroke="#1E4D6B" stroke-width="1.6" />
+                  </g>
+
+                  <!-- Mouth States -->
+                  <g id="dino-mouth_f">
+                    <!-- Default Friendly Smile -->
+                    <path id="mouth-smile_f" d="M100,168 C126,184 166,184 196,162" fill="none" stroke="#24330F" stroke-width="3.2" stroke-linecap="round" />
+                    <path id="mouth-dimple_f" d="M192,158 Q199,161 198,167" fill="none" stroke="#24330F" stroke-width="2.4" stroke-linecap="round" />
+
+                    <!-- Open Talking / Happy Mouth (hidden by default) -->
+                    <path id="mouth-open_f" d="M114,170 C138,182 172,180 194,163 C186,191 142,196 114,170 Z"
+                          fill="#5B2323" stroke="#24330F" stroke-width="2.8" stroke-linejoin="round" opacity="0" />
+                    <path id="mouth-tongue_f" d="M142,184 Q158,176 174,182 Q160,190 142,184 Z"
+                          fill="#E07A7A" opacity="0" />
+
+                    <!-- Surprised "O" Mouth (hidden by default) -->
+                    <ellipse id="mouth-o_f" cx="146" cy="176" rx="8" ry="10" fill="#5B2323" stroke="#24330F" stroke-width="2.6" opacity="0" />
+
+                    <!-- Panicked Wavy Screaming Mouth (for Bee Chase) -->
+                    <path id="mouth-panic_f" d="M118,174 Q134,165 150,174 Q166,183 182,169 C178,192 132,197 118,174 Z"
+                          fill="#5B2323" stroke="#24330F" stroke-width="2.8" stroke-linejoin="round" opacity="0" />
+                  </g>
+
+                  <!-- Brow Ridge -->
+                  <path d="M178,108 C192,98 214,100 226,114" fill="none" stroke="#364E15" stroke-width="4" stroke-linecap="round" />
+
+                  <!-- Eye Socket & Tracking Pupil -->
+                  <g id="dino-eye_f">
+                    <!-- Warm Sclera -->
+                    <ellipse cx="204" cy="133" rx="22" ry="24" fill="#FBF8EF" stroke="#24160D" stroke-width="3" />
+
+                    <!-- Clipped Moving Iris + Pupil -->
+                    <g clip-path="url(#eyeSocketClip_f)">
+                      <g id="dino-pupil_f">
+                        <circle cx="203" cy="134" r="15.5" fill="url(#eyeIris_f)" />
+                        <circle cx="203" cy="134" r="8.5" fill="#160904" />
+                        <!-- Crisp Catchlights -->
+                        <circle cx="196" cy="126" r="4.8" fill="#FFFFFF" />
+                        <circle cx="210" cy="142" r="2.2" fill="#FFFFFF" opacity="0.85" />
+                      </g>
+
+                      <!-- Top Eyelid (animates for blink / sleep) -->
+                      <rect id="eyelid-top_f" x="178" y="80" width="54" height="0" fill="#6F943B" stroke="#2C3D14" stroke-width="2.5" />
+                    </g>
+
+                    <!-- Happy Squint Arc (shown on celebrate / pet) -->
+                    <path id="eye-happy_f" d="M184,136 Q204,116 224,136" fill="none" stroke="#24160D" stroke-width="4.2" stroke-linecap="round" opacity="0" />
+
+                    <!-- Sleep Closed Eye Arc -->
+                    <path id="eye-sleep_f" d="M184,135 Q204,149 224,135" fill="none" stroke="#24160D" stroke-width="3.6" stroke-linecap="round" opacity="0" />
+                  </g>
+                </g>
+              </g>
+
+              <!-- Chasing Bee (visible during Bee Chase state) -->
+              <g id="chasing-bee_f" opacity="0">
+                <!-- Fluttering Wings -->
+                <ellipse id="bee-wing-l_f" cx="-4" cy="-12" rx="9" ry="6" fill="#E8F7FF" stroke="#4D6B7A" stroke-width="1.4" opacity="0.85" transform="rotate(-25 -4 -12)" />
+                <ellipse id="bee-wing-r_f" cx="5" cy="-13" rx="8" ry="5.5" fill="#E8F7FF" stroke="#4D6B7A" stroke-width="1.4" opacity="0.85" transform="rotate(20 5 -13)" />
+                <!-- Stinger -->
+                <path d="M14,2 L21,4 L14,6 Z" fill="#2B1D0E" />
+                <!-- Body -->
+                <ellipse cx="0" cy="0" rx="14" ry="10" fill="#F9C74F" stroke="#2B1D0E" stroke-width="2.2" />
+                <!-- Stripes -->
+                <path d="M-3,-9.5 Q-1,0 -3,9.5 M4,-9 Q6,0 4,9" fill="none" stroke="#2B1D0E" stroke-width="3.2" />
+                <!-- Angry Bee Eye & Brow -->
+                <circle cx="-8" cy="-1" r="2.2" fill="#1A1108" />
+                <path d="M-11,-5 L-5,-3" stroke="#2B1D0E" stroke-width="1.8" stroke-linecap="round" />
+              </g>
+            </svg>
         </div>
     </div>
-
-    <button class="scroll-top-btn" id="scrollTopBtn" aria-label="Kembali ke atas">
-        <i class="fa-solid fa-arrow-up"></i>
-    </button>
-
-    <section class="mascot-section" id="maskotRexy">
-        <div class="mascot-showcase-box reveal">
-            <div class="mascot-stage">
-                <div class="mascot-speech-bubble" id="mascotBubble" title="Klik aku untuk mendengar cerita Rexy!">
-                    "Halo sahabat hijau! Aku Rexy, penjaga rimba Borneo! Dekatkan kursor padaku atau pilih ekspresiku di samping!"
-                </div>
-
-                <div class="mascot-svg-wrap" id="mascotSvgWrap" title="Klik atau usap Rexy untuk membelainya!">
-                    <div class="mascot-particles" id="mascotParticles"></div>
-
-                    <div class="roar-waves" id="roarWaves">
-                        <span></span><span></span><span></span>
-                    </div>
-
-                    <svg viewBox="0 0 240 240" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg" class="kawaii-dino-svg" id="rexySvg">
-                        <defs>
-                            <radialGradient id="blushGlow" cx="50%" cy="50%" r="50%">
-                                <stop offset="0%" stop-color="#ff7675" stop-opacity="0.95"/>
-                                <stop offset="60%" stop-color="#ff7675" stop-opacity="0.45"/>
-                                <stop offset="100%" stop-color="#ff7675" stop-opacity="0"/>
-                            </radialGradient>
-                            <linearGradient id="dinoBodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#4ade80"/>
-                                <stop offset="65%" stop-color="#22c55e"/>
-                                <stop offset="100%" stop-color="#16a34a"/>
-                            </linearGradient>
-                            <linearGradient id="dinoBellyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                                <stop offset="0%" stop-color="#fffef0"/>
-                                <stop offset="100%" stop-color="#fef08a"/>
-                            </linearGradient>
-                            <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
-                                <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#05140b" flood-opacity="0.25"/>
-                            </filter>
-                        </defs>
-
-                        <ellipse cx="120" cy="222" rx="58" ry="11" fill="rgba(0,0,0,0.22)" class="kawaii-shadow"/>
-
-                        <g class="kawaii-dino-root" id="rexyRoot">
-                            <g class="kawaii-tail" id="rexyTail">
-                                <path d="M72 168 C40 162 18 180 14 190 C28 200 62 196 78 180 Z" fill="url(#dinoBodyGrad)" stroke="#15803d" stroke-width="2.5" stroke-linejoin="round"/>
-                                <circle cx="34" cy="180" r="5" fill="#facc15"/>
-                                <circle cx="52" cy="172" r="6.5" fill="#facc15"/>
-                            </g>
-
-                            <g class="kawaii-body" id="rexyBody">
-                                <ellipse cx="88" cy="210" rx="16" ry="11" fill="#15803d"/>
-                                <circle cx="80" cy="216" r="3" fill="#ffffff"/>
-                                <circle cx="88" cy="218" r="3" fill="#ffffff"/>
-
-                                <path d="M72 135 C70 95 106 95 138 108 C166 120 178 145 174 182 C170 212 126 218 96 210 C80 204 74 175 72 135 Z" fill="url(#dinoBodyGrad)" stroke="#15803d" stroke-width="3" filter="url(#softShadow)"/>
-
-                                <path d="M106 126 C124 130 152 144 148 182 C145 204 125 210 108 204 C96 194 94 165 106 126 Z" fill="url(#dinoBellyGrad)"/>
-                                <path d="M112 154 Q124 158 136 153" stroke="#ca8a04" stroke-width="2" stroke-linecap="round" fill="none"/>
-                                <path d="M110 172 Q122 176 134 170" stroke="#ca8a04" stroke-width="2" stroke-linecap="round" fill="none"/>
-
-                                <circle cx="71" cy="122" r="6" fill="#facc15"/>
-                                <circle cx="67" cy="138" r="6.5" fill="#facc15"/>
-                                <circle cx="66" cy="155" r="6.5" fill="#facc15"/>
-
-                                <g class="kawaii-foot-front">
-                                    <ellipse cx="126" cy="214" rx="20" ry="12" fill="#22c55e" stroke="#15803d" stroke-width="2.5"/>
-                                    <circle cx="116" cy="222" r="3.5" fill="#ffffff"/>
-                                    <circle cx="126" cy="224" r="3.5" fill="#ffffff"/>
-                                    <circle cx="136" cy="222" r="3.5" fill="#ffffff"/>
-                                </g>
-
-                                <g class="kawaii-arm" id="rexyArm">
-                                    <path d="M136 148 C150 148 164 154 160 163 C156 169 143 165 132 158 Z" fill="#22c55e" stroke="#15803d" stroke-width="2.5" stroke-linecap="round"/>
-                                    <circle cx="158" cy="161" r="2" fill="#ffffff"/>
-                                    <circle cx="155" cy="165" r="2" fill="#ffffff"/>
-                                </g>
-                            </g>
-
-                            <g class="kawaii-head-group" id="rexyHeadGroup">
-                                <path d="M96 78 C96 40 136 34 178 42 C210 48 220 74 212 104 C202 126 168 128 145 125 C120 122 96 112 96 78 Z" fill="url(#dinoBodyGrad)" stroke="#15803d" stroke-width="3" filter="url(#softShadow)"/>
-
-                                <circle cx="204" cy="74" r="2.5" fill="#15803d"/>
-                                <circle cx="110" cy="44" r="5.5" fill="#facc15"/>
-                                <circle cx="128" cy="36" r="6" fill="#facc15"/>
-                                <circle cx="148" cy="34" r="5" fill="#facc15"/>
-
-                                <g id="rexyBlushGroup">
-                                    <ellipse cx="146" cy="98" rx="13" ry="7.5" fill="url(#blushGlow)" class="kawaii-blush"/>
-                                    <ellipse cx="198" cy="95" rx="8" ry="5" fill="url(#blushGlow)" class="kawaii-blush-small"/>
-                                </g>
-
-                                <g class="kawaii-eyes-container" id="rexyEyes">
-                                    <g class="eye-mode eye-normal" id="rexyEyeNormal">
-                                        <ellipse cx="153" cy="72" rx="14" ry="16" fill="#0f172a"/>
-                                        <g id="rexyPupilWrap" style="transition: transform 0.1s ease-out;">
-                                            <ellipse cx="153" cy="73" rx="11" ry="13" fill="#1e293b"/>
-                                            <circle cx="148" cy="66" r="5.5" fill="#ffffff"/>
-                                            <circle cx="158" cy="77" r="3" fill="#ffffff"/>
-                                            <circle cx="150" cy="81" r="1.8" fill="#ffffff"/>
-                                        </g>
-                                        <path d="M141 58 Q153 52 165 60" stroke="#15803d" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-                                    </g>
-
-                                    <g class="eye-mode eye-happy" id="rexyEyeHappy" style="display:none;">
-                                        <path d="M140 76 Q153 60 166 76" stroke="#0f172a" stroke-width="4.5" stroke-linecap="round" fill="none"/>
-                                        <path d="M143 74 Q153 58 163 74" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" fill="none"/>
-                                    </g>
-
-                                    <g class="eye-mode eye-sleepy" id="rexyEyeSleepy" style="display:none;">
-                                        <path d="M140 70 Q153 82 166 70" stroke="#0f172a" stroke-width="4" stroke-linecap="round" fill="none"/>
-                                    </g>
-
-                                    <g class="eye-mode eye-love" id="rexyEyeLove" style="display:none;">
-                                        <path d="M146 72 C146 66 150 63 154 67 C158 63 162 66 162 72 C162 78 154 84 154 84 C154 84 146 78 146 72 Z" fill="#ff4757" stroke="#e84118" stroke-width="1.8"/>
-                                    </g>
-                                </g>
-
-                                <g class="kawaii-mouth-container" id="rexyMouth">
-                                    <g class="mouth-mode mouth-smile" id="rexyMouthSmile">
-                                        <path d="M166 96 Q182 108 198 94" fill="none" stroke="#15803d" stroke-width="3" stroke-linecap="round"/>
-                                        <path d="M176 101 Q184 108 190 98" fill="#ff7675" stroke="#e84118" stroke-width="1.5"/>
-                                    </g>
-
-                                    <g class="mouth-mode mouth-roar" id="rexyMouthRoar" style="display:none;">
-                                        <path d="M165 92 Q182 84 200 92 Q196 114 182 116 Q166 114 165 92 Z" fill="#991b1b" stroke="#15803d" stroke-width="2.5"/>
-                                        <path d="M174 105 Q182 99 190 105 Q182 116 174 105 Z" fill="#ff7675"/>
-                                        <polygon points="172,92 176,98 180,92" fill="#ffffff"/>
-                                        <polygon points="185,92 189,98 193,92" fill="#ffffff"/>
-                                    </g>
-
-                                    <g class="mouth-mode mouth-sleepy" id="rexyMouthSleepy" style="display:none;">
-                                        <ellipse cx="182" cy="100" rx="9" ry="10" fill="#991b1b" stroke="#15803d" stroke-width="2"/>
-                                    </g>
-                                </g>
-                            </g>
-                        </g>
-                    </svg>
-                </div>
             </div>
 
             <div class="mascot-details">
@@ -2879,6 +3365,10 @@
                     <button class="btn-expression" onclick="triggerDinoExpression('love')">
                         <i class="fa-solid fa-heart"></i>
                         <span>Sayang &amp; Manja</span>
+                    </button>
+                    <button class="btn-expression" onclick="triggerDinoExpression('bee')">
+                        <i class="fa-solid fa-bug"></i>
+                        <span>Dikejar Lebah!</span>
                     </button>
                 </div>
 
@@ -3008,8 +3498,7 @@
                 <div>
                     <div class="map-detail-photo">
                         <img id="mapCardImg" src="https://lh3.googleusercontent.com/d/1JeriAfOgqzmw25io2YMjblliF2um5bqO" alt="Destinasi Preview">
-                        <span class="map-detail-badge" id="mapCardBadge">Ikhtisar Seluruh Destinasi</span>
-                    </div>
+                        </div>
 
                     <h3 class="map-detail-title" id="mapCardTitle">Kepulauan Rimba Kalimantan (Borneo)</h3>
                     <div class="map-detail-region" id="mapCardRegion">
@@ -3071,47 +3560,42 @@
         </div>
     </section>
 
-    <footer class="footer">
-        <div class="footer-grid">
-            <div class="footer-col">
-                <a href="index.html" class="nav-brand" style="margin-bottom: 16px;">
-                    <div class="brand-icon"><i class="fa-solid fa-leaf"></i></div>
-                    <div class="brand-text">Green<span>Earth</span></div>
-                </a>
-                <p>
-                    Gerakan restorasi dan konservasi ekosistem hutan hujan tropis, gambut, dan keanekaragaman hayati Kalimantan untuk masa depan bumi.
-                </p>
-            </div>
-            <div class="footer-col">
-                <h4>Navigasi</h4>
-                <ul class="footer-links">
-                    <li><a href="index.html">Beranda</a></li>
-                    <li><a href="program.html">Program Restorasi</a></li>
-                    <li><a href="alam.html">Keindahan Alam</a></li>
-                    <li><a href="index.html#donasi">Donasi Pohon</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h4>Destinasi</h4>
-                <ul class="footer-links">
-                    <li><a href="#peta-destinasi" onclick="switchMapDest('tanjungputing')">Tanjung Puting</a></li>
-                    <li><a href="#peta-destinasi" onclick="switchMapDest('benuapatra')">Pantai Benua Patra</a></li>
-                    <li><a href="#peta-destinasi" onclick="switchMapDest('labuancermin')">Danau Labuan Cermin</a></li>
-                    <li><a href="#peta-destinasi" onclick="switchMapDest('melawai')">Pantai Melawai</a></li>
-                    <li><a href="#peta-destinasi" onclick="switchMapDest('gunungkelam')">Gunung Kelam</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h4>Hubungi Kami</h4>
-                <p>Sekretariat Konservasi Borneo<br>Balikpapan &amp; Palangka Raya, Indonesia</p>
-                <p>Email: salam@greenearth.id</p>
+    <footer class="ge-footer">
+    <div class="ge-footer-grid">
+        <div class="ge-footer-brand">
+            <h3><i class="fa-solid fa-leaf"></i> GreenEarth</h3>
+            <p>Organisasi pelestarian yang berdedikasi untuk menjaga hutan tropis dan keanekaragaman hayati Kalimantan melalui konservasi, edukasi, dan aksi kolektif.</p>
+            <div class="ge-footer-social">
+                <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
             </div>
         </div>
-        <div class="footer-bottom">
-            <span>&copy; 2026 Green Earth Kalimantan. Hak Cipta Dilindungi.</span>
-            <span>Dedikasi untuk Kelestarian Paru-Paru Dunia.</span>
+        <div class="ge-footer-col">
+            <h4>Navigasi</h4>
+            <ul>
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="program.html">Program</a></li>
+                <li><a href="alam.html">Keindahan Alam</a></li>
+                <li><a href="https://kitabisa.com/" target="_blank" rel="noopener noreferrer">Donasi</a></li>
+                <li><a href="index.html#kontak">Kontak</a></li>
+            </ul>
         </div>
-    </footer>
+        <div class="ge-footer-col">
+            <h4>Program</h4>
+            <ul>
+                <li><a href="program.html#carouselSection">Camera Trap</a></li>
+                <li><a href="program.html#carouselSection">Reboisasi</a></li>
+                <li><a href="program.html#carouselSection">Restorasi Gambut</a></li>
+                <li><a href="program.html#dampakSection">Dampak Lingkungan</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="ge-footer-bottom">
+        &copy; 2026 GreenEarth. Semua hak dilindungi. Dibuat untuk Bumi.
+    </div>
+</footer>
 
     <div class="wonder-modal" id="wonderModal" onclick="closeWonderModal(event)">
         <div class="wonder-modal-box">
@@ -3680,18 +4164,31 @@
         const mouthSleepy = document.getElementById('rexyMouthSleepy');
 
         function setEyeMode(mode) {
-            [eyeNormal, eyeHappy, eyeSleepy, eyeLove].forEach(el => { if (el) el.style.display = 'none'; });
-            if (mode === 'happy' && eyeHappy) eyeHappy.style.display = 'block';
-            else if (mode === 'sleepy' && eyeSleepy) eyeSleepy.style.display = 'block';
-            else if (mode === 'love' && eyeLove) eyeLove.style.display = 'block';
-            else if (eyeNormal) eyeNormal.style.display = 'block';
+            document.querySelectorAll('.kawaii-eye-group, .kawaii-eye-happy, .kawaii-eye-sleepy, .kawaii-eye-surprised').forEach(el => {
+                el.style.display = 'none';
+            });
+            if (mode === 'happy') {
+                document.querySelectorAll('.kawaii-eye-happy').forEach(el => { el.style.display = 'block'; });
+            } else if (mode === 'sleepy') {
+                document.querySelectorAll('.kawaii-eye-sleepy').forEach(el => { el.style.display = 'block'; });
+            } else if (mode === 'surprised') {
+                document.querySelectorAll('.kawaii-eye-surprised').forEach(el => { el.style.display = 'block'; });
+            } else {
+                document.querySelectorAll('.kawaii-eye-group').forEach(el => { el.style.display = 'block'; });
+            }
         }
 
         function setMouthMode(mode) {
-            [mouthSmile, mouthRoar, mouthSleepy].forEach(el => { if (el) el.style.display = 'none'; });
-            if (mode === 'roar' && mouthRoar) mouthRoar.style.display = 'block';
-            else if (mode === 'sleepy' && mouthSleepy) mouthSleepy.style.display = 'block';
-            else if (mouthSmile) mouthSmile.style.display = 'block';
+            document.querySelectorAll('#mouthSmile, #mouthSmile_float, #mouthRoar, #mouthRoar_float, #mouthSleepy, #mouthSleepy_float').forEach(el => {
+                el.style.display = 'none';
+            });
+            if (mode === 'roar') {
+                document.querySelectorAll('#mouthRoar, #mouthRoar_float').forEach(el => { el.style.display = 'block'; });
+            } else if (mode === 'sleepy') {
+                document.querySelectorAll('#mouthSleepy, #mouthSleepy_float').forEach(el => { el.style.display = 'block'; });
+            } else {
+                document.querySelectorAll('#mouthSmile, #mouthSmile_float').forEach(el => { el.style.display = 'block'; });
+            }
         }
 
         let targetPupilX = 0, targetPupilY = 0, currentPupilX = 0, currentPupilY = 0;
@@ -3771,10 +4268,30 @@
             osc.stop(now + 0.38);
         }
 
+        
+        function playBeeBuzz() {
+            const ctx = getAudioCtx();
+            if (!ctx) return;
+            const now = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(195, now);
+            osc.frequency.linearRampToValueAtTime(245, now + 0.15);
+            osc.frequency.linearRampToValueAtTime(185, now + 0.35);
+            osc.frequency.linearRampToValueAtTime(260, now + 0.55);
+            gain.gain.setValueAtTime(0.08, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.6);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.62);
+        }
+
         window.triggerDinoExpression = function(type) {
             const animTargets = [mascotSvgWrap, rexFloatSvg].filter(Boolean);
             animTargets.forEach(function(el) {
-                el.classList.remove('roaring', 'happy', 'dancing', 'sleepy', 'curious', 'love');
+                el.classList.remove('roaring', 'happy', 'dancing', 'sleepy', 'curious', 'love', 'bee-chase');
             });
             if (roarWaves) roarWaves.classList.remove('active');
 
@@ -3784,7 +4301,18 @@
 
             let speechText = '';
 
-            if (type === 'roar') {
+            if (type === 'bee') {
+                animTargets.forEach(el => el.classList.add('bee-chase'));
+                setEyeMode('surprised');
+                setMouthMode('roar');
+                try { playBeeBuzz(); } catch(e) {}
+                speechText = '"Aaaa!! Tolong! Ada lebah hutan mengejarku! Bzzz!!"';
+                setTimeout(function() {
+                    animTargets.forEach(el => el.classList.remove('bee-chase'));
+                    setEyeMode('normal');
+                    setMouthMode('smile');
+                }, 2200);
+            } else if (type === 'roar') {
                 animTargets.forEach(el => el.classList.add('roaring'));
                 if (roarWaves) roarWaves.classList.add('active');
                 setEyeMode('normal');
@@ -4313,5 +4841,821 @@
     });
 
 </script>
+<div style="display:none;" aria-hidden="true">
+    <button class="state-btn" data-state="idle"></button>
+    <button class="state-btn" data-state="wave"></button>
+    <button class="state-btn" data-state="celebrate"></button>
+    <button class="state-btn" data-state="think"></button>
+    <button class="state-btn" data-state="surprised"></button>
+    <button class="state-btn" data-state="bee"></button>
+    <button class="state-btn" data-state="sleep"></button>
+</div>
+
+<script>
+// === DINOSCOUT CONTROLLER (FROM MASCOT.HTML) ===
+(function() {
+    
+    (() => {
+      // Elements
+      const svg = document.getElementById("mascot-svg");
+      const rig = document.getElementById("dino-rig");
+      const head = document.getElementById("dino-head");
+      const body = document.getElementById("dino-body");
+      const tail = document.getElementById("dino-tail");
+      const legBack = document.getElementById("dino-leg-back");
+      const legFront = document.getElementById("dino-leg-front");
+      const armLeft = document.getElementById("dino-arm-left");
+      const armRight = document.getElementById("dino-arm-right");
+      const bandanaTies = document.getElementById("bandana-ties");
+      const pupil = document.getElementById("dino-pupil");
+      const eyelidTop = document.getElementById("eyelid-top");
+      const eyeHappy = document.getElementById("eye-happy");
+      const eyeSleep = document.getElementById("eye-sleep");
+      const blush = document.getElementById("dino-blush");
+      const shadow = document.getElementById("dino-shadow");
+
+      const mouthSmile = document.getElementById("mouth-smile");
+      const mouthDimple = document.getElementById("mouth-dimple");
+      const mouthOpen = document.getElementById("mouth-open");
+      const mouthTongue = document.getElementById("mouth-tongue");
+      const mouthO = document.getElementById("mouth-o");
+      const mouthPanic = document.getElementById("mouth-panic");
+
+      const bentolHead = document.getElementById("bentol-head");
+      const bentolBody = document.getElementById("bentol-body");
+      const sweatDrops = document.getElementById("sweat-drops");
+      const chasingBee = document.getElementById("chasing-bee");
+      const beeWingL = document.getElementById("bee-wing-l");
+      const beeWingR = document.getElementById("bee-wing-r");
+
+      const wrapper = document.getElementById("mascot-wrapper");
+      const fxLayer = document.getElementById("fx-layer");
+      const speechBubble = document.getElementById("speech-bubble");
+      const speechText = document.getElementById("speech-text");
+      const telemetryText = document.getElementById("telemetry-text");
+      const stateButtons = document.querySelectorAll(".state-btn");
+
+      const optVoice = document.getElementById("opt-voice");
+      const optTracking = document.getElementById("opt-tracking");
+      const optAutoSleep = document.getElementById("opt-autosleep");
+      const optReduced = document.getElementById("opt-reduced");
+
+      // Respect system reduced motion
+      const mediaReduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+      if (mediaReduced.matches) {
+        optReduced.checked = true;
+      }
+
+      // Mascot State Machine
+      const state = {
+        current: "idle",
+        stateTimer: 0,
+        lastInteraction: performance.now(),
+        pointerX: 0,
+        pointerY: 0,
+        targetGazeX: 0,
+        targetGazeY: 0,
+        // Spring values
+        gazeX: 0,
+        gazeY: 0,
+        gazeVx: 0,
+        gazeVy: 0,
+        headRot: 0,
+        headRotV: 0,
+        jumpY: 0,
+        jumpV: 0,
+        runX: 0,
+        runVx: 175,
+        runDir: 1,
+        // Blink & talk
+        nextBlink: performance.now() + 2600,
+        blinkProgress: 0,
+        isBlinking: false,
+        isSpeaking: false,
+        talkPhase: 0,
+        isHovering: false,
+        blushAlpha: 0,
+        lastZzz: 0,
+      };
+
+      const phrases = [
+        "Rawr! Welcome to the forest! ",
+        "Check out my hornbill scout bandana!",
+        "Hehe, clicking me tickles!",
+        "I track your cursor with spring physics!",
+        "Ready to guide your website visitors!"
+      ];
+      let phraseIdx = 0;
+
+      // Populate ambient fireflies
+      const firefliesEl = document.getElementById("fireflies");
+      for (let i = 0; i < 14; i++) {
+        const dot = document.createElement("span");
+        dot.className = "firefly";
+        dot.style.left = `${10 + Math.random() * 80}%`;
+        dot.style.top = `${12 + Math.random() * 72}%`;
+        dot.style.setProperty("--dur", `${5 + Math.random() * 5}s`);
+        dot.style.setProperty("--delay", `${Math.random() * 5}s`);
+        dot.style.setProperty("--dx", `${(Math.random() - 0.5) * 60}px`);
+        dot.style.setProperty("--dy", `${-20 - Math.random() * 50}px`);
+        firefliesEl.appendChild(dot);
+      }
+
+      function spawnParticle(text, color = "#e9c46a", originX = 165, originY = 120) {
+        if (optReduced.checked) return;
+        const el = document.createElement("span");
+        el.className = "fx-particle";
+        el.textContent = text;
+        el.style.left = `${originX + (Math.random() - 0.5) * 70}px`;
+        el.style.top = `${originY + (Math.random() - 0.5) * 30}px`;
+        el.style.color = color;
+        el.style.fontSize = `${16 + Math.random() * 8}px`;
+        el.style.setProperty("--tx", `${(Math.random() - 0.5) * 70}px`);
+        el.style.setProperty("--ty", `${-55 - Math.random() * 45}px`);
+        el.style.setProperty("--rot", `${(Math.random() - 0.5) * 35}deg`);
+        fxLayer.appendChild(el);
+        setTimeout(() => el.remove(), 1300);
+      }
+
+      let audioCtx = null;
+      let audioUnlocked = false;
+
+      function ensureAudio() {
+        if (!optVoice.checked) return null;
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return null;
+          audioCtx = new Ctx();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume().catch(() => {});
+        }
+        audioUnlocked = true;
+        return audioCtx;
+      }
+
+      window.addEventListener("pointerdown", ensureAudio, { once: true, passive: true });
+
+      function playDinoSound(kind) {
+        if (!optVoice.checked || !audioUnlocked) return;
+        const ctx = ensureAudio();
+        if (!ctx) return;
+
+        const now = ctx.currentTime;
+        const gain = ctx.createGain();
+        gain.connect(ctx.destination);
+
+        if (kind === "wave" || kind === "poke" || kind === "rawr") {
+          // Cute textured baby-dino "RAWRR!" growl
+          const dur = 0.44;
+          const osc1 = ctx.createOscillator();
+          const osc2 = ctx.createOscillator();
+          const growlLfo = ctx.createOscillator();
+          const growlGain = ctx.createGain();
+          const filter = ctx.createBiquadFilter();
+
+          osc1.type = "sawtooth";
+          osc1.frequency.setValueAtTime(185, now);
+          osc1.frequency.exponentialRampToValueAtTime(265, now + 0.12);
+          osc1.frequency.exponentialRampToValueAtTime(125, now + dur);
+
+          osc2.type = "triangle";
+          osc2.frequency.setValueAtTime(92, now);
+          osc2.frequency.exponentialRampToValueAtTime(132, now + 0.12);
+          osc2.frequency.exponentialRampToValueAtTime(64, now + dur);
+
+          growlLfo.type = "sine";
+          growlLfo.frequency.setValueAtTime(34, now);
+          growlGain.gain.setValueAtTime(26, now);
+          growlLfo.connect(growlGain);
+          growlGain.connect(osc1.frequency);
+
+          filter.type = "lowpass";
+          filter.Q.setValueAtTime(3.2, now);
+          filter.frequency.setValueAtTime(650, now);
+          filter.frequency.exponentialRampToValueAtTime(1750, now + 0.14);
+          filter.frequency.exponentialRampToValueAtTime(520, now + dur);
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(0.18, now + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.14, now + 0.24);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+          osc1.connect(filter);
+          osc2.connect(filter);
+          filter.connect(gain);
+
+          osc1.start(now);
+          osc2.start(now);
+          growlLfo.start(now);
+          osc1.stop(now + dur + 0.02);
+          osc2.stop(now + dur + 0.02);
+          growlLfo.stop(now + dur + 0.02);
+        } else if (kind === "celebrate") {
+          [440, 554, 659].forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freq, now + idx * 0.07);
+            g.gain.setValueAtTime(0.001, now + idx * 0.07);
+            g.gain.exponentialRampToValueAtTime(0.12, now + idx * 0.07 + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.07 + 0.16);
+            osc.connect(g);
+            g.connect(ctx.destination);
+            osc.start(now + idx * 0.07);
+            osc.stop(now + idx * 0.07 + 0.17);
+          });
+        } else if (kind === "surprised") {
+          const osc = ctx.createOscillator();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(290, now);
+          osc.frequency.exponentialRampToValueAtTime(720, now + 0.14);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(0.14, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          osc.connect(gain);
+          osc.start(now);
+          osc.stop(now + 0.19);
+        } else if (kind === "think") {
+          const osc = ctx.createOscillator();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(320, now);
+          osc.frequency.linearRampToValueAtTime(390, now + 0.22);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(0.09, now + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.connect(gain);
+          osc.start(now);
+          osc.stop(now + 0.26);
+        } else if (kind === "bee") {
+          // Cartoon bee buzz + ouch chirp
+          const buzz = ctx.createOscillator();
+          buzz.type = "sawtooth";
+          buzz.frequency.setValueAtTime(145, now);
+          buzz.frequency.linearRampToValueAtTime(175, now + 0.25);
+          buzz.frequency.linearRampToValueAtTime(135, now + 0.55);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(0.07, now + 0.05);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.6);
+          buzz.connect(gain);
+          buzz.start(now);
+          buzz.stop(now + 0.62);
+
+          const ouch = ctx.createOscillator();
+          const og = ctx.createGain();
+          ouch.type = "triangle";
+          ouch.frequency.setValueAtTime(640, now + 0.18);
+          ouch.frequency.exponentialRampToValueAtTime(330, now + 0.42);
+          og.gain.setValueAtTime(0.001, now + 0.18);
+          og.gain.exponentialRampToValueAtTime(0.13, now + 0.21);
+          og.gain.exponentialRampToValueAtTime(0.001, now + 0.44);
+          ouch.connect(og);
+          og.connect(ctx.destination);
+          ouch.start(now + 0.18);
+          ouch.stop(now + 0.45);
+        }
+      }
+
+      function speakVoice(message) {
+        if (!optVoice.checked || !("speechSynthesis" in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const clean = message.replace(/[\u{1F300}-\u{1FAFF}]/gu, "").trim();
+          if (!clean) return;
+          const utter = new SpeechSynthesisUtterance(clean);
+          utter.pitch = 1.48;
+          utter.rate = 1.08;
+          utter.volume = 0.85;
+          window.speechSynthesis.speak(utter);
+        } catch (_) {}
+      }
+
+      let typeTimer = null;
+      let hideSpeechTimer = null;
+
+      function speak(message, durationMs = 3600, withVoice = true) {
+        clearInterval(typeTimer);
+        clearTimeout(hideSpeechTimer);
+
+        speechText.textContent = "";
+        speechBubble.classList.add("visible");
+        state.isSpeaking = true;
+
+        if (withVoice && audioUnlocked) {
+          speakVoice(message);
+        }
+
+        let i = 0;
+        const chars = Array.from(message);
+        typeTimer = setInterval(() => {
+          speechText.textContent += chars[i];
+          i++;
+          if (i >= chars.length) {
+            clearInterval(typeTimer);
+            state.isSpeaking = false;
+          }
+        }, 32);
+
+        hideSpeechTimer = setTimeout(() => {
+          speechBubble.classList.remove("visible");
+        }, durationMs + chars.length * 32);
+      }
+
+      function setState(nextState, autoRevertMs = 0) {
+        state.current = nextState;
+        state.stateTimer = performance.now();
+        state.lastInteraction = performance.now();
+
+        stateButtons.forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.state === nextState);
+        });
+
+        if (nextState === "celebrate") {
+          state.jumpV = -12;
+          playDinoSound("celebrate");
+          for (let i = 0; i < 6; i++) {
+            setTimeout(() => {
+              spawnParticle(i % 2 === 0 ? '<i class="fa-solid fa-leaf"></i>' : '<i class="fa-solid fa-sparkles"></i>', "#a7c957", 160, 130);
+            }, i * 90);
+          }
+        } else if (nextState === "surprised") {
+          state.jumpV = -7;
+          playDinoSound("surprised");
+          spawnParticle("!", "#e9c46a", 210, 80);
+        } else if (nextState === "wave") {
+          playDinoSound("wave");
+          spawnParticle('<i class="fa-solid fa-hand"></i>', "#e9c46a", 240, 170);
+        } else if (nextState === "think") {
+          playDinoSound("think");
+        } else if (nextState === "bee") {
+          state.jumpV = -8;
+          playDinoSound("bee");
+          spawnParticle('<i class="fa-solid fa-bug"></i>', "#f9c74f", 240, 100);
+          spawnParticle('<i class="fa-solid fa-droplet"></i>', "#8fe3ff", 140, 105);
+        }
+
+        if (autoRevertMs > 0) {
+          setTimeout(() => {
+            if (state.current === nextState) {
+              setState("idle");
+            }
+          }, autoRevertMs);
+        }
+      }
+
+      // Pointer tracking relative to SVG center
+      function updatePointer(clientX, clientY) {
+        state.lastInteraction = performance.now();
+        if (state.current === "sleep") {
+          setState("idle");
+        }
+        const rect = svg.getBoundingClientRect();
+        const cx = rect.left + rect.width * 0.48;
+        const cy = rect.top + rect.height * 0.34;
+        const dx = (clientX - cx) / Math.max(window.innerWidth * 0.35, 220);
+        const dy = (clientY - cy) / Math.max(window.innerHeight * 0.35, 220);
+        state.targetGazeX = Math.max(-1, Math.min(1, dx));
+        state.targetGazeY = Math.max(-1, Math.min(1, dy));
+      }
+
+      window.addEventListener("pointermove", (e) => {
+        updatePointer(e.clientX, e.clientY);
+      }, { passive: true });
+
+      // Direct Mascot Interactions
+      wrapper.addEventListener("pointerenter", () => {
+        state.isHovering = true;
+        state.lastInteraction = performance.now();
+        if (state.current === "idle") {
+          spawnParticle("", "#a7c957", 170, 95);
+        }
+      });
+
+      wrapper.addEventListener("pointerleave", () => {
+        state.isHovering = false;
+      });
+
+      function triggerPoke() {
+        state.lastInteraction = performance.now();
+        state.jumpV = -9.5;
+        state.blushAlpha = 0.75;
+        playDinoSound("rawr");
+        const msg = phrases[phraseIdx % phrases.length];
+        phraseIdx++;
+        speak(msg);
+        setState("celebrate", 1800);
+      }
+
+      wrapper.addEventListener("click", triggerPoke);
+      wrapper.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          triggerPoke();
+        }
+      });
+
+      // State buttons
+      stateButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.dataset.state;
+          setState(target);
+          if (target === "wave") speak("Hello there, explorer! ");
+          if (target === "celebrate") speak("Woohoo! Mission accomplished! ");
+          if (target === "think") speak("Hmm... let me think about that...");
+          if (target === "surprised") speak("Whoa! Didn't see you there!");
+          if (target === "bee") speak("Aaaah! A bee! Itchy bentol-bentol! ");
+          if (target === "sleep") speechBubble.classList.remove("visible");
+        });
+      });
+
+      // Talk Form & Presets
+      document.getElementById("talk-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const input = document.getElementById("talk-input");
+        const val = input.value.trim();
+        if (!val) return;
+        setState("wave", 2200);
+        speak(val);
+        input.value = "";
+      });
+
+      document.querySelectorAll(".chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          const msg = chip.dataset.say;
+          const st = chip.dataset.state || "idle";
+          setState(st, st === "idle" ? 0 : 2400);
+          speak(msg);
+        });
+      });
+
+      document.getElementById("random-react-btn").addEventListener("click", () => {
+        const states = ["wave", "celebrate", "think", "surprised"];
+        const pick = states[Math.floor(Math.random() * states.length)];
+        setState(pick, 2200);
+        speak(phrases[Math.floor(Math.random() * phrases.length)]);
+      });
+
+      // Corner Widget Demo
+      const cornerWidget = document.getElementById("corner-widget");
+      const toggleWidgetBtn = document.getElementById("toggle-widget-btn");
+      const widgetLauncher = document.getElementById("widget-launcher");
+      const widgetPopover = document.getElementById("widget-popover");
+      const widgetMsg = document.getElementById("widget-msg");
+
+      toggleWidgetBtn.addEventListener("click", () => {
+        const isOpen = cornerWidget.classList.toggle("open");
+        toggleWidgetBtn.classList.toggle("active", isOpen);
+        if (isOpen) {
+          widgetPopover.style.display = "block";
+        }
+      });
+
+      widgetLauncher.addEventListener("click", () => {
+        const visible = widgetPopover.style.display === "block";
+        widgetPopover.style.display = visible ? "none" : "block";
+        setState("wave", 1500);
+      });
+
+      document.querySelectorAll("[data-widget-action]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const act = btn.dataset.widgetAction;
+          if (act === "greet") {
+            widgetMsg.textContent = "Rawr! Welcome! Ask me anything about this page.";
+            setState("wave", 1800);
+            speak("Widget says hello! ");
+          } else if (act === "celebrate") {
+            widgetMsg.textContent = "Yay! High-five from your corner mascot!";
+            setState("celebrate", 1800);
+            speak("High five! ");
+          } else if (act === "sleep") {
+            widgetMsg.textContent = "Zzz... Taking a quick forest nap.";
+            setState("sleep");
+          }
+        });
+      });
+
+      // Animation Loop with Spring Physics & Visibility Pause
+      let lastTime = performance.now();
+
+      function tick(now) {
+        requestAnimationFrame(tick);
+        if (document.hidden) {
+          lastTime = now;
+          return;
+        }
+
+        const dt = Math.min((now - lastTime) / 1000, 0.05);
+        lastTime = now;
+        const t = now / 1000;
+
+        // Auto-sleep check
+        if (optAutoSleep.checked && state.current === "idle" && now - state.lastInteraction > 20000) {
+          setState("sleep");
+        }
+
+        // Reduced motion mode
+        const reduced = optReduced.checked;
+
+        // Determine target gaze based on state
+        let tx = optTracking.checked ? state.targetGazeX : 0;
+        let ty = optTracking.checked ? state.targetGazeY : 0;
+
+        // Bee Chase running & orbit physics
+        let beeX = 285;
+        let beeY = 120;
+        if (state.current === "bee" && !reduced) {
+          state.runX += state.runVx * dt;
+          if (state.runX > 115) {
+            state.runX = 115;
+            state.runVx = -Math.abs(state.runVx);
+          } else if (state.runX < -115) {
+            state.runX = -115;
+            state.runVx = Math.abs(state.runVx);
+          }
+          // Dino faces left naturally (runDir = 1), flips right (runDir = -1) when moving right
+          state.runDir = state.runVx > 0 ? -1 : 1;
+
+          // Bee chases right behind the dino!
+          const chaseOffset = state.runDir * 92;
+          beeX = 200 + state.runX + chaseOffset + Math.sin(t * 9) * 18;
+          beeY = 138 + Math.sin(t * 11) * 34;
+
+          // Look back toward the bee!
+          tx = -0.85;
+          ty = Math.max(-1, Math.min(1, (beeY - 135) / 60));
+
+          chasingBee.setAttribute("opacity", "1");
+          const beeFlip = state.runDir === -1 ? -1 : 1;
+          chasingBee.setAttribute("transform", `translate(${beeX.toFixed(1)}, ${beeY.toFixed(1)}) scale(${beeFlip}, 1) rotate(${(Math.sin(t * 16) * 12).toFixed(1)})`);
+          const wingBeat = Math.sin(t * 52) * 30;
+          beeWingL.setAttribute("transform", `rotate(${(-25 + wingBeat).toFixed(1)} -4 -12)`);
+          beeWingR.setAttribute("transform", `rotate(${(20 - wingBeat).toFixed(1)} 5 -13)`);
+        } else {
+          // Smoothly return to center & default facing
+          state.runX += (0 - state.runX) * Math.min(1, dt * 8);
+          if (Math.abs(state.runX) < 0.5) state.runX = 0;
+          state.runDir = 1;
+          chasingBee.setAttribute("opacity", "0");
+        }
+
+        if (state.current === "think") {
+          tx = 0.65;
+          ty = -0.65;
+        } else if (state.current === "sleep") {
+          tx = 0;
+          ty = 0.3;
+        }
+
+        // Spring physics for gaze
+        const stiffness = 140;
+        const damping = 16;
+        const ax = (tx - state.gazeX) * stiffness - state.gazeVx * damping;
+        const ay = (ty - state.gazeY) * stiffness - state.gazeVy * damping;
+        state.gazeVx += ax * dt;
+        state.gazeVy += ay * dt;
+        state.gazeX += state.gazeVx * dt;
+        state.gazeY += state.gazeVy * dt;
+
+        // Jump spring physics
+        if (state.jumpY !== 0 || state.jumpV !== 0) {
+          const gravity = 46;
+          state.jumpV += gravity * dt * 18;
+          state.jumpY += state.jumpV * dt * 18;
+          if (state.jumpY >= 0) {
+            state.jumpY = 0;
+            state.jumpV = 0;
+          }
+        }
+
+        // Natural Blinking
+        if (!state.isBlinking && now >= state.nextBlink && state.current !== "sleep" && state.current !== "celebrate") {
+          state.isBlinking = true;
+          state.blinkProgress = 0;
+        }
+        let lidHeight = 0;
+        if (state.isBlinking) {
+          state.blinkProgress += dt * 7.5;
+          if (state.blinkProgress >= 1) {
+            state.isBlinking = false;
+            state.nextBlink = now + 2200 + Math.random() * 3200;
+          } else {
+            const b = Math.sin(state.blinkProgress * Math.PI);
+            lidHeight = b * 54;
+          }
+        }
+
+        // Blush fade
+        const targetBlush = (state.isHovering || state.current === "celebrate") ? 0.65 : 0;
+        state.blushAlpha += (targetBlush - state.blushAlpha) * Math.min(1, dt * 6);
+        blush.setAttribute("opacity", state.blushAlpha.toFixed(2));
+
+        // Breathing & Idle motion
+        const breath = reduced ? 0 : Math.sin(t * 2.2) * 2.4;
+        const tailWag = reduced ? 0 : Math.sin(t * (state.current === "celebrate" ? 8 : state.current === "bee" ? 14 : 2.6)) * (state.current === "sleep" ? 2 : 6.5);
+        const bandanaFlutter = reduced ? 0 : Math.sin(t * 3.8) * 3.5;
+        const panicShakeX = (state.current === "bee" && !reduced) ? Math.sin(t * 26) * 5.5 : 0;
+        const panicHopY = (state.current === "bee" && !reduced) ? -Math.abs(Math.sin(t * 10)) * 9 : 0;
+
+        // Head rotation
+        let targetHeadRot = state.gazeX * 7;
+        if (state.current === "think") targetHeadRot = 8;
+        if (state.current === "sleep") targetHeadRot = -6 + Math.sin(t * 1.1) * 1.5;
+        if (state.current === "surprised") targetHeadRot = -4;
+        if (state.current === "bee") targetHeadRot = state.gazeX * 11 + Math.sin(t * 18) * 4;
+        state.headRot += (targetHeadRot - state.headRot) * Math.min(1, dt * 10);
+
+        // Apply transforms (including running X position & flip)
+        const rigY = (reduced ? 0 : state.jumpY + panicHopY) + (state.current === "sleep" ? 12 : 0);
+        const squashX = (1 + (state.jumpY < -2 ? -0.03 : 0)) * state.runDir;
+        const squashY = 1 + (state.jumpY < -2 ? 0.04 : 0);
+        rig.setAttribute("transform", `translate(${(200 + state.runX).toFixed(2)}, ${rigY.toFixed(2)}) scale(${squashX.toFixed(3)}, ${squashY.toFixed(3)}) translate(-200, 0)`);
+
+        // Running leg animation in Bee Chase
+        if (state.current === "bee" && !reduced) {
+          const legSwing = Math.sin(t * 24) * 26;
+          legBack.setAttribute("transform", `rotate(${legSwing.toFixed(1)} 165 322)`);
+          legFront.setAttribute("transform", `rotate(${(-legSwing).toFixed(1)} 218 320)`);
+        } else {
+          legBack.setAttribute("transform", "");
+          legFront.setAttribute("transform", "");
+        }
+
+        // Bentol-bentol & sweat drops visibility
+        const isBee = state.current === "bee";
+        const bentolPulse = isBee ? (0.85 + Math.sin(t * 10) * 0.15) : 0;
+        bentolHead.setAttribute("opacity", isBee ? bentolPulse.toFixed(2) : "0");
+        bentolBody.setAttribute("opacity", isBee ? bentolPulse.toFixed(2) : "0");
+        sweatDrops.setAttribute("opacity", isBee ? "1" : "0");
+        if (isBee && !reduced) {
+          sweatDrops.setAttribute("transform", `translate(0, ${(Math.sin(t * 12) * 3).toFixed(1)})`);
+        }
+
+        // Shadow follows runX and scales inversely with jump height
+        const shadowScale = Math.max(0.55, 1 + (state.jumpY + panicHopY) / 110);
+        shadow.setAttribute("transform", `translate(${(state.runX + 202 * (1 - shadowScale)).toFixed(1)}, ${(376 * (1 - shadowScale)).toFixed(1)}) scale(${shadowScale.toFixed(3)})`);
+
+        // Body subtle lean & breath
+        body.setAttribute("transform", `translate(0, ${(breath * 0.6).toFixed(2)}) rotate(${(state.gazeX * 2.2).toFixed(2)} 200 310)`);
+
+        // Head tracking
+        const headTx = (reduced ? 0 : state.gazeX * 5.5);
+        const headTy = (reduced ? 0 : state.gazeY * 4 + breath);
+        head.setAttribute("transform", `translate(${headTx.toFixed(2)}, ${headTy.toFixed(2)}) rotate(${state.headRot.toFixed(2)} 185 185)`);
+
+        // Pupil tracking inside eye socket
+        const px = reduced ? 0 : state.gazeX * 6.5;
+        const py = reduced ? 0 : state.gazeY * 6.0;
+        pupil.setAttribute("transform", `translate(${px.toFixed(2)}, ${py.toFixed(2)})`);
+
+        // Eyelids & Expressions
+        if (state.current === "sleep") {
+          eyelidTop.setAttribute("height", "56");
+          eyeHappy.setAttribute("opacity", "0");
+          eyeSleep.setAttribute("opacity", "1");
+          if (now - state.lastZzz > 1400) {
+            state.lastZzz = now;
+            spawnParticle("Z", "#a7c957", 215, 95);
+          }
+        } else if (state.current === "celebrate") {
+          eyelidTop.setAttribute("height", "56");
+          eyeHappy.setAttribute("opacity", "1");
+          eyeSleep.setAttribute("opacity", "0");
+        } else {
+          eyelidTop.setAttribute("height", lidHeight.toFixed(1));
+          eyeHappy.setAttribute("opacity", "0");
+          eyeSleep.setAttribute("opacity", "0");
+        }
+
+        // Tail & Bandana secondary motion
+        tail.setAttribute("transform", `rotate(${tailWag.toFixed(2)} 245 315)`);
+        bandanaTies.setAttribute("transform", `rotate(${bandanaFlutter.toFixed(2)} 244 215)`);
+
+        // Arms choreography by state
+        let leftArmRot = reduced ? 0 : Math.sin(t * 2.2) * 3;
+        let rightArmRot = reduced ? 0 : -Math.sin(t * 2.2) * 3;
+        if (state.current === "wave") {
+          rightArmRot = -18 + Math.sin(t * 11) * 20;
+          leftArmRot = 6;
+        } else if (state.current === "celebrate") {
+          leftArmRot = 24 + Math.sin(t * 10) * 8;
+          rightArmRot = -26 - Math.sin(t * 10) * 8;
+        } else if (state.current === "bee") {
+          leftArmRot = 26 + Math.sin(t * 22) * 22;
+          rightArmRot = -26 - Math.sin(t * 22) * 22;
+        } else if (state.current === "think") {
+          rightArmRot = 14;
+          leftArmRot = -6;
+        } else if (state.current === "sleep") {
+          leftArmRot = -14;
+          rightArmRot = 14;
+        }
+        armLeft.setAttribute("transform", `translate(0, ${(breath * 0.5).toFixed(2)}) rotate(${leftArmRot.toFixed(2)} 150 235)`);
+        armRight.setAttribute("transform", `translate(0, ${(breath * 0.5).toFixed(2)}) rotate(${rightArmRot.toFixed(2)} 234 238)`);
+
+        // Mouth lip-sync & expressions
+        if (state.isSpeaking && !reduced) {
+          state.talkPhase += dt * 16;
+          const openAmt = (Math.sin(state.talkPhase) + 1) * 0.5;
+          mouthSmile.setAttribute("opacity", openAmt < 0.35 ? "1" : "0");
+          mouthDimple.setAttribute("opacity", openAmt < 0.35 ? "1" : "0");
+          mouthOpen.setAttribute("opacity", openAmt >= 0.35 ? "1" : "0");
+          mouthTongue.setAttribute("opacity", openAmt >= 0.35 ? "1" : "0");
+          mouthO.setAttribute("opacity", "0");
+          mouthPanic.setAttribute("opacity", "0");
+        } else if (state.current === "bee") {
+          mouthSmile.setAttribute("opacity", "0");
+          mouthDimple.setAttribute("opacity", "0");
+          mouthOpen.setAttribute("opacity", "0");
+          mouthTongue.setAttribute("opacity", "0");
+          mouthO.setAttribute("opacity", "0");
+          mouthPanic.setAttribute("opacity", "1");
+        } else if (state.current === "surprised") {
+          mouthSmile.setAttribute("opacity", "0");
+          mouthDimple.setAttribute("opacity", "0");
+          mouthOpen.setAttribute("opacity", "0");
+          mouthTongue.setAttribute("opacity", "0");
+          mouthO.setAttribute("opacity", "1");
+          mouthPanic.setAttribute("opacity", "0");
+        } else {
+          mouthSmile.setAttribute("opacity", "1");
+          mouthDimple.setAttribute("opacity", "1");
+          mouthOpen.setAttribute("opacity", "0");
+          mouthTongue.setAttribute("opacity", "0");
+          mouthO.setAttribute("opacity", "0");
+          mouthPanic.setAttribute("opacity", "0");
+        }
+
+        // Update telemetry
+        telemetryText.textContent = `STATE: ${state.current.toUpperCase()} · GAZE: ${state.gazeX.toFixed(2)}, ${state.gazeY.toFixed(2)}`;
+      }
+
+      requestAnimationFrame(tick);
+
+      // Welcome greeting on load
+      setTimeout(() => {
+        setState("wave", 2200);
+        speak("Rawr! Move your cursor & click me! ");
+      }, 450);
+    })();
+  
+})();
+</script>
+<script>
+// Bridge existing triggerDinoExpression(type) calls in alam.html to DinoScout state machine
+(function() {
+    const mapExprToState = {
+        roar: 'surprised',
+        happy: 'celebrate',
+        dance: 'wave',
+        sleepy: 'sleep',
+        curious: 'think',
+        love: 'celebrate',
+        bee: 'bee'
+    };
+    const origTrigger = window.triggerDinoExpression;
+    window.triggerDinoExpression = function(type) {
+        const mapped = mapExprToState[type] || type;
+        const targetBtn = document.querySelector('[data-state="' + mapped + '"]');
+        if (targetBtn) targetBtn.click();
+
+        // Also update active state on alam.html expression buttons & floating dock
+        document.querySelectorAll('.btn-expression, .rex-dock-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('[onclick*="triggerDinoExpression(\'' + type + '\')"]').forEach(b => b.classList.add('active'));
+
+        // Mirror state on floating DinoScout SVG
+        const floatSvg = document.getElementById('mascot-svg-float');
+        const bubbleText = document.getElementById('rexBubbleText');
+        const msgs = {
+            roar: '"RAWWRRR! Selamat datang di Rimba Borneo!"',
+            happy: '"Hihihi! DinoScout senang banget kamu di sini!"',
+            dance: '"Ayo ikut melestarikan hutan Kalimantan!"',
+            sleepy: '"Hoaamm... DinoScout mengantuk di bawah pohon ulin..."',
+            curious: '"Hmm... Ada spesies langka apa di hutan hari ini?"',
+            love: '"Sayangi hutan dan satwa endemik Borneo!"',
+            bee: '"Aaaa!! Tolong! Ada lebah hutan mengejarku! Bzzz!!"'
+        };
+        if (bubbleText && msgs[type]) bubbleText.textContent = msgs[type];
+
+        if (floatSvg) {
+            const beeGroupF = floatSvg.querySelector('#bee-group_f');
+            const eyeHappyF = floatSvg.querySelector('#eye-happy_f');
+            const eyeSleepF = floatSvg.querySelector('#eye-sleep_f');
+            const pupilF = floatSvg.querySelector('#dino-pupil_f');
+            const mouthOpenF = floatSvg.querySelector('#mouth-open_f');
+            const mouthSmileF = floatSvg.querySelector('#mouth-smile_f');
+            if (beeGroupF) beeGroupF.style.opacity = (type === 'bee') ? '1' : '0';
+            if (eyeHappyF) eyeHappyF.style.opacity = (type === 'happy' || type === 'love') ? '1' : '0';
+            if (eyeSleepF) eyeSleepF.style.opacity = (type === 'sleepy') ? '1' : '0';
+            if (pupilF) pupilF.style.opacity = (type === 'happy' || type === 'love' || type === 'sleepy') ? '0' : '1';
+            if (mouthOpenF) mouthOpenF.style.opacity = (type === 'roar' || type === 'bee') ? '1' : '0';
+            if (mouthSmileF) mouthSmileF.style.opacity = (type === 'roar' || type === 'bee') ? '0' : '1';
+        }
+        if (typeof origTrigger === 'function') {
+            try { origTrigger(type); } catch(e) {}
+        }
+    };
+})();
+</script>
+
 </body>
 </html>
