@@ -2802,6 +2802,108 @@
 
 
 .rex-mascot-widget { right: 16px !important; bottom: 16px !important; transform: scale(0.82); transform-origin: bottom right; }
+
+
+.hamburger {
+    z-index: 1060;
+}
+.hamburger span {
+    background: #111827;
+}
+[data-theme="dark"] .hamburger span {
+    background: #f3f4f6;
+}
+.mobile-menu {
+    display: none;
+    position: fixed;
+    top: 70px;
+    left: 0;
+    right: 0;
+    z-index: 1045;
+    max-height: calc(100vh - 70px);
+    overflow-y: auto;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 24px;
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    color: #111827;
+}
+[data-theme="dark"] .mobile-menu {
+    background: rgba(14, 15, 19, 0.96);
+    border-bottom-color: rgba(255, 255, 255, 0.1);
+    color: #f3f4f6;
+}
+.mobile-menu.active,
+.mobile-menu.open {
+    display: flex !important;
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+    pointer-events: auto !important;
+}
+.mobile-menu > a {
+    font-size: 1.15rem !important;
+    font-weight: 700 !important;
+    color: inherit !important;
+    text-decoration: none;
+    padding: 8px 0;
+}
+.mobile-dropdown-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+.mobile-dropdown-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 260px;
+    font-size: 1.2rem !important;
+    font-weight: 700 !important;
+    color: inherit !important;
+    cursor: pointer;
+    padding: 6px 0;
+}
+.mobile-dropdown-arrow {
+    font-size: 0.9rem;
+    transition: transform 0.3s ease;
+}
+.mobile-dropdown-wrap.open .mobile-dropdown-arrow {
+    transform: rotate(180deg);
+}
+.mobile-dropdown-sub {
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    padding: 8px 0 0 16px;
+    width: 100%;
+    max-width: 260px;
+}
+.mobile-dropdown-wrap.open .mobile-dropdown-sub {
+    display: flex;
+}
+.mobile-dropdown-sub a {
+    font-size: 0.95rem !important;
+    font-weight: 600 !important;
+    text-decoration: none;
+    color: inherit !important;
+    opacity: 0.85;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+@media (max-width: 480px) {
+    .mobile-menu {
+        top: 64px !important;
+        max-height: calc(100vh - 64px);
+    }
+}
+
 </style>
 </head>
 <body>
@@ -3141,6 +3243,7 @@
             <div class="rex-drag-pill"><i class="fa-solid fa-arrows-up-down-left-right"></i> DinoScout</div>
             <svg class="mascot-svg" id="mascot-svg-float" viewBox="-80 0 580 440" xmlns="http://www.w3.org/2000/svg">
               <defs>
+
                 <linearGradient id="dinoGreen_f" x1="20%" y1="0%" x2="80%" y2="100%">
                   <stop offset="0%" stop-color="#88AC49" />
                   <stop offset="55%" stop-color="#6B8E38" />
@@ -3182,7 +3285,9 @@
               </defs>
 
               <g id="moss-ground_f">
+
                 <ellipse cx="205" cy="396" rx="135" ry="24" fill="#0B140C" opacity="0.55" />
+
                 <path d="M78,386 C75,365 112,352 205,352 C298,352 335,365 332,386 C329,405 275,412 205,412 C135,412 81,405 78,386 Z" fill="url(#mossGrad_f)" stroke="#2E4213" stroke-width="2.5" />
                 <path d="M98,383 C110,368 152,364 205,364 C258,364 300,368 312,383 C296,395 256,400 205,400 C154,400 114,395 98,383 Z" fill="#6F9433" opacity="0.65" />
 
@@ -3205,8 +3310,10 @@
               </g>
 
               <g id="dino-rig_f">
+
                 <g id="dino-tail_f">
-                  <path d="M262,315 Q272,306 278,315" fill="#A6BE5B" stroke="#2C3D14" stroke-width="2" />
+
+                    <path d="M262,315 Q272,306 278,315" fill="#A6BE5B" stroke="#2C3D14" stroke-width="2" />
                   <path d="M284,302 Q295,292 301,303" fill="#A6BE5B" stroke="#2C3D14" stroke-width="2" />
                   <path d="M306,282 Q318,273 321,284" fill="#A6BE5B" stroke="#2C3D14" stroke-width="2" />
                   <path d="M322,255 Q334,249 334,261" fill="#A6BE5B" stroke="#2C3D14" stroke-width="2" />
@@ -3222,7 +3329,8 @@
                 <g id="dino-leg-back_f">
                   <path d="M150,315 C140,335 144,358 148,368 L134,373 C128,376 132,382 142,382 L176,382 C182,382 184,375 178,370 L175,365 C177,348 180,332 178,315 Z"
                         fill="#5B7C2D" stroke="#2C3D14" stroke-width="3" stroke-linejoin="round" />
-                  <path d="M134,379 Q127,382 132,385 Q138,385 140,381 Z" fill="#DFCBA8" stroke="#2C3D14" stroke-width="1.6" />
+
+                        <path d="M134,379 Q127,382 132,385 Q138,385 140,381 Z" fill="#DFCBA8" stroke="#2C3D14" stroke-width="1.6" />
                   <path d="M148,381 Q143,385 148,387 Q154,386 155,381 Z" fill="#DFCBA8" stroke="#2C3D14" stroke-width="1.6" />
                   <path d="M164,381 Q160,385 166,386 Q171,385 171,380 Z" fill="#DFCBA8" stroke="#2C3D14" stroke-width="1.6" />
                 </g>
@@ -3233,7 +3341,8 @@
                 </g>
 
                 <g id="dino-body_f">
-                  <path d="M242,244 Q252,240 250,252" fill="#A6BE5B" stroke="#2C3D14" stroke-width="2" />
+
+                    <path d="M242,244 Q252,240 250,252" fill="#A6BE5B" stroke="#2C3D14" stroke-width="2" />
                   <path d="M249,264 Q260,262 256,274" fill="#A6BE5B" stroke="#2C3D14" stroke-width="2" />
 
                   <path d="M150,215 C135,250 132,300 156,332 C178,354 226,352 246,326 C262,304 260,252 240,215 Z"
@@ -3261,15 +3370,18 @@
                 <g id="dino-leg-front_f">
                   <path d="M204,312 C196,332 198,356 202,368 L190,374 C185,377 188,383 198,383 L232,383 C239,383 241,376 235,370 L230,364 C236,346 242,328 234,308 Z"
                         fill="url(#dinoGreen_f)" stroke="#2C3D14" stroke-width="3" stroke-linejoin="round" />
-                  <ellipse cx="218" cy="332" rx="7" ry="5.5" fill="#466320" opacity="0.7" />
+
+                        <ellipse cx="218" cy="332" rx="7" ry="5.5" fill="#466320" opacity="0.7" />
                   <ellipse cx="210" cy="346" rx="4.5" ry="3.5" fill="#466320" opacity="0.65" />
+
                   <path d="M190,380 Q183,383 188,386 Q194,386 196,382 Z" fill="#DFCBA8" stroke="#2C3D14" stroke-width="1.6" />
                   <path d="M205,382 Q200,386 206,388 Q211,387 212,382 Z" fill="#DFCBA8" stroke="#2C3D14" stroke-width="1.6" />
                   <path d="M221,381 Q217,386 223,387 Q228,386 228,381 Z" fill="#DFCBA8" stroke="#2C3D14" stroke-width="1.6" />
                 </g>
 
                 <g id="dino-bandana_f">
-                  <g id="bandana-ties_f">
+
+                    <g id="bandana-ties_f">
                     <path d="M244,212 C258,204 274,202 280,210 C272,216 258,219 246,218 Z"
                           fill="#5D4F31" stroke="#2A2212" stroke-width="2.2" stroke-linejoin="round" />
                     <path d="M246,217 C262,218 275,226 277,234 C266,232 254,227 244,221 Z"
@@ -3277,8 +3389,10 @@
                   </g>
                   <path d="M144,205 C166,218 214,220 244,210 C248,214 247,221 240,225 C215,244 190,264 172,268 C164,258 148,236 140,218 C138,212 140,207 144,205 Z"
                         fill="url(#bandanaGrad_f)" stroke="#2A2212" stroke-width="2.8" stroke-linejoin="round" />
-                  <path d="M150,214 Q188,230 236,217" fill="none" stroke="#362C19" stroke-width="1.8" opacity="0.7" />
-                  <ellipse cx="244" cy="215" rx="6.5" ry="5.5" fill="#6B5C3A" stroke="#2A2212" stroke-width="2.2" />
+
+                        <path d="M150,214 Q188,230 236,217" fill="none" stroke="#362C19" stroke-width="1.8" opacity="0.7" />
+
+                        <ellipse cx="244" cy="215" rx="6.5" ry="5.5" fill="#6B5C3A" stroke="#2A2212" stroke-width="2.2" />
 
                   <g transform="translate(160, 226) scale(0.75)" fill="#F3EFE2">
                     <path d="M14,2 C20,1 26,4 28,7 C23,7 19,6 16,8 C17,12 15,18 11,23 L13,29 L9,28 L7,24 C4,22 4,15 8,10 C9,7 10,4 14,2 Z" />
@@ -3333,6 +3447,7 @@
                     <ellipse cx="212" cy="161" rx="4" ry="2.2" fill="#FFABA9" opacity="0.85" />
                     <ellipse cx="166" cy="196" rx="9" ry="6.5" fill="#EF6461" stroke="#A62B28" stroke-width="1.8" />
                     <ellipse cx="164" cy="194" rx="3" ry="1.8" fill="#FFABA9" opacity="0.85" />
+
                     <path d="M230,154 Q236,160 230,166 M120,111 Q125,105 131,109" fill="none" stroke="#FF8A80" stroke-width="2" stroke-linecap="round" />
                   </g>
 
@@ -3350,6 +3465,7 @@
                     <path id="mouth-tongue_f" d="M142,184 Q158,176 174,182 Q160,190 142,184 Z"
                           fill="#E07A7A" opacity="0" />
 
+                    <!-- Surprised "O" Mouth (hidden by default) -->
                     <ellipse id="mouth-o_f" cx="146" cy="176" rx="8" ry="10" fill="#5B2323" stroke="#24330F" stroke-width="2.6" opacity="0" />
 
                     <path id="mouth-panic_f" d="M118,174 Q134,165 150,174 Q166,183 182,169 C178,192 132,197 118,174 Z"
@@ -3365,6 +3481,7 @@
                       <g id="dino-pupil_f">
                         <circle cx="203" cy="134" r="15.5" fill="url(#eyeIris_f)" />
                         <circle cx="203" cy="134" r="8.5" fill="#160904" />
+
                         <circle cx="196" cy="126" r="4.8" fill="#FFFFFF" />
                         <circle cx="210" cy="142" r="2.2" fill="#FFFFFF" opacity="0.85" />
                       </g>
@@ -3379,12 +3496,18 @@
                 </g>
               </g>
 
+
               <g id="chasing-bee_f" opacity="0">
+
                 <ellipse id="bee-wing-l_f" cx="-4" cy="-12" rx="9" ry="6" fill="#E8F7FF" stroke="#4D6B7A" stroke-width="1.4" opacity="0.85" transform="rotate(-25 -4 -12)" />
                 <ellipse id="bee-wing-r_f" cx="5" cy="-13" rx="8" ry="5.5" fill="#E8F7FF" stroke="#4D6B7A" stroke-width="1.4" opacity="0.85" transform="rotate(20 5 -13)" />
+
                 <path d="M14,2 L21,4 L14,6 Z" fill="#2B1D0E" />
+
                 <ellipse cx="0" cy="0" rx="14" ry="10" fill="#F9C74F" stroke="#2B1D0E" stroke-width="2.2" />
+
                 <path d="M-3,-9.5 Q-1,0 -3,9.5 M4,-9 Q6,0 4,9" fill="none" stroke="#2B1D0E" stroke-width="3.2" />
+
                 <circle cx="-8" cy="-1" r="2.2" fill="#1A1108" />
                 <path d="M-11,-5 L-5,-3" stroke="#2B1D0E" stroke-width="1.8" stroke-linecap="round" />
               </g>
@@ -3443,11 +3566,15 @@
                 </clipPath>
               </defs>
 
+
               <g id="moss-ground">
+
                 <ellipse cx="205" cy="396" rx="135" ry="24" fill="#0B140C" opacity="0.55" />
+
                 <path d="M78,386 C75,365 112,352 205,352 C298,352 335,365 332,386 C329,405 275,412 205,412 C135,412 81,405 78,386 Z" fill="url(#mossGrad)" stroke="#2E4213" stroke-width="2.5" />
                 <path d="M98,383 C110,368 152,364 205,364 C258,364 300,368 312,383 C296,395 256,400 205,400 C154,400 114,395 98,383 Z" fill="#6F9433" opacity="0.65" />
 
+                <!-- Dynamic feet shadow -->
                 <ellipse id="dino-shadow" cx="202" cy="376" rx="68" ry="13" fill="#1E300D" opacity="0.55" />
 
                 <g stroke="#2B3E11" stroke-width="1.5" fill="#6C9332">
@@ -3466,12 +3593,16 @@
                 <ellipse cx="242" cy="394" rx="6" ry="3.5" fill="#8BB347" stroke="#2D4112" stroke-width="1.2" transform="rotate(15 242 394)" />
               </g>
 
+
               <g id="dino-rig">
+
                 <g id="dino-tail">
+
                   <path d="M262,315 Q272,306 278,315" fill="#A6BE5B" stroke="#2C3D14" stroke-width="2" />
                   <path d="M284,302 Q295,292 301,303" fill="#A6BE5B" stroke="#2C3D14" stroke-width="2" />
                   <path d="M306,282 Q318,273 321,284" fill="#A6BE5B" stroke="#2C3D14" stroke-width="2" />
                   <path d="M322,255 Q334,249 334,261" fill="#A6BE5B" stroke="#2C3D14" stroke-width="2" />
+
 
                   <path d="M236,286 C268,292 306,274 326,228 C331,216 339,218 338,232 C336,276 308,328 242,336 Z"
                         fill="url(#dinoGreen)" stroke="#2C3D14" stroke-width="3" stroke-linejoin="round" />
@@ -3484,7 +3615,8 @@
                 <g id="dino-leg-back">
                   <path d="M150,315 C140,335 144,358 148,368 L134,373 C128,376 132,382 142,382 L176,382 C182,382 184,375 178,370 L175,365 C177,348 180,332 178,315 Z"
                         fill="#5B7C2D" stroke="#2C3D14" stroke-width="3" stroke-linejoin="round" />
-                  <path d="M134,379 Q127,382 132,385 Q138,385 140,381 Z" fill="#DFCBA8" stroke="#2C3D14" stroke-width="1.6" />
+
+                        <path d="M134,379 Q127,382 132,385 Q138,385 140,381 Z" fill="#DFCBA8" stroke="#2C3D14" stroke-width="1.6" />
                   <path d="M148,381 Q143,385 148,387 Q154,386 155,381 Z" fill="#DFCBA8" stroke="#2C3D14" stroke-width="1.6" />
                   <path d="M164,381 Q160,385 166,386 Q171,385 171,380 Z" fill="#DFCBA8" stroke="#2C3D14" stroke-width="1.6" />
                 </g>
@@ -3523,8 +3655,10 @@
                 <g id="dino-leg-front">
                   <path d="M204,312 C196,332 198,356 202,368 L190,374 C185,377 188,383 198,383 L232,383 C239,383 241,376 235,370 L230,364 C236,346 242,328 234,308 Z"
                         fill="url(#dinoGreen)" stroke="#2C3D14" stroke-width="3" stroke-linejoin="round" />
-                  <ellipse cx="218" cy="332" rx="7" ry="5.5" fill="#466320" opacity="0.7" />
+
+                        <ellipse cx="218" cy="332" rx="7" ry="5.5" fill="#466320" opacity="0.7" />
                   <ellipse cx="210" cy="346" rx="4.5" ry="3.5" fill="#466320" opacity="0.65" />
+
                   <path d="M190,380 Q183,383 188,386 Q194,386 196,382 Z" fill="#DFCBA8" stroke="#2C3D14" stroke-width="1.6" />
                   <path d="M205,382 Q200,386 206,388 Q211,387 212,382 Z" fill="#DFCBA8" stroke="#2C3D14" stroke-width="1.6" />
                   <path d="M221,381 Q217,386 223,387 Q228,386 228,381 Z" fill="#DFCBA8" stroke="#2C3D14" stroke-width="1.6" />
@@ -3537,10 +3671,13 @@
                     <path d="M246,217 C262,218 275,226 277,234 C266,232 254,227 244,221 Z"
                           fill="#4A3E26" stroke="#2A2212" stroke-width="2.2" stroke-linejoin="round" />
                   </g>
+
                   <path d="M144,205 C166,218 214,220 244,210 C248,214 247,221 240,225 C215,244 190,264 172,268 C164,258 148,236 140,218 C138,212 140,207 144,205 Z"
                         fill="url(#bandanaGrad)" stroke="#2A2212" stroke-width="2.8" stroke-linejoin="round" />
-                  <path d="M150,214 Q188,230 236,217" fill="none" stroke="#362C19" stroke-width="1.8" opacity="0.7" />
-                  <ellipse cx="244" cy="215" rx="6.5" ry="5.5" fill="#6B5C3A" stroke="#2A2212" stroke-width="2.2" />
+
+                        <path d="M150,214 Q188,230 236,217" fill="none" stroke="#362C19" stroke-width="1.8" opacity="0.7" />
+           
+                        <ellipse cx="244" cy="215" rx="6.5" ry="5.5" fill="#6B5C3A" stroke="#2A2212" stroke-width="2.2" />
 
                   <g transform="translate(160, 226) scale(0.75)" fill="#F3EFE2">
                     <path d="M14,2 C20,1 26,4 28,7 C23,7 19,6 16,8 C17,12 15,18 11,23 L13,29 L9,28 L7,24 C4,22 4,15 8,10 C9,7 10,4 14,2 Z" />
@@ -3595,6 +3732,7 @@
                     <ellipse cx="212" cy="161" rx="4" ry="2.2" fill="#FFABA9" opacity="0.85" />
                     <ellipse cx="166" cy="196" rx="9" ry="6.5" fill="#EF6461" stroke="#A62B28" stroke-width="1.8" />
                     <ellipse cx="164" cy="194" rx="3" ry="1.8" fill="#FFABA9" opacity="0.85" />
+
                     <path d="M230,154 Q236,160 230,166 M120,111 Q125,105 131,109" fill="none" stroke="#FF8A80" stroke-width="2" stroke-linecap="round" />
                   </g>
 
@@ -3621,9 +3759,10 @@
                   <path d="M178,108 C192,98 214,100 226,114" fill="none" stroke="#364E15" stroke-width="4" stroke-linecap="round" />
 
                   <g id="dino-eye">
+
                     <ellipse cx="204" cy="133" rx="22" ry="24" fill="#FBF8EF" stroke="#24160D" stroke-width="3" />
-                  
-                      <g clip-path="url(#eyeSocketClip)">
+
+                    <g clip-path="url(#eyeSocketClip)">
                       <g id="dino-pupil">
                         <circle cx="203" cy="134" r="15.5" fill="url(#eyeIris)" />
                         <circle cx="203" cy="134" r="8.5" fill="#160904" />
@@ -3642,11 +3781,16 @@
               </g>
 
               <g id="chasing-bee" opacity="0">
+
                 <ellipse id="bee-wing-l" cx="-4" cy="-12" rx="9" ry="6" fill="#E8F7FF" stroke="#4D6B7A" stroke-width="1.4" opacity="0.85" transform="rotate(-25 -4 -12)" />
                 <ellipse id="bee-wing-r" cx="5" cy="-13" rx="8" ry="5.5" fill="#E8F7FF" stroke="#4D6B7A" stroke-width="1.4" opacity="0.85" transform="rotate(20 5 -13)" />
+
                 <path d="M14,2 L21,4 L14,6 Z" fill="#2B1D0E" />
+
                 <ellipse cx="0" cy="0" rx="14" ry="10" fill="#F9C74F" stroke="#2B1D0E" stroke-width="2.2" />
+
                 <path d="M-3,-9.5 Q-1,0 -3,9.5 M4,-9 Q6,0 4,9" fill="none" stroke="#2B1D0E" stroke-width="3.2" />
+
                 <circle cx="-8" cy="-1" r="2.2" fill="#1A1108" />
                 <path d="M-11,-5 L-5,-3" stroke="#2B1D0E" stroke-width="1.8" stroke-linecap="round" />
               </g>
@@ -5256,6 +5400,7 @@
         pointerY: 0,
         targetGazeX: 0,
         targetGazeY: 0,
+
         gazeX: 0,
         gazeY: 0,
         gazeVx: 0,
@@ -5267,6 +5412,7 @@
         runX: 0,
         runVx: 175,
         runDir: 1,
+       
         nextBlink: performance.now() + 2600,
         blinkProgress: 0,
         isBlinking: false,
@@ -5286,6 +5432,7 @@
       ];
       let phraseIdx = 0;
 
+      // Populate ambient fireflies
       const firefliesEl = document.getElementById("fireflies");
       if (firefliesEl) for (let i = 0; i < 14; i++) {
         const dot = document.createElement("span");
@@ -6017,6 +6164,67 @@
         }
     }, { passive: true });
     updateScrollFx();
+})();
+</script>
+
+
+<script>
+(function() {
+    if (window.__geMobileNavInit) return;
+    window.__geMobileNavInit = true;
+
+    const oldHb = document.getElementById('hamburger');
+    const mm = document.getElementById('mobileMenu');
+    if (oldHb && mm) {
+        const hb = oldHb.cloneNode(true);
+        oldHb.parentNode.replaceChild(hb, oldHb);
+
+        hb.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            const isOpen = !(mm.classList.contains('active') || mm.classList.contains('open'));
+            hb.classList.toggle('active', isOpen);
+            mm.classList.toggle('active', isOpen);
+            mm.classList.toggle('open', isOpen);
+        });
+
+        mm.querySelectorAll('a').forEach(a => {
+            a.addEventListener('click', function() {
+                hb.classList.remove('active');
+                mm.classList.remove('active', 'open');
+            });
+        });
+
+        document.addEventListener('click', function(e) {
+            if ((mm.classList.contains('active') || mm.classList.contains('open')) &&
+                !e.target.closest('#mobileMenu') && !e.target.closest('#hamburger')) {
+                hb.classList.remove('active');
+                mm.classList.remove('active', 'open');
+            }
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                hb.classList.remove('active');
+                mm.classList.remove('active', 'open');
+            }
+        });
+    }
+
+    const bindDropdown = (toggleId, wrapId) => {
+        const oldT = document.getElementById(toggleId);
+        const w = document.getElementById(wrapId);
+        if (oldT && w) {
+            const t = oldT.cloneNode(true);
+            oldT.parentNode.replaceChild(t, oldT);
+            t.addEventListener('click', function(e) {
+                e.stopPropagation();
+                w.classList.toggle('open');
+            });
+        }
+    };
+    bindDropdown('berandaMobileDropdownToggle', 'berandaMobileDropdownWrap');
+    bindDropdown('programMobileDropdownToggle', 'programMobileDropdownWrap');
 })();
 </script>
 
