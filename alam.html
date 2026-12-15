@@ -2329,9 +2329,6 @@
 }
 
 
-/* ============================================
-   UNIFIED FOOTER (LIGHT & DARK MODE)
-   ============================================ */
 .ge-footer {
     background: #e6ebe0;
     color: #424D2C;
@@ -2709,6 +2706,102 @@
     100% { transform: translate(4px, -6px) rotate(6deg); }
 }
 
+
+
+.mascot-section {
+    padding: 80px clamp(16px, 5vw, 70px) 110px !important;
+}
+.mascot-showcase-box {
+    max-width: 1180px !important;
+    margin: 0 auto !important;
+    display: grid !important;
+    grid-template-columns: 1fr 1.15fr !important;
+    gap: clamp(24px, 3.5vw, 44px) !important;
+    align-items: stretch !important;
+    padding: clamp(24px, 3.5vw, 44px) !important;
+}
+.mascot-details {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.expression-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+    margin-top: 8px !important;
+}
+.btn-expression {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 10px !important;
+    padding: 12px 14px !important;
+    border-radius: 14px !important;
+    font-size: 0.86rem !important;
+    font-weight: 600 !important;
+    transition: transform 0.22s ease, background 0.22s ease, border-color 0.22s ease !important;
+}
+.btn-expression.active {
+    background: var(--accent, #424D2C) !important;
+    color: #ffffff !important;
+    border-color: transparent !important;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18) !important;
+}
+.btn-expression:last-child {
+    grid-column: 1 / -1;
+    justify-content: center !important;
+}
+@media (max-width: 960px) {
+    .mascot-showcase-box {
+        grid-template-columns: 1fr !important;
+    }
+}
+@media (max-width: 520px) {
+    .expression-grid {
+        grid-template-columns: 1fr !important;
+    }
+    .btn-expression:last-child {
+        grid-column: auto;
+        justify-content: flex-start !important;
+    }
+}
+
+
+
+.ge-scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    z-index: 1100;
+    pointer-events: none;
+    transform-origin: left center;
+    transform: scaleX(0);
+    background: linear-gradient(90deg, #424D2C, #8B9878, #C8D0BF);
+    transition: transform 0.08s linear;
+}
+[data-scroll-3d] {
+    opacity: 0;
+    transform: perspective(1000px) translateY(38px) rotateX(4deg) scale(0.97);
+    transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+}
+[data-scroll-3d].in-view {
+    opacity: 1;
+    transform: perspective(1000px) translateY(0) rotateX(0deg) scale(1);
+}
+@media (prefers-reduced-motion: reduce) {
+    [data-scroll-3d] {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+}
+
+
+.rex-mascot-widget { right: 16px !important; bottom: 16px !important; transform: scale(0.82); transform-origin: bottom right; }
 </style>
 </head>
 <body>
@@ -3192,28 +3285,23 @@
                     <path d="M14,2 C10,0 5,2 2,6 C6,5 10,5 13,6 Z" />
                   </g>
 
-                  <!-- White Leaf Icon -->
                   <g transform="translate(186, 228) scale(0.72)" fill="#F3EFE2">
                     <path d="M16,2 C9,4 3,12 4,22 C13,22 21,15 20,5 C19,3 17,2 16,2 Z" />
                     <path d="M6,20 L16,7" stroke="#51452B" stroke-width="1.8" stroke-linecap="round" />
                   </g>
                 </g>
 
-                <!-- Right Arm (foreground, waves & gestures!) -->
                 <g id="dino-arm-right_f">
                   <path d="M235,244 C252,246 266,238 273,224 C275,218 270,215 266,220 L264,222 C264,215 258,214 256,221 L254,225 C250,220 245,223 249,229 C244,234 238,235 231,235 Z"
                         fill="#789D41" stroke="#2C3D14" stroke-width="2.8" stroke-linejoin="round" />
                 </g>
 
-                <!-- Head Group (tracks cursor!) -->
                 <g id="dino-head_f">
-                  <!-- Top head & neck dorsal bumps -->
                   <path d="M174,80 Q181,69 189,79" fill="#A6BE5B" stroke="#2C3D14" stroke-width="2.2" />
                   <path d="M202,75 Q211,65 218,77" fill="#A6BE5B" stroke="#2C3D14" stroke-width="2.2" />
                   <path d="M227,89 Q238,83 240,95" fill="#A6BE5B" stroke="#2C3D14" stroke-width="2.2" />
                   <path d="M242,113 Q253,110 252,122" fill="#A6BE5B" stroke="#2C3D14" stroke-width="2.2" />
 
-                  <!-- Head Base Silhouette -->
                   <path d="M160,92
                            C186,70 228,74 246,104
                            C258,125 255,164 238,188
@@ -3223,11 +3311,9 @@
                            C124,111 142,104 160,92 Z"
                         fill="url(#dinoHeadGrad_f)" stroke="#2C3D14" stroke-width="3.2" stroke-linejoin="round" />
 
-                  <!-- Creamy Under-Jaw / Chin -->
                   <path d="M104,174 C124,186 156,188 188,178 C204,172 222,168 232,182 C214,208 170,218 132,208 C110,202 99,188 104,174 Z"
                         fill="url(#dinoBelly_f)" />
 
-                  <!-- Snout & Brow Mottled Scales -->
                   <ellipse cx="148" cy="115" rx="10" ry="6" fill="#4C6B23" opacity="0.6" transform="rotate(-18 148 115)" />
                   <ellipse cx="168" cy="96" rx="8" ry="5" fill="#4C6B23" opacity="0.6" transform="rotate(-10 168 96)" />
                   <ellipse cx="122" cy="134" rx="7" ry="4.5" fill="#4C6B23" opacity="0.55" transform="rotate(-22 122 134)" />
@@ -3235,14 +3321,11 @@
                   <circle cx="234" cy="150" r="5.5" fill="#4C6B23" opacity="0.5" />
                   <circle cx="222" cy="164" r="4" fill="#4C6B23" opacity="0.45" />
 
-                  <!-- Nostrils -->
                   <ellipse cx="111" cy="144" rx="3" ry="4" fill="#283A10" transform="rotate(-15 111 144)" />
                   <ellipse cx="124" cy="148" rx="2.5" ry="3.4" fill="#283A10" transform="rotate(-10 124 148)" />
 
-                  <!-- Rosy Cheek Blush (fades in when happy/petted) -->
                   <ellipse id="dino-blush_f" cx="206" cy="166" rx="13" ry="7" fill="#F28482" opacity="0" />
 
-                  <!-- Head Bentol-Bentol (Bee Sting Bumps) -->
                   <g id="bentol-head_f" opacity="0">
                     <ellipse cx="132" cy="122" rx="10" ry="7" fill="#EF6461" stroke="#A62B28" stroke-width="1.8" transform="rotate(-18 132 122)" />
                     <ellipse cx="130" cy="120" rx="3.5" ry="2" fill="#FFABA9" opacity="0.85" transform="rotate(-18 130 120)" />
@@ -3250,95 +3333,353 @@
                     <ellipse cx="212" cy="161" rx="4" ry="2.2" fill="#FFABA9" opacity="0.85" />
                     <ellipse cx="166" cy="196" rx="9" ry="6.5" fill="#EF6461" stroke="#A62B28" stroke-width="1.8" />
                     <ellipse cx="164" cy="194" rx="3" ry="1.8" fill="#FFABA9" opacity="0.85" />
-                    <!-- Itchy squiggle lines -->
                     <path d="M230,154 Q236,160 230,166 M120,111 Q125,105 131,109" fill="none" stroke="#FF8A80" stroke-width="2" stroke-linecap="round" />
                   </g>
 
-                  <!-- Panic Sweat Drops -->
                   <g id="sweat-drops_f" opacity="0">
                     <path d="M248,108 C254,116 255,123 248,125 C241,123 242,116 248,108 Z" fill="#8FE3FF" stroke="#1E4D6B" stroke-width="1.6" />
                     <path d="M158,86 C162,92 163,97 158,99 C153,97 154,92 158,86 Z" fill="#8FE3FF" stroke="#1E4D6B" stroke-width="1.6" />
                   </g>
 
-                  <!-- Mouth States -->
                   <g id="dino-mouth_f">
-                    <!-- Default Friendly Smile -->
                     <path id="mouth-smile_f" d="M100,168 C126,184 166,184 196,162" fill="none" stroke="#24330F" stroke-width="3.2" stroke-linecap="round" />
                     <path id="mouth-dimple_f" d="M192,158 Q199,161 198,167" fill="none" stroke="#24330F" stroke-width="2.4" stroke-linecap="round" />
 
-                    <!-- Open Talking / Happy Mouth (hidden by default) -->
                     <path id="mouth-open_f" d="M114,170 C138,182 172,180 194,163 C186,191 142,196 114,170 Z"
                           fill="#5B2323" stroke="#24330F" stroke-width="2.8" stroke-linejoin="round" opacity="0" />
                     <path id="mouth-tongue_f" d="M142,184 Q158,176 174,182 Q160,190 142,184 Z"
                           fill="#E07A7A" opacity="0" />
 
-                    <!-- Surprised "O" Mouth (hidden by default) -->
                     <ellipse id="mouth-o_f" cx="146" cy="176" rx="8" ry="10" fill="#5B2323" stroke="#24330F" stroke-width="2.6" opacity="0" />
 
-                    <!-- Panicked Wavy Screaming Mouth (for Bee Chase) -->
                     <path id="mouth-panic_f" d="M118,174 Q134,165 150,174 Q166,183 182,169 C178,192 132,197 118,174 Z"
                           fill="#5B2323" stroke="#24330F" stroke-width="2.8" stroke-linejoin="round" opacity="0" />
                   </g>
 
-                  <!-- Brow Ridge -->
                   <path d="M178,108 C192,98 214,100 226,114" fill="none" stroke="#364E15" stroke-width="4" stroke-linecap="round" />
 
-                  <!-- Eye Socket & Tracking Pupil -->
                   <g id="dino-eye_f">
-                    <!-- Warm Sclera -->
                     <ellipse cx="204" cy="133" rx="22" ry="24" fill="#FBF8EF" stroke="#24160D" stroke-width="3" />
 
-                    <!-- Clipped Moving Iris + Pupil -->
                     <g clip-path="url(#eyeSocketClip_f)">
                       <g id="dino-pupil_f">
                         <circle cx="203" cy="134" r="15.5" fill="url(#eyeIris_f)" />
                         <circle cx="203" cy="134" r="8.5" fill="#160904" />
-                        <!-- Crisp Catchlights -->
                         <circle cx="196" cy="126" r="4.8" fill="#FFFFFF" />
                         <circle cx="210" cy="142" r="2.2" fill="#FFFFFF" opacity="0.85" />
                       </g>
 
-                      <!-- Top Eyelid (animates for blink / sleep) -->
                       <rect id="eyelid-top_f" x="178" y="80" width="54" height="0" fill="#6F943B" stroke="#2C3D14" stroke-width="2.5" />
                     </g>
 
-                    <!-- Happy Squint Arc (shown on celebrate / pet) -->
                     <path id="eye-happy_f" d="M184,136 Q204,116 224,136" fill="none" stroke="#24160D" stroke-width="4.2" stroke-linecap="round" opacity="0" />
 
-                    <!-- Sleep Closed Eye Arc -->
                     <path id="eye-sleep_f" d="M184,135 Q204,149 224,135" fill="none" stroke="#24160D" stroke-width="3.6" stroke-linecap="round" opacity="0" />
                   </g>
                 </g>
               </g>
 
-              <!-- Chasing Bee (visible during Bee Chase state) -->
               <g id="chasing-bee_f" opacity="0">
-                <!-- Fluttering Wings -->
                 <ellipse id="bee-wing-l_f" cx="-4" cy="-12" rx="9" ry="6" fill="#E8F7FF" stroke="#4D6B7A" stroke-width="1.4" opacity="0.85" transform="rotate(-25 -4 -12)" />
                 <ellipse id="bee-wing-r_f" cx="5" cy="-13" rx="8" ry="5.5" fill="#E8F7FF" stroke="#4D6B7A" stroke-width="1.4" opacity="0.85" transform="rotate(20 5 -13)" />
-                <!-- Stinger -->
                 <path d="M14,2 L21,4 L14,6 Z" fill="#2B1D0E" />
-                <!-- Body -->
                 <ellipse cx="0" cy="0" rx="14" ry="10" fill="#F9C74F" stroke="#2B1D0E" stroke-width="2.2" />
-                <!-- Stripes -->
                 <path d="M-3,-9.5 Q-1,0 -3,9.5 M4,-9 Q6,0 4,9" fill="none" stroke="#2B1D0E" stroke-width="3.2" />
-                <!-- Angry Bee Eye & Brow -->
                 <circle cx="-8" cy="-1" r="2.2" fill="#1A1108" />
                 <path d="M-11,-5 L-5,-3" stroke="#2B1D0E" stroke-width="1.8" stroke-linecap="round" />
               </g>
             </svg>
         </div>
     </div>
+
+    <section class="mascot-section" id="maskotRexy">
+        <div class="mascot-showcase-box reveal">
+            <div class="mascot-stage" id="mascot-stage">
+                <div class="fireflies" id="fireflies"></div>
+                <div class="speech-bubble visible" id="speech-bubble" role="status" aria-live="polite">
+                    <span id="speech-text">Halo sahabat rimba! Aku DinoScout penjaga Borneo!</span>
+                </div>
+                <div class="mascot-wrapper" id="mascot-wrapper" tabindex="0" role="button" aria-label="Interactive Dinosaur Mascot">
+                    <div class="fx-layer" id="fx-layer"></div>
+                    <svg class="mascot-svg" id="mascot-svg" viewBox="-80 0 580 440" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="dinoGreen" x1="20%" y1="0%" x2="80%" y2="100%">
+                  <stop offset="0%" stop-color="#88AC49" />
+                  <stop offset="55%" stop-color="#6B8E38" />
+                  <stop offset="100%" stop-color="#4A6824" />
+                </linearGradient>
+
+                <linearGradient id="dinoHeadGrad" x1="15%" y1="5%" x2="85%" y2="95%">
+                  <stop offset="0%" stop-color="#96B856" />
+                  <stop offset="50%" stop-color="#70943B" />
+                  <stop offset="100%" stop-color="#4F6E27" />
+                </linearGradient>
+
+                <linearGradient id="dinoBelly" x1="30%" y1="0%" x2="70%" y2="100%">
+                  <stop offset="0%" stop-color="#DCE3B8" />
+                  <stop offset="65%" stop-color="#C5D095" />
+                  <stop offset="100%" stop-color="#A6B472" />
+                </linearGradient>
+
+                <linearGradient id="bandanaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#665838" />
+                  <stop offset="55%" stop-color="#51452B" />
+                  <stop offset="100%" stop-color="#3C331E" />
+                </linearGradient>
+
+                <radialGradient id="eyeIris" cx="42%" cy="40%" r="58%">
+                  <stop offset="0%" stop-color="#5A331D" />
+                  <stop offset="60%" stop-color="#361C0E" />
+                  <stop offset="100%" stop-color="#1E0E06" />
+                </radialGradient>
+
+                <linearGradient id="mossGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#7EA63C" />
+                  <stop offset="100%" stop-color="#46661D" />
+                </linearGradient>
+
+                <clipPath id="eyeSocketClip">
+                  <ellipse cx="204" cy="133" rx="22" ry="24" />
+                </clipPath>
+              </defs>
+
+              <g id="moss-ground">
+                <ellipse cx="205" cy="396" rx="135" ry="24" fill="#0B140C" opacity="0.55" />
+                <path d="M78,386 C75,365 112,352 205,352 C298,352 335,365 332,386 C329,405 275,412 205,412 C135,412 81,405 78,386 Z" fill="url(#mossGrad)" stroke="#2E4213" stroke-width="2.5" />
+                <path d="M98,383 C110,368 152,364 205,364 C258,364 300,368 312,383 C296,395 256,400 205,400 C154,400 114,395 98,383 Z" fill="#6F9433" opacity="0.65" />
+
+                <ellipse id="dino-shadow" cx="202" cy="376" rx="68" ry="13" fill="#1E300D" opacity="0.55" />
+
+                <g stroke="#2B3E11" stroke-width="1.5" fill="#6C9332">
+                  <path d="M118,370 C100,355 86,338 78,318 C92,324 106,342 120,366 Z" />
+                  <path d="M110,374 C90,368 72,360 58,348 C74,348 92,357 112,370 Z" />
+                  <path d="M126,368 C118,348 112,330 112,310 C122,324 127,344 129,366 Z" />
+                </g>
+
+                <g stroke="#2B3E11" stroke-width="1.5" fill="#6C9332">
+                  <path d="M286,370 C304,354 318,338 326,320 C312,326 298,344 284,366 Z" />
+                  <path d="M294,375 C314,369 332,361 344,350 C328,350 310,358 292,371 Z" />
+                </g>
+
+                <path d="M135,388 Q131,375 126,372 M138,388 Q140,374 144,370 M265,388 Q269,375 274,372 M262,388 Q260,376 256,371" stroke="#364E15" stroke-width="2" stroke-linecap="round" fill="none" />
+                <ellipse cx="155" cy="393" rx="6" ry="3.5" fill="#8BB347" stroke="#2D4112" stroke-width="1.2" transform="rotate(-18 155 393)" />
+                <ellipse cx="242" cy="394" rx="6" ry="3.5" fill="#8BB347" stroke="#2D4112" stroke-width="1.2" transform="rotate(15 242 394)" />
+              </g>
+
+              <g id="dino-rig">
+                <g id="dino-tail">
+                  <path d="M262,315 Q272,306 278,315" fill="#A6BE5B" stroke="#2C3D14" stroke-width="2" />
+                  <path d="M284,302 Q295,292 301,303" fill="#A6BE5B" stroke="#2C3D14" stroke-width="2" />
+                  <path d="M306,282 Q318,273 321,284" fill="#A6BE5B" stroke="#2C3D14" stroke-width="2" />
+                  <path d="M322,255 Q334,249 334,261" fill="#A6BE5B" stroke="#2C3D14" stroke-width="2" />
+
+                  <path d="M236,286 C268,292 306,274 326,228 C331,216 339,218 338,232 C336,276 308,328 242,336 Z"
+                        fill="url(#dinoGreen)" stroke="#2C3D14" stroke-width="3" stroke-linejoin="round" />
+
+                  <ellipse cx="282" cy="306" rx="9" ry="6" fill="#466320" opacity="0.72" transform="rotate(-22 282 306)" />
+                  <ellipse cx="305" cy="290" rx="7" ry="5" fill="#466320" opacity="0.72" transform="rotate(-35 305 290)" />
+                  <ellipse cx="322" cy="264" rx="5.5" ry="4" fill="#466320" opacity="0.65" transform="rotate(-55 322 264)" />
+                </g>
+
+                <g id="dino-leg-back">
+                  <path d="M150,315 C140,335 144,358 148,368 L134,373 C128,376 132,382 142,382 L176,382 C182,382 184,375 178,370 L175,365 C177,348 180,332 178,315 Z"
+                        fill="#5B7C2D" stroke="#2C3D14" stroke-width="3" stroke-linejoin="round" />
+                  <path d="M134,379 Q127,382 132,385 Q138,385 140,381 Z" fill="#DFCBA8" stroke="#2C3D14" stroke-width="1.6" />
+                  <path d="M148,381 Q143,385 148,387 Q154,386 155,381 Z" fill="#DFCBA8" stroke="#2C3D14" stroke-width="1.6" />
+                  <path d="M164,381 Q160,385 166,386 Q171,385 171,380 Z" fill="#DFCBA8" stroke="#2C3D14" stroke-width="1.6" />
+                </g>
+
+                <g id="dino-arm-left">
+                  <path d="M152,238 C134,238 118,229 112,217 C109,211 114,207 119,212 L121,214 C121,207 126,206 128,213 L130,217 C134,212 139,215 135,221 C141,226 148,227 156,227 Z"
+                        fill="#6F943B" stroke="#2C3D14" stroke-width="2.8" stroke-linejoin="round" />
+                </g>
+
+                <g id="dino-body">
+                  <path d="M242,244 Q252,240 250,252" fill="#A6BE5B" stroke="#2C3D14" stroke-width="2" />
+                  <path d="M249,264 Q260,262 256,274" fill="#A6BE5B" stroke="#2C3D14" stroke-width="2" />
+
+                  <path d="M150,215 C135,250 132,300 156,332 C178,354 226,352 246,326 C262,304 260,252 240,215 Z"
+                        fill="url(#dinoGreen)" stroke="#2C3D14" stroke-width="3" stroke-linejoin="round" />
+
+                  <path d="M148,238 C138,274 144,322 174,337 C196,346 212,332 212,300 C212,268 198,242 184,230 Z"
+                        fill="url(#dinoBelly)" />
+
+                  <circle cx="164" cy="272" r="4" fill="#8AA257" opacity="0.55" />
+                  <circle cx="179" cy="292" r="5" fill="#8AA257" opacity="0.5" />
+                  <circle cx="162" cy="306" r="3.5" fill="#8AA257" opacity="0.55" />
+                  <circle cx="192" cy="316" r="4" fill="#8AA257" opacity="0.45" />
+                  <ellipse cx="232" cy="285" rx="8" ry="6" fill="#466320" opacity="0.7" />
+                  <ellipse cx="242" cy="306" rx="6" ry="5" fill="#466320" opacity="0.65" />
+
+                  <g id="bentol-body" opacity="0">
+                    <ellipse cx="176" cy="284" rx="10" ry="7.5" fill="#EF6461" stroke="#A62B28" stroke-width="1.8" />
+                    <ellipse cx="173" cy="282" rx="3.5" ry="2" fill="#FFABA9" opacity="0.85" />
+                    <ellipse cx="198" cy="318" rx="8.5" ry="6.5" fill="#EF6461" stroke="#A62B28" stroke-width="1.8" />
+                    <ellipse cx="196" cy="316" rx="3" ry="1.8" fill="#FFABA9" opacity="0.85" />
+                    <path d="M162,277 Q157,282 162,287 M189,278 Q194,283 189,288" fill="none" stroke="#FF8A80" stroke-width="1.8" stroke-linecap="round" />
+                  </g>
+                </g>
+
+                <g id="dino-leg-front">
+                  <path d="M204,312 C196,332 198,356 202,368 L190,374 C185,377 188,383 198,383 L232,383 C239,383 241,376 235,370 L230,364 C236,346 242,328 234,308 Z"
+                        fill="url(#dinoGreen)" stroke="#2C3D14" stroke-width="3" stroke-linejoin="round" />
+                  <ellipse cx="218" cy="332" rx="7" ry="5.5" fill="#466320" opacity="0.7" />
+                  <ellipse cx="210" cy="346" rx="4.5" ry="3.5" fill="#466320" opacity="0.65" />
+                  <path d="M190,380 Q183,383 188,386 Q194,386 196,382 Z" fill="#DFCBA8" stroke="#2C3D14" stroke-width="1.6" />
+                  <path d="M205,382 Q200,386 206,388 Q211,387 212,382 Z" fill="#DFCBA8" stroke="#2C3D14" stroke-width="1.6" />
+                  <path d="M221,381 Q217,386 223,387 Q228,386 228,381 Z" fill="#DFCBA8" stroke="#2C3D14" stroke-width="1.6" />
+                </g>
+
+                <g id="dino-bandana">
+                  <g id="bandana-ties">
+                    <path d="M244,212 C258,204 274,202 280,210 C272,216 258,219 246,218 Z"
+                          fill="#5D4F31" stroke="#2A2212" stroke-width="2.2" stroke-linejoin="round" />
+                    <path d="M246,217 C262,218 275,226 277,234 C266,232 254,227 244,221 Z"
+                          fill="#4A3E26" stroke="#2A2212" stroke-width="2.2" stroke-linejoin="round" />
+                  </g>
+                  <path d="M144,205 C166,218 214,220 244,210 C248,214 247,221 240,225 C215,244 190,264 172,268 C164,258 148,236 140,218 C138,212 140,207 144,205 Z"
+                        fill="url(#bandanaGrad)" stroke="#2A2212" stroke-width="2.8" stroke-linejoin="round" />
+                  <path d="M150,214 Q188,230 236,217" fill="none" stroke="#362C19" stroke-width="1.8" opacity="0.7" />
+                  <ellipse cx="244" cy="215" rx="6.5" ry="5.5" fill="#6B5C3A" stroke="#2A2212" stroke-width="2.2" />
+
+                  <g transform="translate(160, 226) scale(0.75)" fill="#F3EFE2">
+                    <path d="M14,2 C20,1 26,4 28,7 C23,7 19,6 16,8 C17,12 15,18 11,23 L13,29 L9,28 L7,24 C4,22 4,15 8,10 C9,7 10,4 14,2 Z" />
+                    <path d="M14,2 C10,0 5,2 2,6 C6,5 10,5 13,6 Z" />
+                  </g>
+
+                  <g transform="translate(186, 228) scale(0.72)" fill="#F3EFE2">
+                    <path d="M16,2 C9,4 3,12 4,22 C13,22 21,15 20,5 C19,3 17,2 16,2 Z" />
+                    <path d="M6,20 L16,7" stroke="#51452B" stroke-width="1.8" stroke-linecap="round" />
+                  </g>
+                </g>
+
+                <g id="dino-arm-right">
+                  <path d="M235,244 C252,246 266,238 273,224 C275,218 270,215 266,220 L264,222 C264,215 258,214 256,221 L254,225 C250,220 245,223 249,229 C244,234 238,235 231,235 Z"
+                        fill="#789D41" stroke="#2C3D14" stroke-width="2.8" stroke-linejoin="round" />
+                </g>
+
+                <g id="dino-head">
+                  <path d="M174,80 Q181,69 189,79" fill="#A6BE5B" stroke="#2C3D14" stroke-width="2.2" />
+                  <path d="M202,75 Q211,65 218,77" fill="#A6BE5B" stroke="#2C3D14" stroke-width="2.2" />
+                  <path d="M227,89 Q238,83 240,95" fill="#A6BE5B" stroke="#2C3D14" stroke-width="2.2" />
+                  <path d="M242,113 Q253,110 252,122" fill="#A6BE5B" stroke="#2C3D14" stroke-width="2.2" />
+
+                  <path d="M160,92
+                           C186,70 228,74 246,104
+                           C258,125 255,164 238,188
+                           C218,215 170,222 132,212
+                           C104,205 94,186 101,168
+                           C90,156 91,134 109,122
+                           C124,111 142,104 160,92 Z"
+                        fill="url(#dinoHeadGrad)" stroke="#2C3D14" stroke-width="3.2" stroke-linejoin="round" />
+
+                  <path d="M104,174 C124,186 156,188 188,178 C204,172 222,168 232,182 C214,208 170,218 132,208 C110,202 99,188 104,174 Z"
+                        fill="url(#dinoBelly)" />
+
+                  <ellipse cx="148" cy="115" rx="10" ry="6" fill="#4C6B23" opacity="0.6" transform="rotate(-18 148 115)" />
+                  <ellipse cx="168" cy="96" rx="8" ry="5" fill="#4C6B23" opacity="0.6" transform="rotate(-10 168 96)" />
+                  <ellipse cx="122" cy="134" rx="7" ry="4.5" fill="#4C6B23" opacity="0.55" transform="rotate(-22 122 134)" />
+                  <circle cx="195" cy="89" r="5" fill="#4C6B23" opacity="0.55" />
+                  <circle cx="234" cy="150" r="5.5" fill="#4C6B23" opacity="0.5" />
+                  <circle cx="222" cy="164" r="4" fill="#4C6B23" opacity="0.45" />
+
+                  <ellipse cx="111" cy="144" rx="3" ry="4" fill="#283A10" transform="rotate(-15 111 144)" />
+                  <ellipse cx="124" cy="148" rx="2.5" ry="3.4" fill="#283A10" transform="rotate(-10 124 148)" />
+
+                  <ellipse id="dino-blush" cx="206" cy="166" rx="13" ry="7" fill="#F28482" opacity="0" />
+
+                  <g id="bentol-head" opacity="0">
+                    <ellipse cx="132" cy="122" rx="10" ry="7" fill="#EF6461" stroke="#A62B28" stroke-width="1.8" transform="rotate(-18 132 122)" />
+                    <ellipse cx="130" cy="120" rx="3.5" ry="2" fill="#FFABA9" opacity="0.85" transform="rotate(-18 130 120)" />
+                    <ellipse cx="215" cy="164" rx="11" ry="8" fill="#EF6461" stroke="#A62B28" stroke-width="1.8" />
+                    <ellipse cx="212" cy="161" rx="4" ry="2.2" fill="#FFABA9" opacity="0.85" />
+                    <ellipse cx="166" cy="196" rx="9" ry="6.5" fill="#EF6461" stroke="#A62B28" stroke-width="1.8" />
+                    <ellipse cx="164" cy="194" rx="3" ry="1.8" fill="#FFABA9" opacity="0.85" />
+                    <path d="M230,154 Q236,160 230,166 M120,111 Q125,105 131,109" fill="none" stroke="#FF8A80" stroke-width="2" stroke-linecap="round" />
+                  </g>
+
+                  <g id="sweat-drops" opacity="0">
+                    <path d="M248,108 C254,116 255,123 248,125 C241,123 242,116 248,108 Z" fill="#8FE3FF" stroke="#1E4D6B" stroke-width="1.6" />
+                    <path d="M158,86 C162,92 163,97 158,99 C153,97 154,92 158,86 Z" fill="#8FE3FF" stroke="#1E4D6B" stroke-width="1.6" />
+                  </g>
+
+                  <g id="dino-mouth">
+                    <path id="mouth-smile" d="M100,168 C126,184 166,184 196,162" fill="none" stroke="#24330F" stroke-width="3.2" stroke-linecap="round" />
+                    <path id="mouth-dimple" d="M192,158 Q199,161 198,167" fill="none" stroke="#24330F" stroke-width="2.4" stroke-linecap="round" />
+
+                    <path id="mouth-open" d="M114,170 C138,182 172,180 194,163 C186,191 142,196 114,170 Z"
+                          fill="#5B2323" stroke="#24330F" stroke-width="2.8" stroke-linejoin="round" opacity="0" />
+                    <path id="mouth-tongue" d="M142,184 Q158,176 174,182 Q160,190 142,184 Z"
+                          fill="#E07A7A" opacity="0" />
+
+                    <ellipse id="mouth-o" cx="146" cy="176" rx="8" ry="10" fill="#5B2323" stroke="#24330F" stroke-width="2.6" opacity="0" />
+
+                    <path id="mouth-panic" d="M118,174 Q134,165 150,174 Q166,183 182,169 C178,192 132,197 118,174 Z"
+                          fill="#5B2323" stroke="#24330F" stroke-width="2.8" stroke-linejoin="round" opacity="0" />
+                  </g>
+
+                  <path d="M178,108 C192,98 214,100 226,114" fill="none" stroke="#364E15" stroke-width="4" stroke-linecap="round" />
+
+                  <g id="dino-eye">
+                    <ellipse cx="204" cy="133" rx="22" ry="24" fill="#FBF8EF" stroke="#24160D" stroke-width="3" />
+                  
+                      <g clip-path="url(#eyeSocketClip)">
+                      <g id="dino-pupil">
+                        <circle cx="203" cy="134" r="15.5" fill="url(#eyeIris)" />
+                        <circle cx="203" cy="134" r="8.5" fill="#160904" />
+                        <circle cx="196" cy="126" r="4.8" fill="#FFFFFF" />
+                        <circle cx="210" cy="142" r="2.2" fill="#FFFFFF" opacity="0.85" />
+                      </g>
+
+                      <rect id="eyelid-top" x="178" y="80" width="54" height="0" fill="#6F943B" stroke="#2C3D14" stroke-width="2.5" />
+                    </g>
+
+                    <path id="eye-happy" d="M184,136 Q204,116 224,136" fill="none" stroke="#24160D" stroke-width="4.2" stroke-linecap="round" opacity="0" />
+
+                    <path id="eye-sleep" d="M184,135 Q204,149 224,135" fill="none" stroke="#24160D" stroke-width="3.6" stroke-linecap="round" opacity="0" />
+                  </g>
+                </g>
+              </g>
+
+              <g id="chasing-bee" opacity="0">
+                <ellipse id="bee-wing-l" cx="-4" cy="-12" rx="9" ry="6" fill="#E8F7FF" stroke="#4D6B7A" stroke-width="1.4" opacity="0.85" transform="rotate(-25 -4 -12)" />
+                <ellipse id="bee-wing-r" cx="5" cy="-13" rx="8" ry="5.5" fill="#E8F7FF" stroke="#4D6B7A" stroke-width="1.4" opacity="0.85" transform="rotate(20 5 -13)" />
+                <path d="M14,2 L21,4 L14,6 Z" fill="#2B1D0E" />
+                <ellipse cx="0" cy="0" rx="14" ry="10" fill="#F9C74F" stroke="#2B1D0E" stroke-width="2.2" />
+                <path d="M-3,-9.5 Q-1,0 -3,9.5 M4,-9 Q6,0 4,9" fill="none" stroke="#2B1D0E" stroke-width="3.2" />
+                <circle cx="-8" cy="-1" r="2.2" fill="#1A1108" />
+                <path d="M-11,-5 L-5,-3" stroke="#2B1D0E" stroke-width="1.8" stroke-linecap="round" />
+              </g>
+              <g id="chasing-bee-2" opacity="0">
+                <ellipse id="bee2-wing-l" cx="-3" cy="-11" rx="8" ry="5.2" fill="#E8F7FF" stroke="#4D6B7A" stroke-width="1.3" opacity="0.85" transform="rotate(-25 -3 -11)" />
+                <ellipse id="bee2-wing-r" cx="4" cy="-12" rx="7" ry="4.8" fill="#E8F7FF" stroke="#4D6B7A" stroke-width="1.3" opacity="0.85" transform="rotate(20 4 -12)" />
+                <path d="M12,2 L18,4 L12,6 Z" fill="#2B1D0E" />
+                <ellipse cx="0" cy="0" rx="12" ry="8.5" fill="#FFD166" stroke="#2B1D0E" stroke-width="2" />
+                <path d="M-2.5,-8 Q-0.5,0 -2.5,8 M3.5,-7.5 Q5.5,0 3.5,7.5" fill="none" stroke="#2B1D0E" stroke-width="2.8" />
+                <circle cx="-7" cy="-1" r="2" fill="#1A1108" />
+                <path d="M-10,-4.5 L-4.5,-2.5" stroke="#2B1D0E" stroke-width="1.6" stroke-linecap="round" />
+              </g>
+              <g id="chasing-bee-3" opacity="0">
+                <ellipse id="bee3-wing-l" cx="-3" cy="-10" rx="7.5" ry="5" fill="#E8F7FF" stroke="#4D6B7A" stroke-width="1.3" opacity="0.85" transform="rotate(-25 -3 -10)" />
+                <ellipse id="bee3-wing-r" cx="4" cy="-11" rx="6.8" ry="4.5" fill="#E8F7FF" stroke="#4D6B7A" stroke-width="1.3" opacity="0.85" transform="rotate(20 4 -11)" />
+                <path d="M11,1.5 L17,3.5 L11,5.5 Z" fill="#2B1D0E" />
+                <ellipse cx="0" cy="0" rx="11" ry="8" fill="#F9C74F" stroke="#2B1D0E" stroke-width="2" />
+                <path d="M-2,-7.5 Q0,0 -2,7.5 M3,-7 Q5,0 3,7" fill="none" stroke="#2B1D0E" stroke-width="2.6" />
+                <circle cx="-6" cy="-1" r="1.9" fill="#1A1108" />
+                <path d="M-9,-4 L-4,-2.2" stroke="#2B1D0E" stroke-width="1.5" stroke-linecap="round" />
+              </g>
+            </svg>
+                </div>
             </div>
 
             <div class="mascot-details">
                 <h3>Kenalkan Rexy: T-Rex Chibi Penjaga Rimba!</h3>
                 <p>
-                    Rexy adalah sahabat kecil yang menjaga kelestarian hutan tropis Kalimantan. Gerakkan kursor atau usap Rexy, lalu pilih ekspresi di bawah ini untuk melihat gerakan imut dan mendengarkan suaranya!
+                    Rexy adalah sahabat kecil yang menjaga kelestarian hutan tropis Kalimantan. Gerakkan kursor atau usap Rexy, lalu pilih ekspresi di bawah ini untuk melihat ekspresi dan gerakan imutnya!
                 </p>
 
                 <div class="expression-options-label">
-                    <i class="fa-solid fa-volume-high"></i> Pilih Ekspresi Interaktif Rexy:
+                    <i class="fa-solid fa-face-smile"></i> Pilih Ekspresi Interaktif Rexy:
                 </div>
 
                 <div class="expression-grid">
@@ -3566,10 +3907,10 @@
             <h3><i class="fa-solid fa-leaf"></i> GreenEarth</h3>
             <p>Organisasi pelestarian yang berdedikasi untuk menjaga hutan tropis dan keanekaragaman hayati Kalimantan melalui konservasi, edukasi, dan aksi kolektif.</p>
             <div class="ge-footer-social">
-                <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
-                <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
-                <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="https://instagram.com/greenearth.borneo.id" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://twitter.com/greenearth_id" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                <a href="https://youtube.com/@GreenEarthBorneo" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                <a href="https://facebook.com/GreenEarthBorneoOfficial" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
             </div>
         </div>
         <div class="ge-footer-col">
@@ -4013,7 +4354,7 @@
             return sfxAudioCtx;
         }
 
-        function playCuteDinoRoar() {
+        function playCuteDinoRoar() { return;
             const ctx = getSfxContext();
             const now = ctx.currentTime;
 
@@ -4059,7 +4400,7 @@
             osc2.stop(now + 0.7);
         }
 
-        function playHappyChirp() {
+        function playHappyChirp() { return;
             const ctx = getSfxContext();
             const notes = [523.25, 659.25, 783.99, 1046.50];
             notes.forEach(function(freq, idx) {
@@ -4124,7 +4465,7 @@
             osc.stop(now + 0.95);
         }
 
-        function playCuriousSqueak() {
+        function playCuriousSqueak() { return;
             const ctx = getSfxContext();
             const now = ctx.currentTime;
             const osc = ctx.createOscillator();
@@ -4269,7 +4610,7 @@
         }
 
         
-        function playBeeBuzz() {
+        function playBeeBuzz() { return;
             const ctx = getAudioCtx();
             if (!ctx) return;
             const now = ctx.currentTime;
@@ -4306,7 +4647,7 @@
                 setEyeMode('surprised');
                 setMouthMode('roar');
                 try { playBeeBuzz(); } catch(e) {}
-                speechText = '"Aaaa!! Tolong! Ada lebah hutan mengejarku! Bzzz!!"';
+                speechText = '"Aaaa!! Tolong! Ada 3 lebah hutan mengejarku! Bzzz!!"';
                 setTimeout(function() {
                     animTargets.forEach(el => el.classList.remove('bee-chase'));
                     setEyeMode('normal');
@@ -4413,7 +4754,7 @@
         }
 
         
-        window.playRexyVoice = function(type) {
+        window.playRexyVoice = function(type) { return;
             try {
                 if (type === 'happy' && typeof playHappyChirp === 'function') {
                     playHappyChirp();
@@ -4852,11 +5193,9 @@
 </div>
 
 <script>
-// === DINOSCOUT CONTROLLER (FROM MASCOT.HTML) ===
 (function() {
     
     (() => {
-      // Elements
       const svg = document.getElementById("mascot-svg");
       const rig = document.getElementById("dino-rig");
       const head = document.getElementById("dino-head");
@@ -4885,6 +5224,12 @@
       const bentolBody = document.getElementById("bentol-body");
       const sweatDrops = document.getElementById("sweat-drops");
       const chasingBee = document.getElementById("chasing-bee");
+      const chasingBee2 = document.getElementById("chasing-bee-2");
+      const chasingBee3 = document.getElementById("chasing-bee-3");
+      const bee2WingL = document.getElementById("bee2-wing-l");
+      const bee2WingR = document.getElementById("bee2-wing-r");
+      const bee3WingL = document.getElementById("bee3-wing-l");
+      const bee3WingR = document.getElementById("bee3-wing-r");
       const beeWingL = document.getElementById("bee-wing-l");
       const beeWingR = document.getElementById("bee-wing-r");
 
@@ -4900,13 +5245,9 @@
       const optAutoSleep = document.getElementById("opt-autosleep");
       const optReduced = document.getElementById("opt-reduced");
 
-      // Respect system reduced motion
       const mediaReduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-      if (mediaReduced.matches) {
-        optReduced.checked = true;
-      }
+      if (mediaReduced.matches && optReduced) { optReduced.checked = true; }
 
-      // Mascot State Machine
       const state = {
         current: "idle",
         stateTimer: 0,
@@ -4915,7 +5256,6 @@
         pointerY: 0,
         targetGazeX: 0,
         targetGazeY: 0,
-        // Spring values
         gazeX: 0,
         gazeY: 0,
         gazeVx: 0,
@@ -4927,7 +5267,6 @@
         runX: 0,
         runVx: 175,
         runDir: 1,
-        // Blink & talk
         nextBlink: performance.now() + 2600,
         blinkProgress: 0,
         isBlinking: false,
@@ -4947,9 +5286,8 @@
       ];
       let phraseIdx = 0;
 
-      // Populate ambient fireflies
       const firefliesEl = document.getElementById("fireflies");
-      for (let i = 0; i < 14; i++) {
+      if (firefliesEl) for (let i = 0; i < 14; i++) {
         const dot = document.createElement("span");
         dot.className = "firefly";
         dot.style.left = `${10 + Math.random() * 80}%`;
@@ -4962,7 +5300,7 @@
       }
 
       function spawnParticle(text, color = "#e9c46a", originX = 165, originY = 120) {
-        if (optReduced.checked) return;
+        if (optReduced && (optReduced ? optReduced.checked : false)) return;
         const el = document.createElement("span");
         el.className = "fx-particle";
         el.textContent = text;
@@ -4980,24 +5318,12 @@
       let audioCtx = null;
       let audioUnlocked = false;
 
-      function ensureAudio() {
-        if (!optVoice.checked) return null;
-        if (!audioCtx) {
-          const Ctx = window.AudioContext || window.webkitAudioContext;
-          if (!Ctx) return null;
-          audioCtx = new Ctx();
-        }
-        if (audioCtx.state === "suspended") {
-          audioCtx.resume().catch(() => {});
-        }
-        audioUnlocked = true;
-        return audioCtx;
-      }
+      function ensureAudio() { return null; }
 
       window.addEventListener("pointerdown", ensureAudio, { once: true, passive: true });
 
-      function playDinoSound(kind) {
-        if (!optVoice.checked || !audioUnlocked) return;
+      function playDinoSound(kind) { return;
+        if ((optVoice && !(optVoice ? optVoice.checked : true)) || !audioUnlocked) return;
         const ctx = ensureAudio();
         if (!ctx) return;
 
@@ -5006,7 +5332,6 @@
         gain.connect(ctx.destination);
 
         if (kind === "wave" || kind === "poke" || kind === "rawr") {
-          // Cute textured baby-dino "RAWRR!" growl
           const dur = 0.44;
           const osc1 = ctx.createOscillator();
           const osc2 = ctx.createOscillator();
@@ -5088,7 +5413,6 @@
           osc.start(now);
           osc.stop(now + 0.26);
         } else if (kind === "bee") {
-          // Cartoon bee buzz + ouch chirp
           const buzz = ctx.createOscillator();
           buzz.type = "sawtooth";
           buzz.frequency.setValueAtTime(145, now);
@@ -5117,7 +5441,7 @@
       }
 
       function speakVoice(message) {
-        if (!optVoice.checked || !("speechSynthesis" in window)) return;
+        if (!(optVoice ? optVoice.checked : true) || !("speechSynthesis" in window)) return;
         try {
           window.speechSynthesis.cancel();
           const clean = message.replace(/[\u{1F300}-\u{1FAFF}]/gu, "").trim();
@@ -5203,7 +5527,6 @@
         }
       }
 
-      // Pointer tracking relative to SVG center
       function updatePointer(clientX, clientY) {
         state.lastInteraction = performance.now();
         if (state.current === "sleep") {
@@ -5222,7 +5545,6 @@
         updatePointer(e.clientX, e.clientY);
       }, { passive: true });
 
-      // Direct Mascot Interactions
       wrapper.addEventListener("pointerenter", () => {
         state.isHovering = true;
         state.lastInteraction = performance.now();
@@ -5254,22 +5576,20 @@
         }
       });
 
-      // State buttons
       stateButtons.forEach((btn) => {
         btn.addEventListener("click", () => {
           const target = btn.dataset.state;
           setState(target);
-          if (target === "wave") speak("Hello there, explorer! ");
-          if (target === "celebrate") speak("Woohoo! Mission accomplished! ");
-          if (target === "think") speak("Hmm... let me think about that...");
-          if (target === "surprised") speak("Whoa! Didn't see you there!");
-          if (target === "bee") speak("Aaaah! A bee! Itchy bentol-bentol! ");
+          if (target === "wave") speak("Halo penjelajah rimba! Ayo jaga hutan Borneo!");
+          if (target === "celebrate") speak("Hore! Misi pelestarian hutan berhasil!");
+          if (target === "think") speak("Hmm... spesies langka apa ya di hutan Kalimantan?");
+          if (target === "surprised") speak("RAWWRR! DinoScout siap menjaga hutan!");
+          if (target === "bee") speak("Aaaa!! Tolong! Ada 3 lebah hutan mengejarku! Bzzz!!");
           if (target === "sleep") speechBubble.classList.remove("visible");
         });
       });
 
-      // Talk Form & Presets
-      document.getElementById("talk-form").addEventListener("submit", (e) => {
+      if (document.getElementById("talk-form")) document.getElementById("talk-form").addEventListener("submit", (e) => {
         e.preventDefault();
         const input = document.getElementById("talk-input");
         const val = input.value.trim();
@@ -5288,21 +5608,20 @@
         });
       });
 
-      document.getElementById("random-react-btn").addEventListener("click", () => {
+      if (document.getElementById("random-react-btn")) document.getElementById("random-react-btn").addEventListener("click", () => {
         const states = ["wave", "celebrate", "think", "surprised"];
         const pick = states[Math.floor(Math.random() * states.length)];
         setState(pick, 2200);
         speak(phrases[Math.floor(Math.random() * phrases.length)]);
       });
 
-      // Corner Widget Demo
       const cornerWidget = document.getElementById("corner-widget");
       const toggleWidgetBtn = document.getElementById("toggle-widget-btn");
       const widgetLauncher = document.getElementById("widget-launcher");
       const widgetPopover = document.getElementById("widget-popover");
       const widgetMsg = document.getElementById("widget-msg");
 
-      toggleWidgetBtn.addEventListener("click", () => {
+      if (toggleWidgetBtn) toggleWidgetBtn.addEventListener("click", () => {
         const isOpen = cornerWidget.classList.toggle("open");
         toggleWidgetBtn.classList.toggle("active", isOpen);
         if (isOpen) {
@@ -5310,7 +5629,7 @@
         }
       });
 
-      widgetLauncher.addEventListener("click", () => {
+      if (widgetLauncher) widgetLauncher.addEventListener("click", () => {
         const visible = widgetPopover.style.display === "block";
         widgetPopover.style.display = visible ? "none" : "block";
         setState("wave", 1500);
@@ -5334,7 +5653,6 @@
         });
       });
 
-      // Animation Loop with Spring Physics & Visibility Pause
       let lastTime = performance.now();
 
       function tick(now) {
@@ -5348,19 +5666,15 @@
         lastTime = now;
         const t = now / 1000;
 
-        // Auto-sleep check
-        if (optAutoSleep.checked && state.current === "idle" && now - state.lastInteraction > 20000) {
+        if ((optAutoSleep ? optAutoSleep.checked : true) && state.current === "idle" && now - state.lastInteraction > 20000) {
           setState("sleep");
         }
 
-        // Reduced motion mode
-        const reduced = optReduced.checked;
+        const reduced = (optReduced ? optReduced.checked : false);
 
-        // Determine target gaze based on state
-        let tx = optTracking.checked ? state.targetGazeX : 0;
-        let ty = optTracking.checked ? state.targetGazeY : 0;
+        let tx = (optTracking ? optTracking.checked : true) ? state.targetGazeX : 0;
+        let ty = (optTracking ? optTracking.checked : true) ? state.targetGazeY : 0;
 
-        // Bee Chase running & orbit physics
         let beeX = 285;
         let beeY = 120;
         if (state.current === "bee" && !reduced) {
@@ -5372,15 +5686,12 @@
             state.runX = -115;
             state.runVx = Math.abs(state.runVx);
           }
-          // Dino faces left naturally (runDir = 1), flips right (runDir = -1) when moving right
           state.runDir = state.runVx > 0 ? -1 : 1;
 
-          // Bee chases right behind the dino!
           const chaseOffset = state.runDir * 92;
           beeX = 200 + state.runX + chaseOffset + Math.sin(t * 9) * 18;
           beeY = 138 + Math.sin(t * 11) * 34;
 
-          // Look back toward the bee!
           tx = -0.85;
           ty = Math.max(-1, Math.min(1, (beeY - 135) / 60));
 
@@ -5390,12 +5701,29 @@
           const wingBeat = Math.sin(t * 52) * 30;
           beeWingL.setAttribute("transform", `rotate(${(-25 + wingBeat).toFixed(1)} -4 -12)`);
           beeWingR.setAttribute("transform", `rotate(${(20 - wingBeat).toFixed(1)} 5 -13)`);
+          if (chasingBee2) {
+            const b2x = beeX + state.runDir * 36 + Math.cos(t * 10 + 1.8) * 18;
+            const b2y = beeY - 38 + Math.sin(t * 13 + 1.4) * 20;
+            chasingBee2.setAttribute("opacity", "1");
+            chasingBee2.setAttribute("transform", `translate(${b2x.toFixed(1)}, ${b2y.toFixed(1)}) scale(${beeFlip}, 1) rotate(${(Math.cos(t * 18) * 14).toFixed(1)})`);
+            if (bee2WingL) bee2WingL.setAttribute("transform", `rotate(${(-25 + wingBeat).toFixed(1)} -3 -11)`);
+            if (bee2WingR) bee2WingR.setAttribute("transform", `rotate(${(20 - wingBeat).toFixed(1)} 4 -12)`);
+          }
+          if (chasingBee3) {
+            const b3x = beeX + state.runDir * 64 + Math.sin(t * 12 + 3.2) * 22;
+            const b3y = beeY + 26 + Math.cos(t * 14 + 2.5) * 18;
+            chasingBee3.setAttribute("opacity", "1");
+            chasingBee3.setAttribute("transform", `translate(${b3x.toFixed(1)}, ${b3y.toFixed(1)}) scale(${beeFlip}, 1) rotate(${(Math.sin(t * 20) * 15).toFixed(1)})`);
+            if (bee3WingL) bee3WingL.setAttribute("transform", `rotate(${(-25 - wingBeat).toFixed(1)} -3 -10)`);
+            if (bee3WingR) bee3WingR.setAttribute("transform", `rotate(${(20 + wingBeat).toFixed(1)} 4 -11)`);
+          }
         } else {
-          // Smoothly return to center & default facing
           state.runX += (0 - state.runX) * Math.min(1, dt * 8);
           if (Math.abs(state.runX) < 0.5) state.runX = 0;
           state.runDir = 1;
           chasingBee.setAttribute("opacity", "0");
+          if (chasingBee2) chasingBee2.setAttribute("opacity", "0");
+          if (chasingBee3) chasingBee3.setAttribute("opacity", "0");
         }
 
         if (state.current === "think") {
@@ -5406,7 +5734,6 @@
           ty = 0.3;
         }
 
-        // Spring physics for gaze
         const stiffness = 140;
         const damping = 16;
         const ax = (tx - state.gazeX) * stiffness - state.gazeVx * damping;
@@ -5416,7 +5743,6 @@
         state.gazeX += state.gazeVx * dt;
         state.gazeY += state.gazeVy * dt;
 
-        // Jump spring physics
         if (state.jumpY !== 0 || state.jumpV !== 0) {
           const gravity = 46;
           state.jumpV += gravity * dt * 18;
@@ -5427,7 +5753,6 @@
           }
         }
 
-        // Natural Blinking
         if (!state.isBlinking && now >= state.nextBlink && state.current !== "sleep" && state.current !== "celebrate") {
           state.isBlinking = true;
           state.blinkProgress = 0;
@@ -5444,19 +5769,16 @@
           }
         }
 
-        // Blush fade
         const targetBlush = (state.isHovering || state.current === "celebrate") ? 0.65 : 0;
         state.blushAlpha += (targetBlush - state.blushAlpha) * Math.min(1, dt * 6);
         blush.setAttribute("opacity", state.blushAlpha.toFixed(2));
 
-        // Breathing & Idle motion
         const breath = reduced ? 0 : Math.sin(t * 2.2) * 2.4;
         const tailWag = reduced ? 0 : Math.sin(t * (state.current === "celebrate" ? 8 : state.current === "bee" ? 14 : 2.6)) * (state.current === "sleep" ? 2 : 6.5);
         const bandanaFlutter = reduced ? 0 : Math.sin(t * 3.8) * 3.5;
         const panicShakeX = (state.current === "bee" && !reduced) ? Math.sin(t * 26) * 5.5 : 0;
         const panicHopY = (state.current === "bee" && !reduced) ? -Math.abs(Math.sin(t * 10)) * 9 : 0;
 
-        // Head rotation
         let targetHeadRot = state.gazeX * 7;
         if (state.current === "think") targetHeadRot = 8;
         if (state.current === "sleep") targetHeadRot = -6 + Math.sin(t * 1.1) * 1.5;
@@ -5464,13 +5786,11 @@
         if (state.current === "bee") targetHeadRot = state.gazeX * 11 + Math.sin(t * 18) * 4;
         state.headRot += (targetHeadRot - state.headRot) * Math.min(1, dt * 10);
 
-        // Apply transforms (including running X position & flip)
         const rigY = (reduced ? 0 : state.jumpY + panicHopY) + (state.current === "sleep" ? 12 : 0);
         const squashX = (1 + (state.jumpY < -2 ? -0.03 : 0)) * state.runDir;
         const squashY = 1 + (state.jumpY < -2 ? 0.04 : 0);
         rig.setAttribute("transform", `translate(${(200 + state.runX).toFixed(2)}, ${rigY.toFixed(2)}) scale(${squashX.toFixed(3)}, ${squashY.toFixed(3)}) translate(-200, 0)`);
 
-        // Running leg animation in Bee Chase
         if (state.current === "bee" && !reduced) {
           const legSwing = Math.sin(t * 24) * 26;
           legBack.setAttribute("transform", `rotate(${legSwing.toFixed(1)} 165 322)`);
@@ -5480,7 +5800,6 @@
           legFront.setAttribute("transform", "");
         }
 
-        // Bentol-bentol & sweat drops visibility
         const isBee = state.current === "bee";
         const bentolPulse = isBee ? (0.85 + Math.sin(t * 10) * 0.15) : 0;
         bentolHead.setAttribute("opacity", isBee ? bentolPulse.toFixed(2) : "0");
@@ -5490,24 +5809,19 @@
           sweatDrops.setAttribute("transform", `translate(0, ${(Math.sin(t * 12) * 3).toFixed(1)})`);
         }
 
-        // Shadow follows runX and scales inversely with jump height
         const shadowScale = Math.max(0.55, 1 + (state.jumpY + panicHopY) / 110);
         shadow.setAttribute("transform", `translate(${(state.runX + 202 * (1 - shadowScale)).toFixed(1)}, ${(376 * (1 - shadowScale)).toFixed(1)}) scale(${shadowScale.toFixed(3)})`);
 
-        // Body subtle lean & breath
         body.setAttribute("transform", `translate(0, ${(breath * 0.6).toFixed(2)}) rotate(${(state.gazeX * 2.2).toFixed(2)} 200 310)`);
 
-        // Head tracking
         const headTx = (reduced ? 0 : state.gazeX * 5.5);
         const headTy = (reduced ? 0 : state.gazeY * 4 + breath);
         head.setAttribute("transform", `translate(${headTx.toFixed(2)}, ${headTy.toFixed(2)}) rotate(${state.headRot.toFixed(2)} 185 185)`);
 
-        // Pupil tracking inside eye socket
         const px = reduced ? 0 : state.gazeX * 6.5;
         const py = reduced ? 0 : state.gazeY * 6.0;
         pupil.setAttribute("transform", `translate(${px.toFixed(2)}, ${py.toFixed(2)})`);
 
-        // Eyelids & Expressions
         if (state.current === "sleep") {
           eyelidTop.setAttribute("height", "56");
           eyeHappy.setAttribute("opacity", "0");
@@ -5526,11 +5840,9 @@
           eyeSleep.setAttribute("opacity", "0");
         }
 
-        // Tail & Bandana secondary motion
         tail.setAttribute("transform", `rotate(${tailWag.toFixed(2)} 245 315)`);
         bandanaTies.setAttribute("transform", `rotate(${bandanaFlutter.toFixed(2)} 244 215)`);
 
-        // Arms choreography by state
         let leftArmRot = reduced ? 0 : Math.sin(t * 2.2) * 3;
         let rightArmRot = reduced ? 0 : -Math.sin(t * 2.2) * 3;
         if (state.current === "wave") {
@@ -5552,7 +5864,6 @@
         armLeft.setAttribute("transform", `translate(0, ${(breath * 0.5).toFixed(2)}) rotate(${leftArmRot.toFixed(2)} 150 235)`);
         armRight.setAttribute("transform", `translate(0, ${(breath * 0.5).toFixed(2)}) rotate(${rightArmRot.toFixed(2)} 234 238)`);
 
-        // Mouth lip-sync & expressions
         if (state.isSpeaking && !reduced) {
           state.talkPhase += dt * 16;
           const openAmt = (Math.sin(state.talkPhase) + 1) * 0.5;
@@ -5585,23 +5896,20 @@
           mouthPanic.setAttribute("opacity", "0");
         }
 
-        // Update telemetry
-        telemetryText.textContent = `STATE: ${state.current.toUpperCase()} · GAZE: ${state.gazeX.toFixed(2)}, ${state.gazeY.toFixed(2)}`;
+        if (telemetryText) telemetryText.textContent = `STATE: ${state.current.toUpperCase()} · GAZE: ${state.gazeX.toFixed(2)}, ${state.gazeY.toFixed(2)}`;
       }
 
       requestAnimationFrame(tick);
 
-      // Welcome greeting on load
       setTimeout(() => {
         setState("wave", 2200);
-        speak("Rawr! Move your cursor & click me! ");
+        speak("Halo sahabat rimba! Aku DinoScout penjaga Borneo!");
       }, 450);
     })();
   
 })();
 </script>
 <script>
-// Bridge existing triggerDinoExpression(type) calls in alam.html to DinoScout state machine
 (function() {
     const mapExprToState = {
         roar: 'surprised',
@@ -5618,11 +5926,9 @@
         const targetBtn = document.querySelector('[data-state="' + mapped + '"]');
         if (targetBtn) targetBtn.click();
 
-        // Also update active state on alam.html expression buttons & floating dock
         document.querySelectorAll('.btn-expression, .rex-dock-btn').forEach(b => b.classList.remove('active'));
         document.querySelectorAll('[onclick*="triggerDinoExpression(\'' + type + '\')"]').forEach(b => b.classList.add('active'));
 
-        // Mirror state on floating DinoScout SVG
         const floatSvg = document.getElementById('mascot-svg-float');
         const bubbleText = document.getElementById('rexBubbleText');
         const msgs = {
@@ -5632,7 +5938,7 @@
             sleepy: '"Hoaamm... DinoScout mengantuk di bawah pohon ulin..."',
             curious: '"Hmm... Ada spesies langka apa di hutan hari ini?"',
             love: '"Sayangi hutan dan satwa endemik Borneo!"',
-            bee: '"Aaaa!! Tolong! Ada lebah hutan mengejarku! Bzzz!!"'
+            bee: '"Aaaa!! Tolong! Ada 3 lebah hutan mengejarku! Bzzz!!"'
         };
         if (bubbleText && msgs[type]) bubbleText.textContent = msgs[type];
 
@@ -5654,6 +5960,63 @@
             try { origTrigger(type); } catch(e) {}
         }
     };
+})();
+</script>
+
+
+<script>
+(function() {
+    if (window.__geScrollFxInit) return;
+    window.__geScrollFxInit = true;
+
+    const bar = document.createElement('div');
+    bar.className = 'ge-scroll-progress';
+    bar.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(bar);
+
+    const targets = document.querySelectorAll(
+        '.kalimantan-fact-card, .donasi-card, .kontak-item, .kontak-form, ' +
+        '.carousel-container, .dampak-card, .stat-card, ' +
+        '.mascot-showcase-box, .eco-card, .prinsip-card, .map-showcase-card'
+    );
+    targets.forEach((el, idx) => {
+        el.setAttribute('data-scroll-3d', '');
+        el.style.transitionDelay = ((idx % 3) * 0.08) + 's';
+    });
+
+    if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in-view');
+                }
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+        targets.forEach(el => io.observe(el));
+    } else {
+        targets.forEach(el => el.classList.add('in-view'));
+    }
+
+    const heroBg = document.querySelector('.hero-bg, .hero-earth-canvas-wrap');
+    let ticking = false;
+    function updateScrollFx() {
+        ticking = false;
+        const y = window.scrollY || window.pageYOffset || 0;
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        bar.style.transform = 'scaleX(' + Math.min(1, Math.max(0, y / max)) + ')';
+
+        if (heroBg && y < window.innerHeight * 1.2) {
+            const offset = Math.round(y * 0.18);
+            heroBg.style.transform = 'translate3d(0, ' + offset + 'px, 0)';
+        }
+    }
+    window.addEventListener('scroll', () => {
+        if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(updateScrollFx);
+        }
+    }, { passive: true });
+    updateScrollFx();
 })();
 </script>
 
