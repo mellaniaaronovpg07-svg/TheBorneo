@@ -903,6 +903,7 @@
             font-size: 0.78rem;
         }
 
+        /* Right: Content */
         .slide-info {
             display: flex;
             flex-direction: column;
@@ -934,6 +935,7 @@
             color: var(--text-secondary);
         }
 
+        /* Stats Pill Grid */
         .slide-stats {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -1853,6 +1855,7 @@
     background-attachment: fixed !important;
 }
 
+/* White Glassmorphism in Light Mode */
 [data-theme="light"] .navbar,
 [data-theme="light"] .nav-dropdown-menu,
 [data-theme="light"] .mobile-menu,
@@ -2008,6 +2011,9 @@ html, body {
 
 
 
+/* ============================================
+   CUSTOM SCROLL-DRIVEN MOTION & PROGRESS BAR
+   ============================================ */
 .ge-scroll-progress {
     position: fixed;
     top: 0;
@@ -3472,7 +3478,6 @@ html, body {
         targets.forEach(el => el.classList.add('in-view'));
     }
 
-    // 3. Smooth scroll-linked parallax on hero backgrounds & progress bar
     const heroBg = document.querySelector('.hero-bg, .hero-earth-canvas-wrap, .slider .list');
     let ticking = false;
     function updateScrollFx() {
