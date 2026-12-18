@@ -5446,20 +5446,8 @@
         firefliesEl.appendChild(dot);
       }
 
-      function spawnParticle(text, color = "#e9c46a", originX = 165, originY = 120) {
-        if (optReduced && (optReduced ? optReduced.checked : false)) return;
-        const el = document.createElement("span");
-        el.className = "fx-particle";
-        el.textContent = text;
-        el.style.left = `${originX + (Math.random() - 0.5) * 70}px`;
-        el.style.top = `${originY + (Math.random() - 0.5) * 30}px`;
-        el.style.color = color;
-        el.style.fontSize = `${16 + Math.random() * 8}px`;
-        el.style.setProperty("--tx", `${(Math.random() - 0.5) * 70}px`);
-        el.style.setProperty("--ty", `${-55 - Math.random() * 45}px`);
-        el.style.setProperty("--rot", `${(Math.random() - 0.5) * 35}deg`);
-        fxLayer.appendChild(el);
-        setTimeout(() => el.remove(), 1300);
+      function spawnParticle() {
+        return;
       }
 
       let audioCtx = null;
@@ -5646,23 +5634,23 @@
           playDinoSound("celebrate");
           for (let i = 0; i < 6; i++) {
             setTimeout(() => {
-              spawnParticle(i % 2 === 0 ? '<i class="fa-solid fa-leaf"></i>' : '<i class="fa-solid fa-sparkles"></i>', "#a7c957", 160, 130);
+
             }, i * 90);
           }
         } else if (nextState === "surprised") {
           state.jumpV = -7;
           playDinoSound("surprised");
-          spawnParticle("!", "#e9c46a", 210, 80);
+
         } else if (nextState === "wave") {
           playDinoSound("wave");
-          spawnParticle('<i class="fa-solid fa-hand"></i>', "#e9c46a", 240, 170);
+
         } else if (nextState === "think") {
           playDinoSound("think");
         } else if (nextState === "bee") {
           state.jumpV = -8;
           playDinoSound("bee");
-          spawnParticle('<i class="fa-solid fa-bug"></i>', "#f9c74f", 240, 100);
-          spawnParticle('<i class="fa-solid fa-droplet"></i>', "#8fe3ff", 140, 105);
+
+
         }
 
         if (autoRevertMs > 0) {
@@ -5696,7 +5684,7 @@
         state.isHovering = true;
         state.lastInteraction = performance.now();
         if (state.current === "idle") {
-          spawnParticle("", "#a7c957", 170, 95);
+
         }
       });
 
@@ -5975,7 +5963,7 @@
           eyeSleep.setAttribute("opacity", "1");
           if (now - state.lastZzz > 1400) {
             state.lastZzz = now;
-            spawnParticle("Z", "#a7c957", 215, 95);
+
           }
         } else if (state.current === "celebrate") {
           eyelidTop.setAttribute("height", "56");
