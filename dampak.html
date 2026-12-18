@@ -208,6 +208,10 @@
         background: var(--ac);
         color: var(--on);
       }
+      html {
+        scroll-padding-top: 80px;
+      }
+
       .navbar {
         position: fixed;
         top: 0;
@@ -215,51 +219,72 @@
         width: 100%;
         z-index: 1000;
         height: 70px;
-        padding: 0 clamp(1.2rem, 4vw, 3rem);
+        padding: 0 clamp(1rem, 4vw, 3rem);
         display: flex;
         align-items: center;
         justify-content: space-between;
+        gap: 12px;
         background: var(--nav);
         backdrop-filter: blur(20px);
         -webkit-backdrop-filter: blur(20px);
         border-bottom: 1px solid var(--gb);
-        transition: 0.4s;
+        transition:
+          background 0.4s,
+          box-shadow 0.4s,
+          height 0.3s;
       }
       .navbar.scrolled {
         background: var(--gs);
         height: 64px;
         box-shadow: 0 4px 28px rgba(0, 0, 0, 0.08);
       }
-      .brand {
+
+      .nav-brand {
         display: flex;
         align-items: center;
         gap: 8px;
+        flex-shrink: 0;
         font-weight: 800;
         font-size: 1.35rem;
         letter-spacing: -0.5px;
         color: var(--ac);
         text-decoration: none;
         white-space: nowrap;
+        transition: transform 0.3s;
       }
-      .links {
+      .nav-brand:hover {
+        transform: scale(1.03);
+      }
+      .nav-brand i {
+        font-size: 1.25rem;
+      }
+
+      .nav-links {
         display: flex;
         align-items: center;
-        gap: 1.8rem;
+        gap: clamp(1.2rem, 2.4vw, 2.2rem);
         list-style: none;
+        margin: 0;
+        padding: 0;
       }
-      .nav-link {
+      .nav-links li {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .nav-links a {
         position: relative;
         display: flex;
         align-items: center;
         gap: 6px;
         padding: 6px 0;
-        font-size: 0.93rem;
+        font-size: 0.95rem;
         font-weight: 600;
         color: var(--tx2);
         text-decoration: none;
         transition: color 0.3s;
       }
-      .nav-link::after {
+      .nav-links a::after {
         content: "";
         position: absolute;
         left: 0;
@@ -268,38 +293,45 @@
         height: 2.5px;
         border-radius: 4px;
         background: var(--ac);
-        transition: width 0.35s;
+        transition: width 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
       }
-      .nav-link:hover,
-      .nav-link.active,
-      .dropdown:hover > .nav-link {
+      .nav-links a:hover,
+      .nav-links a.active,
+      .nav-dropdown:hover > .nav-dropdown-trigger,
+      .nav-dropdown.open > .nav-dropdown-trigger {
         color: var(--ac);
       }
-      .nav-link:hover::after,
-      .nav-link.active::after {
+      .nav-links a:hover::after,
+      .nav-links a.active::after,
+      .nav-dropdown.open > .nav-dropdown-trigger::after {
         width: 100%;
       }
-      .dropdown {
+
+      .nav-dropdown {
         position: relative;
       }
-      .dropdown .arrow {
+      .nav-dropdown-arrow {
         font-size: 0.72rem;
         transition: transform 0.35s;
       }
-      .dropdown:hover .arrow {
+      .nav-dropdown.open .nav-dropdown-arrow {
         transform: rotate(180deg);
       }
-      .dropdown-menu {
+
+      .nav-dropdown-menu {
         position: absolute;
         top: 100%;
         left: 50%;
+        width: max-content;
         min-width: 320px;
+        max-width: min(360px, 90vw);
         display: flex;
         flex-direction: column;
         gap: 6px;
         padding: 12px;
         background: var(--gs);
         backdrop-filter: blur(28px);
+        -webkit-backdrop-filter: blur(28px);
         border: 1px solid var(--gb);
         border-radius: 22px;
         box-shadow: 0 20px 48px rgba(0, 0, 0, 0.22);
@@ -311,8 +343,9 @@
           opacity 0.3s,
           transform 0.3s,
           visibility 0.3s;
+        z-index: 1010;
       }
-      .dropdown-menu::before {
+      .nav-dropdown-menu::before {
         content: "";
         position: absolute;
         top: -16px;
@@ -320,27 +353,44 @@
         right: 0;
         height: 16px;
       }
-      .dropdown:hover .dropdown-menu,
-      .dropdown:focus-within .dropdown-menu {
+      .nav-dropdown.open .nav-dropdown-menu {
         opacity: 1;
         visibility: visible;
         pointer-events: auto;
-        transform: translateX(-50%) translateY(8px);
+        transform: translateX(-50%) translateY(8px) scale(1);
       }
-      .dropdown-item {
+      @media (hover: hover) {
+        .nav-dropdown:hover .nav-dropdown-menu,
+        .nav-dropdown:focus-within .nav-dropdown-menu {
+          opacity: 1;
+          visibility: visible;
+          pointer-events: auto;
+          transform: translateX(-50%) translateY(8px) scale(1);
+        }
+        .nav-dropdown:hover .nav-dropdown-arrow {
+          transform: rotate(180deg);
+        }
+      }
+
+      .nav-links a.nav-dropdown-item {
         display: flex;
         align-items: center;
         gap: 12px;
         padding: 10px 14px;
         border-radius: 14px;
-        text-decoration: none;
-        transition: 0.25s;
+        color: var(--tx);
+        transition:
+          background 0.25s,
+          transform 0.25s;
       }
-      .dropdown-item:hover {
+      .nav-links a.nav-dropdown-item::after {
+        display: none;
+      }
+      .nav-links a.nav-dropdown-item:hover {
         background: var(--acl);
         transform: translateX(4px);
       }
-      .dropdown-item .icon {
+      .dropdown-item-icon {
         width: 38px;
         height: 38px;
         flex-shrink: 0;
@@ -349,32 +399,72 @@
         border-radius: 12px;
         background: var(--accent-tint);
         color: var(--ac);
-        transition: 0.25s;
+        transition:
+          background 0.25s,
+          color 0.25s;
       }
-      .dropdown-item:hover .icon {
+      .nav-dropdown-item:hover .dropdown-item-icon {
         background: var(--ac);
         color: var(--on);
       }
-      .dropdown-item big {
-        display: block;
+      .dropdown-item-info {
+        display: flex;
+        flex-direction: column;
+        text-align: left;
+      }
+      .dropdown-item-title {
         font-size: 0.9rem;
+        font-weight: 700;
         line-height: 1.3;
+        color: var(--tx);
       }
-      .dropdown-item small {
-        display: block;
+      .dropdown-item-desc {
         font-size: 0.74rem;
-        color: var(--mut);
         line-height: 1.25;
+        color: var(--mut);
       }
-      .right {
+      .nav-dropdown-item:hover .dropdown-item-title {
+        color: var(--ac);
+      }
+
+      .nav-right {
         display: flex;
         align-items: center;
-        gap: 16px;
+        gap: 14px;
+        flex-shrink: 0;
       }
-      .toggle {
+
+      .nav-donation-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 9px 16px;
+        border-radius: 999px;
+        white-space: nowrap;
+        background: var(--ac);
+        color: var(--on) !important;
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.6px;
+        text-decoration: none;
+        transition:
+          transform 0.25s,
+          box-shadow 0.25s;
+      }
+      [data-theme="light"] .nav-donation-btn {
+        background: var(--primary);
+        color: var(--primary-foreground) !important;
+        box-shadow: 0 6px 18px rgba(41, 52, 22, 0.3);
+      }
+      .nav-donation-btn:hover {
+        transform: translateY(-2px) scale(1.02);
+      }
+
+      .theme-toggle {
         width: 58px;
         height: 30px;
         padding: 0 4px;
+        flex-shrink: 0;
         display: flex;
         align-items: center;
         cursor: pointer;
@@ -382,7 +472,7 @@
         border: 1.5px solid var(--gb);
         border-radius: 999px;
       }
-      .knob {
+      .toggle-knob {
         width: 22px;
         height: 22px;
         display: grid;
@@ -394,77 +484,231 @@
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
         transition: transform 0.45s cubic-bezier(0.68, -0.15, 0.27, 1.15);
       }
-      [data-theme="dark"] .knob {
+      [data-theme="dark"] .toggle-knob {
         transform: translateX(26px);
       }
-      .burger {
+
+      .hamburger {
         display: none;
+        width: 42px;
+        height: 42px;
+        padding: 0;
         flex-direction: column;
+        align-items: center;
+        justify-content: center;
         gap: 5px;
-        padding: 6px;
         background: none;
         border: 0;
+        border-radius: 12px;
         cursor: pointer;
-        z-index: 1100;
       }
-      .burger span {
+      .hamburger span {
         display: block;
         width: 24px;
         height: 2.5px;
         border-radius: 3px;
         background: var(--tx);
-        transition: 0.35s;
+        transition:
+          transform 0.35s,
+          opacity 0.25s;
       }
-      .burger.open span:nth-child(1) {
+      .hamburger.open span:nth-child(1) {
         transform: translateY(7.5px) rotate(45deg);
       }
-      .burger.open span:nth-child(2) {
+      .hamburger.open span:nth-child(2) {
         opacity: 0;
       }
-      .burger.open span:nth-child(3) {
+      .hamburger.open span:nth-child(3) {
         transform: translateY(-7.5px) rotate(-45deg);
       }
+
       .mobile-menu {
-        position: fixed;
-        inset: 0;
-        z-index: 1050;
         display: none;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 1.6rem;
-        background: var(--gs);
-        backdrop-filter: blur(28px);
-        opacity: 0;
-        pointer-events: none;
-        transition: opacity 0.35s;
       }
-      .mobile-menu.open {
-        opacity: 1;
-        pointer-events: auto;
-      }
-      .mobile-menu a {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        font-size: 1.3rem;
-        font-weight: 700;
-        text-decoration: none;
-      }
-      .mobile-menu a:hover,
-      .mobile-menu a.active {
-        color: var(--ac);
-      }
-      @media (max-width: 900px) {
-        .links {
+
+      @media (max-width: 1024px) {
+        .nav-links {
           display: none;
         }
-        .burger,
-        .mobile-menu {
+        .hamburger {
           display: flex;
+        }
+
+        .navbar,
+        .navbar.scrolled {
+          height: 64px;
+        }
+
+        .mobile-menu {
+          position: fixed;
+          top: 64px;
+          left: 0;
+          right: 0;
+          z-index: 1045;
+          display: flex;
+          flex-direction: column;
+          gap: 6px;
+          max-height: calc(100vh - 64px);
+          max-height: calc(100dvh - 64px);
+          overflow-y: auto;
+          overscroll-behavior: contain;
+          padding: 14px clamp(1rem, 4vw, 3rem)
+            calc(18px + env(safe-area-inset-bottom, 0px));
+          background: var(--gs);
+          backdrop-filter: blur(24px);
+          -webkit-backdrop-filter: blur(24px);
+          border-bottom: 1px solid var(--gb);
+          border-radius: 0 0 24px 24px;
+          box-shadow: 0 24px 40px rgba(0, 0, 0, 0.25);
+          color: var(--tx);
+          opacity: 0;
+          visibility: hidden;
+          pointer-events: none;
+          transform: translateY(-10px);
+          transition:
+            opacity 0.3s,
+            transform 0.3s,
+            visibility 0.3s;
+        }
+        .mobile-menu.open {
+          opacity: 1;
+          visibility: visible;
+          pointer-events: auto;
+          transform: none;
+        }
+
+        .mobile-menu > a,
+        .mobile-dropdown-header {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          min-height: 48px;
+          padding: 10px 14px;
+          border-radius: 14px;
+          font-size: 1.02rem;
+          font-weight: 700;
+          color: var(--tx);
+          text-decoration: none;
+          cursor: pointer;
+          transition:
+            background 0.2s,
+            color 0.2s;
+        }
+        .mobile-menu > a i,
+        .mobile-dropdown-header > span i {
+          width: 22px;
+          text-align: center;
+          color: var(--ac);
+        }
+        .mobile-menu > a:hover,
+        .mobile-menu > a.active,
+        .mobile-dropdown-header:hover,
+        .mobile-dropdown-wrap.open .mobile-dropdown-header {
+          background: var(--acl);
+          color: var(--ac);
+        }
+
+        .mobile-dropdown-header {
+          justify-content: space-between;
+        }
+        .mobile-dropdown-arrow {
+          font-size: 0.8rem;
+          transition: transform 0.3s;
+        }
+        .mobile-dropdown-wrap.open .mobile-dropdown-arrow {
+          transform: rotate(180deg);
+        }
+
+        .mobile-dropdown-sub {
+          display: none;
+          flex-direction: column;
+          gap: 2px;
+          margin: 4px 0 6px 22px;
+          padding-left: 12px;
+          border-left: 2px solid var(--bd);
+        }
+        .mobile-dropdown-wrap.open .mobile-dropdown-sub {
+          display: flex;
+        }
+        .mobile-dropdown-sub a {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          min-height: 44px;
+          padding: 8px 12px;
+          border-radius: 12px;
+          font-size: 0.95rem;
+          font-weight: 600;
+          color: var(--tx2);
+          text-decoration: none;
+          transition:
+            background 0.2s,
+            color 0.2s;
+        }
+        .mobile-dropdown-sub a i {
+          width: 20px;
+          text-align: center;
+          color: var(--ac);
+        }
+        .mobile-dropdown-sub a:hover {
+          background: var(--acl);
+          color: var(--ac);
         }
       }
 
+      @media (max-width: 768px) {
+        .nav-right {
+          gap: 10px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .navbar {
+          padding: 0 14px;
+          gap: 8px;
+        }
+        .nav-brand {
+          font-size: 1.12rem;
+          gap: 6px;
+        }
+        .nav-brand i {
+          font-size: 1.1rem;
+        }
+        .nav-right {
+          gap: 8px;
+        }
+        .nav-donation-btn {
+          width: 40px;
+          height: 40px;
+          padding: 0;
+          justify-content: center;
+        }
+        .nav-donation-btn span {
+          display: none;
+        }
+        .theme-toggle {
+          width: 48px;
+          height: 24px;
+        }
+        .toggle-knob {
+          width: 18px;
+          height: 18px;
+          font-size: 10px;
+        }
+        [data-theme="dark"] .toggle-knob {
+          transform: translateX(22px);
+        }
+        .mobile-menu {
+          padding-left: 12px;
+          padding-right: 12px;
+        }
+      }
+
+      @media (max-width: 340px) {
+        .nav-brand span {
+          display: none;
+        }
+      }
       .wrapper {
         max-width: 1180px;
         margin: 0 auto;
@@ -606,7 +850,7 @@
         color: #fff;
         position: relative;
         overflow: hidden;
-        background: var(--midnight-pines) url("/hero2.jpeg") center/cover;
+        background: var(--midnight-pines) url("hero2.jpeg") center/cover;
       }
       .hero::before {
         content: "";
@@ -1031,41 +1275,6 @@
         font-size: 0.72rem;
         opacity: 0.65;
       }
-      .seg {
-        display: grid;
-        grid-template-columns: repeat(20, 1fr);
-        gap: 3px;
-        height: 14px;
-      }
-      .seg span {
-        border-radius: 3px;
-        background: rgba(255, 255, 255, 0.14);
-        transition: background 0.3s;
-      }
-      .in .seg span.on {
-        background: #71e052;
-      }
-      .legend {
-        display: flex;
-        gap: 14px;
-        font-size: 0.74rem;
-        opacity: 0.8;
-        margin-top: 0.55rem;
-      }
-      .legend span {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-      }
-      .lg {
-        width: 10px;
-        height: 10px;
-        border-radius: 3px;
-        background: rgba(255, 255, 255, 0.2);
-      }
-      .lg.on {
-        background: #7eca69;
-      }
 
       .trail {
         position: relative;
@@ -1421,7 +1630,7 @@
         color: var(--tx2);
         font-size: 0.95rem;
       }
-      .mcard li b {
+      .mcard li > b:first-child {
         display: block;
         color: var(--ac);
       }
@@ -1449,87 +1658,6 @@
       .mstats span {
         font-size: 0.75rem;
         color: var(--mut);
-      }
-
-      .wave {
-        height: 100px;
-        background: var(--bg);
-        line-height: 0;
-      }
-      .wave svg {
-        width: 100%;
-        height: 100px;
-      }
-      .footer {
-        background: var(--foot);
-        color: var(--ft);
-        padding: 4rem clamp(1.5rem, 5vw, 4rem) 2.2rem;
-      }
-      .fg {
-        max-width: 1200px;
-        margin: 0 auto 3rem;
-        display: grid;
-        grid-template-columns: 1.8fr 1fr 1fr;
-        gap: 3rem;
-      }
-      .fb {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        font-size: 1.5rem;
-        font-weight: 800;
-        color: #fff;
-        margin-bottom: 1rem;
-      }
-      .fb i {
-        color: var(--ac);
-      }
-      .footer h4 {
-        color: #fff;
-        margin-bottom: 1.1rem;
-      }
-      .footer ul {
-        list-style: none;
-        display: flex;
-        flex-direction: column;
-        gap: 0.7rem;
-      }
-      .footer ul a {
-        text-decoration: none;
-        font-size: 0.92rem;
-        transition: 0.3s;
-      }
-      .footer ul a:hover {
-        color: var(--ac);
-        padding-left: 4px;
-      }
-      .soc {
-        display: flex;
-        gap: 12px;
-      }
-      .soc a {
-        width: 42px;
-        height: 42px;
-        display: grid;
-        place-items: center;
-        border-radius: 12px;
-        background: rgba(255, 255, 255, 0.08);
-        color: #fff;
-        text-decoration: none;
-        transition: 0.3s;
-      }
-      .soc a:hover {
-        background: var(--ac);
-        color: var(--on);
-        transform: translateY(-4px);
-      }
-      .fbot {
-        max-width: 1200px;
-        margin: 0 auto;
-        padding-top: 1.8rem;
-        border-top: 1px solid rgba(255, 255, 255, 0.08);
-        text-align: center;
-        font-size: 0.88rem;
       }
       @media (max-width: 1200px) {
         .side {
@@ -1644,6 +1772,9 @@
         -webkit-backdrop-filter: blur(24px);
         border: 1px solid var(--gb);
         box-shadow: var(--sh);
+        transform: translateZ(0);
+        will-change: transform;
+        backface-visibility: hidden;
       }
       .quiz-timer {
         position: absolute;
@@ -1850,263 +1981,348 @@
           padding: 32px 16px 20px;
         }
       }
-    
-
-html, body {
-    overflow-y: auto !important;
-    overflow-x: hidden !important;
-}
-.navbar, .navbar a, .navbar span, .navbar button,
-.mobile-menu, .mobile-menu a, .mobile-menu span {
-    font-family: 'Plus Jakarta Sans', sans-serif !important;
-}
-.navbar i, .mobile-menu i {
-    font-family: "Font Awesome 6 Free", "Font Awesome 6 Brands" !important;
-}
-.navbar {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 1050;
-    padding: 0 clamp(16px, 4vw, 60px); height: 70px;
-    display: flex; align-items: center; justify-content: space-between;
-    background: var(--nav-bg, rgba(255, 255, 255, 0.78));
-    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-    border-bottom: 1px solid var(--card-border, rgba(0, 0, 0, 0.08));
-    transition: background 0.4s ease, box-shadow 0.3s ease;
-}
-[data-theme="dark"] .navbar {
-    background: rgba(8, 9, 12, 0.82);
-    border-bottom-color: rgba(255, 255, 255, 0.1);
-}
-[data-theme="light"] .navbar {
-    background: rgba(255, 255, 255, 0.82);
-    border-bottom-color: rgba(0, 0, 0, 0.08);
-}
-.nav-brand {
-    display: flex; align-items: center; gap: 8px;
-    font-size: 1.3rem !important; font-weight: 800 !important;
-    color: var(--accent, #424D2C); text-decoration: none;
-}
-.nav-brand i { font-size: 1.4rem; }
-.nav-links {
-    display: flex; align-items: center; gap: 32px;
-    list-style: none !important; margin: 0 !important; padding: 0 !important;
-}
-.nav-links li { list-style: none !important; margin: 0 !important; padding: 0 !important; }
-.nav-links a.nav-link,
-.nav-dropdown-trigger {
-    font-size: 0.95rem !important; font-weight: 600 !important;
-    color: var(--text-secondary, #4b5563);
-    position: relative; transition: color 0.3s ease; padding: 6px 0;
-    text-decoration: none; display: flex; align-items: center; gap: 7px;
-    cursor: pointer;
-}
-[data-theme="dark"] .nav-links a.nav-link,
-[data-theme="dark"] .nav-dropdown-trigger {
-    color: #d1d5db;
-}
-.nav-links a.nav-link::after {
-    content: ''; position: absolute; bottom: -2px; left: 0;
-    width: 0; height: 2px; background: var(--accent, #424D2C);
-    transition: width 0.3s ease;
-}
-.nav-links a.nav-link:hover, .nav-links a.nav-link.active,
-.nav-dropdown:hover .nav-dropdown-trigger, .nav-dropdown.active .nav-dropdown-trigger {
-    color: var(--accent, #52b788);
-}
-.nav-links a.nav-link:hover::after, .nav-links a.nav-link.active::after { width: 100%; }
-
-.nav-dropdown { position: relative; }
-.nav-dropdown-arrow { font-size: 0.72rem; transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
-.nav-dropdown:hover .nav-dropdown-arrow, .nav-dropdown.open .nav-dropdown-arrow {
-    transform: rotate(180deg); color: var(--accent, #52b788);
-}
-.nav-dropdown-menu {
-    position: absolute; top: 100%; left: 50%;
-    transform: translateX(-50%) translateY(14px) scale(0.96);
-    min-width: 320px;
-    background: rgba(255, 255, 255, 0.97);
-    backdrop-filter: blur(28px); -webkit-backdrop-filter: blur(28px);
-    border: 1px solid rgba(0, 0, 0, 0.1);
-    border-radius: 22px; padding: 12px;
-    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.22);
-    opacity: 0; visibility: hidden; pointer-events: none;
-    transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.3s ease;
-    z-index: 1060; display: flex; flex-direction: column; gap: 6px;
-}
-[data-theme="dark"] .nav-dropdown-menu {
-    background: rgba(14, 15, 19, 0.97);
-    border-color: rgba(255, 255, 255, 0.12);
-}
-.nav-dropdown-menu::before { content: ""; position: absolute; top: -16px; left: 0; right: 0; height: 16px; }
-.nav-dropdown:hover .nav-dropdown-menu,
-.nav-dropdown:focus-within .nav-dropdown-menu,
-.nav-dropdown.open .nav-dropdown-menu {
-    opacity: 1; visibility: visible; pointer-events: auto;
-    transform: translateX(-50%) translateY(8px) scale(1);
-}
-.nav-dropdown-item {
-    display: flex; align-items: center; gap: 12px;
-    padding: 10px 14px; border-radius: 14px; text-decoration: none;
-    color: #111827; transition: all 0.25s ease;
-}
-[data-theme="dark"] .nav-dropdown-item { color: #f3f4f6; }
-.nav-dropdown-item:hover { background: rgba(82, 183, 136, 0.12); transform: translateX(4px); }
-.dropdown-item-icon {
-    width: 38px; height: 38px; border-radius: 12px;
-    background: rgba(82, 183, 136, 0.14); color: var(--accent, #52b788);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1rem; flex-shrink: 0;
-}
-.nav-dropdown-item:hover .dropdown-item-icon { background: var(--accent, #424D2C); color: #ffffff; }
-.dropdown-item-info { display: flex; flex-direction: column; text-align: left; }
-.dropdown-item-title { font-size: 0.9rem !important; font-weight: 700 !important; line-height: 1.3; }
-.dropdown-item-desc { font-size: 0.74rem !important; color: #6b7280; line-height: 1.25; }
-[data-theme="dark"] .dropdown-item-desc { color: #9ca3af; }
-
-.nav-right { display: flex; align-items: center; gap: 16px; }
-.nav-donation-btn {
-    display: inline-flex; align-items: center; gap: 7px;
-    padding: 8px 16px; border-radius: 50px;
-    background: #424D2C; color: #ffffff !important;
-    font-size: 0.8rem !important; font-weight: 700 !important; letter-spacing: 0.6px;
-    text-decoration: none; border: 1px solid rgba(200, 208, 191, 0.25);
-    transition: transform 0.25s ease, background 0.25s ease;
-    white-space: nowrap;
-}
-.nav-donation-btn:hover { background: #636D4B; transform: translateY(-2px); }
-[data-theme="dark"] .nav-donation-btn { background: #636D4B; }
-[data-theme="dark"] .nav-donation-btn:hover { background: #8B9878; color: #161D08 !important; }
-
-.theme-toggle {
-    width: 56px; height: 28px; border-radius: 50px;
-    background: rgba(128, 128, 128, 0.16); border: 1px solid rgba(128, 128, 128, 0.25);
-    position: relative; cursor: pointer; display: flex; align-items: center; padding: 0 4px;
-}
-.theme-toggle .toggle-knob {
-    width: 22px; height: 22px; border-radius: 50%;
-    background: var(--accent, #424D2C); position: absolute; left: 3px;
-    transition: transform 0.4s cubic-bezier(0.68,-0.55,0.265,1.55);
-    display: flex; align-items: center; justify-content: center;
-}
-[data-theme="dark"] .theme-toggle .toggle-knob { transform: translateX(27px); }
-.theme-toggle .toggle-knob i { font-size: 0.65rem; color: #ffffff; }
-
-.hamburger {
-    display: none; flex-direction: column; gap: 5px;
-    cursor: pointer; background: none; border: none; padding: 4px;
-}
-.hamburger span { width: 24px; height: 2.5px; background: #111827; border-radius: 4px; transition: 0.3s ease; }
-[data-theme="dark"] .hamburger span { background: #f3f4f6; }
-.hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
-.hamburger.active span:nth-child(2) { opacity: 0; }
-.hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
-
-.mobile-menu {
-    display: none; position: fixed; top: 70px; left: 0; right: 0; z-index: 1040;
-    background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(24px);
-    padding: 24px; flex-direction: column; gap: 14px; align-items: center;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-}
-[data-theme="dark"] .mobile-menu {
-    background: rgba(14, 15, 19, 0.96);
-    border-bottom-color: rgba(255, 255, 255, 0.1);
-}
-.mobile-menu.active { display: flex; }
-.mobile-menu > a { font-size: 1.15rem !important; font-weight: 700 !important; color: inherit; text-decoration: none; padding: 6px 0; }
-.mobile-dropdown-wrap { display: flex; flex-direction: column; align-items: center; width: 100%; }
-.mobile-dropdown-header {
-    display: flex; align-items: center; justify-content: space-between;
-    width: 100%; max-width: 260px; font-size: 1.25rem !important; font-weight: 700 !important; cursor: pointer; padding: 6px 0;
-}
-.mobile-dropdown-sub { display: none; flex-direction: column; gap: 10px; padding: 8px 0 0 16px; width: 100%; max-width: 260px; }
-.mobile-dropdown-wrap.open .mobile-dropdown-sub { display: flex; }
-.mobile-dropdown-sub a { font-size: 0.95rem !important; font-weight: 600 !important; text-decoration: none; color: inherit; opacity: 0.85; }
-
-@media (max-width: 900px) {
-    .nav-links { display: none !important; }
-    .hamburger { display: flex !important; }
-}
-
-
-
-html, body {
-    max-width: 100%;
-    overflow-x: hidden !important;
-}
-.mobile-menu {
-    max-height: calc(100vh - 70px);
-    overflow-y: auto;
-}
-@media (max-width: 960px) {
-    .nav-links { display: none !important; }
-    .hamburger { display: flex !important; }
-    .ge-footer-grid {
-        grid-template-columns: 1fr !important;
+      .quiz-section [hidden] {
+        display: none !important;
+      }
+      .quiz-start {
         text-align: center;
-        gap: 28px !important;
-    }
-    .ge-footer-brand p { margin: 0 auto 18px !important; }
-    .ge-footer-social { justify-content: center !important; }
-}
-@media (max-width: 480px) {
-    .navbar {
-        padding: 0 14px !important;
-        height: 64px !important;
-    }
-    .mobile-menu {
-        top: 64px !important;
-        padding: 18px 16px !important;
-    }
-    .nav-brand {
-        font-size: 1.08rem !important;
-        gap: 6px !important;
-    }
-    .nav-brand i { font-size: 1.15rem !important; }
-    .nav-right { gap: 8px !important; }
-    .nav-donation-btn {
-        padding: 6px 10px !important;
-        font-size: 0.75rem !important;
-    }
-    .nav-donation-btn span { display: none !important; }
-    .theme-toggle {
-        width: 48px !important;
-        height: 24px !important;
-    }
-    .theme-toggle .toggle-knob {
-        width: 18px !important;
-        height: 18px !important;
-    }
-    [data-theme="dark"] .theme-toggle .toggle-knob {
-        transform: translateX(22px) !important;
-    }
-}
+        padding: 0;
+        padding-top: 30px;
+        min-height: 300px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+      .quiz-start .quiz-actions {
+        margin-top: 0;
+      }
+      .quiz-start i.big {
+        width: 64px;
+        height: 64px;
+        display: grid;
+        place-items: center;
+        margin-top: 0;
+        border-radius: 20px;
+        background: var(--acl);
+        color: var(--ac);
+        font-size: 1.7rem;
+      }
+      .quiz-start h3 {
+        font-size: 1.5rem;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+      }
+      .quiz-start p {
+        color: var(--tx2);
+        margin-top: 6px;
+      }
+      .quiz-meta {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin: 14px 0 22px;
+      }
+      .quiz-meta span {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 14px;
+        border-radius: 999px;
+        background: var(--acl);
+        color: var(--ac);
+        font-size: 0.78rem;
+        font-weight: 700;
+      }
+      html {
+        overflow-x: clip;
+      }
 
+      .hero {
+        min-height: 100vh;
+        min-height: 100svh;
+      }
+      .modal .mcard {
+        max-height: 90vh;
+        max-height: 90dvh;
+      }
 
-@media (max-width: 960px) {
-    .hero-grid, .bento, .story-grid, .fg, .quiz-body {
-        grid-template-columns: 1fr !important;
-    }
-    .hero {
-        padding-top: 96px !important;
-    }
-}
-@media (max-width: 640px) {
-    .hero h1 {
-        font-size: clamp(1.9rem, 7.5vw, 2.6rem) !important;
-    }
-    .sec {
-        padding: 60px 16px !important;
-    }
-    .modal-box {
-        width: calc(100vw - 24px) !important;
-        padding: 20px 16px !important;
-    }
-}
+      @media (max-width: 900px) {
+        .story,
+        .story.flip {
+          padding: 3.5rem 0;
+        }
+        .story .wrapper,
+        .story.flip .wrapper {
+          grid-template-columns: 1fr;
+          gap: 2rem;
+        }
+        .story .pic {
+          order: -1;
+        }
+        .swiper {
+          height: clamp(260px, 70vw, 420px);
+        }
+        .swiperB {
+          height: clamp(280px, 70vw, 420px);
+        }
+        .swiperB .swiper-slide {
+          width: 78%;
+        }
+        .swiperA .nav-prev {
+          left: 8px;
+        }
+        .swiperA .nav-next {
+          right: 8px;
+        }
+        .sum {
+          padding: 4rem 0 1rem;
+        }
+        .sum .section-header,
+        .sum .cgrid {
+          padding: 0 1.2rem;
+        }
 
-</style>
+        .stats {
+          padding: 4rem 0;
+        }
+        .quiz-section {
+          padding: 4rem 0 6rem;
+        }
+      }
+      @media (max-width: 560px) {
+        .back-to-top {
+          bottom: 16px;
+          right: 16px;
+          width: 44px;
+          height: 44px;
+        }
+        .section-header h2,
+        .story h2 {
+          font-size: 1.8rem;
+        }
+        .button {
+          padding: 12px 22px;
+          font-size: 0.9rem;
+        }
+        .modal {
+          padding: 12px;
+        }
+        .mcard {
+          padding: 1.5rem 1.2rem;
+          border-radius: 22px;
+        }
+        .mcard h3 {
+          font-size: 1.3rem;
+        }
+        .mstats {
+          grid-template-columns: 1fr;
+        }
+        .quiz-stage {
+          width: 94%;
+        }
+        .quiz-content {
+          padding: 0 16px 26px;
+        }
+      }
+
+      .ge-footer {
+        background: var(--foot);
+        color: var(--ft);
+        padding: 64px clamp(20px, 5vw, 80px) 32px;
+      }
+      .ge-footer-grid {
+        max-width: 1200px;
+        margin: 0 auto 40px;
+        display: grid;
+        grid-template-columns: 1.8fr 1fr 1fr;
+        gap: 40px;
+      }
+
+      .ge-footer-brand h3 {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 14px;
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: #fff;
+      }
+      .ge-footer-brand h3 i {
+        color: var(--ac);
+      }
+      .ge-footer-brand p {
+        max-width: 400px;
+        margin-bottom: 20px;
+        font-size: 0.92rem;
+        line-height: 1.75;
+        color: var(--ft);
+      }
+
+      .ge-footer-social {
+        display: flex;
+        gap: 12px;
+      }
+      .ge-footer-social a {
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.08);
+        color: #fff;
+        font-size: 0.95rem;
+        text-decoration: none;
+        transition:
+          background 0.25s,
+          color 0.25s,
+          transform 0.25s;
+      }
+      .ge-footer-social a:hover {
+        background: var(--ac);
+        color: var(--on);
+        transform: translateY(-3px);
+      }
+      .ge-footer-social .x-icon {
+        width: 16px;
+        height: 16px;
+        fill: currentColor;
+      }
+
+      .ge-footer-col h4 {
+        margin-bottom: 16px;
+        font-size: 1rem;
+        font-weight: 700;
+        color: #fff;
+      }
+      .ge-footer-col ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .ge-footer-col ul a {
+        display: inline-block;
+        font-size: 0.9rem;
+        color: var(--ft);
+        text-decoration: none;
+        transition:
+          color 0.25s,
+          transform 0.25s;
+      }
+      .ge-footer-col ul a:hover {
+        color: var(--ac);
+        transform: translateX(4px);
+      }
+
+      .ge-footer-bottom {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding-top: 24px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        text-align: center;
+        font-size: 0.86rem;
+        color: var(--ft);
+      }
+
+      @media (max-width: 900px) {
+        .ge-footer {
+          padding: 52px clamp(20px, 5vw, 48px) 28px;
+        }
+        .ge-footer-grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 36px 28px;
+        }
+        .ge-footer-brand {
+          grid-column: 1 / -1;
+        }
+        .ge-footer-brand p {
+          max-width: 540px;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .ge-footer {
+          padding: 44px 20px calc(24px + env(safe-area-inset-bottom, 0px));
+        }
+        .ge-footer-grid {
+          grid-template-columns: 1fr;
+          gap: 30px;
+          text-align: center;
+        }
+        .ge-footer-brand p {
+          margin-left: auto;
+          margin-right: auto;
+        }
+        .ge-footer-social {
+          justify-content: center;
+        }
+        .ge-footer-social a {
+          width: 44px;
+          height: 44px;
+        }
+        .ge-footer-col ul {
+          align-items: center;
+          gap: 6px;
+        }
+        .ge-footer-col ul a {
+          padding: 6px 0;
+        }
+        .ge-footer-col ul a:hover {
+          transform: none;
+        }
+      }
+
+      @media (max-width: 900px) {
+        .hero {
+          min-height: auto;
+          padding: 96px 0 36px;
+        }
+        .hero-main {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          grid-template-areas:
+            "text text"
+            "left right";
+          gap: 1.8rem 0.75rem;
+          padding: 0 1rem;
+        }
+        .hero-text {
+          grid-area: text;
+          padding: 1rem 0.5rem;
+        }
+        .side {
+          --cw: 96px;
+          --ch: 128px;
+          position: relative;
+          top: auto;
+          left: auto;
+          right: auto;
+          width: 100%;
+          height: var(--ch);
+          overflow: hidden;
+        }
+        .side-left {
+          grid-area: left;
+        }
+        .side-right {
+          grid-area: right;
+        }
+      }
+
+      @media (max-width: 400px) {
+        .side {
+          --cw: 84px;
+          --ch: 112px;
+        }
+      }
+    </style>
   </head>
   <body>
     <div class="progress"><div id="bar"></div></div>
-    <button class="totop" id="top" aria-label="Kembali ke atas">
+    <button class="back-to-top" id="top" aria-label="Kembali ke atas">
       <i class="fa-solid fa-arrow-up"></i>
     </button>
 
@@ -2117,157 +2333,233 @@ html, body {
     </div>
 
     <nav class="navbar" id="navbar">
-        <a href="index.html" class="nav-brand">
-            <i class="fa-solid fa-leaf"></i>
-            <span>Green Earth</span>
-        </a>
-        <ul class="nav-links">
-            <li class="nav-dropdown ">
-                <a href="index.html" class="nav-dropdown-trigger ">
-                    <i class="fa-solid fa-house"></i>
-                    <span>Beranda</span>
-                    <i class="fa-solid fa-chevron-down nav-dropdown-arrow"></i>
-                </a>
-                <div class="nav-dropdown-menu">
-                    <a href="index.html" class="nav-dropdown-item">
-                        <div class="dropdown-item-icon"><i class="fa-solid fa-house-chimney"></i></div>
-                        <div class="dropdown-item-info">
-                            <span class="dropdown-item-title">Beranda Utama</span>
-                            <span class="dropdown-item-desc">Misi penyelamatan &amp; aksi nyata konservasi</span>
-                        </div>
-                    </a>
-                    <a href="index.html#donasi" class="nav-dropdown-item">
-                        <div class="dropdown-item-icon"><i class="fa-solid fa-hand-holding-heart"></i></div>
-                        <div class="dropdown-item-info">
-                            <span class="dropdown-item-title">Donasi Pohon</span>
-                            <span class="dropdown-item-desc">Dukung konservasi &amp; adopsi bibit rimba</span>
-                        </div>
-                    </a>
-                    <a href="index.html#kontak" class="nav-dropdown-item">
-                        <div class="dropdown-item-icon"><i class="fa-solid fa-envelope"></i></div>
-                        <div class="dropdown-item-info">
-                            <span class="dropdown-item-title">Hubungi Kami (Kontak)</span>
-                            <span class="dropdown-item-desc">Kolaborasi tim, kemitraan &amp; sukarelawan</span>
-                        </div>
-                    </a>
-                </div>
-            </li>
-            <li class="nav-dropdown ">
-                <a href="program.html" class="nav-dropdown-trigger ">
-                    <i class="fa-solid fa-cubes"></i>
-                    <span>Program</span>
-                    <i class="fa-solid fa-chevron-down nav-dropdown-arrow"></i>
-                </a>
-                <div class="nav-dropdown-menu">
-                    <a href="program.html" class="nav-dropdown-item">
-                        <div class="dropdown-item-icon"><i class="fa-solid fa-earth-asia"></i></div>
-                        <div class="dropdown-item-info">
-                            <span class="dropdown-item-title">3D Globe &amp; Ringkasan</span>
-                            <span class="dropdown-item-desc">Eksplorasi bumi 3D interaktif Kalimantan</span>
-                        </div>
-                    </a>
-                    <a href="program.html#carouselSection" class="nav-dropdown-item">
-                        <div class="dropdown-item-icon"><i class="fa-solid fa-seedling"></i></div>
-                        <div class="dropdown-item-info">
-                            <span class="dropdown-item-title">Reboisasi Hutan Endemik</span>
-                            <span class="dropdown-item-desc">Pemulihan habitat satwa endemik Dayak</span>
-                        </div>
-                    </a>
-                    <a href="program.html#carouselSection" class="nav-dropdown-item">
-                        <div class="dropdown-item-icon"><i class="fa-solid fa-camera"></i></div>
-                        <div class="dropdown-item-info">
-                            <span class="dropdown-item-title">Camera Trap Monitoring</span>
-                            <span class="dropdown-item-desc">Sensor gerak inframerah 24/7 non-invasif</span>
-                        </div>
-                    </a>
-                    <a href="program.html#carouselSection" class="nav-dropdown-item">
-                        <div class="dropdown-item-icon"><i class="fa-solid fa-water"></i></div>
-                        <div class="dropdown-item-info">
-                            <span class="dropdown-item-title">Restorasi Lahan Gambut</span>
-                            <span class="dropdown-item-desc">Canal blocking &amp; rewetting pencegah api</span>
-                        </div>
-                    </a>
-                    <a href="program.html#dampakSection" class="nav-dropdown-item">
-                        <div class="dropdown-item-icon"><i class="fa-solid fa-chart-line"></i></div>
-                        <div class="dropdown-item-info">
-                            <span class="dropdown-item-title">Dampak Lingkungan</span>
-                            <span class="dropdown-item-desc">Metrik keanekaragaman hayati &amp; emisi</span>
-                        </div>
-                    </a>
-                </div>
-            </li>
-            <li>
-                <a href="dampak.html" class="nav-link active">
-                    <i class="fa-solid fa-chart-line"></i>
-                    <span>Dampak</span>
-                </a>
-            </li>
-            <li>
-                <a href="alam.html" class="nav-link ">
-                    <i class="fa-solid fa-mountain-sun"></i>
-                    <span>Keindahan Alam</span>
-                </a>
-            </li>
-        </ul>
-        <div class="nav-right">
-            <a href="https://kitabisa.com/" target="_blank" rel="noopener noreferrer" class="nav-donation-btn" title="Donasi sekarang di Kitabisa">
-                <i class="fa-solid fa-hand-holding-heart"></i>
-                <span>DONATION</span>
+      <a href="index.html" class="nav-brand">
+        <i class="fa-solid fa-leaf"></i><span>Green Earth</span>
+      </a>
+
+      <ul class="nav-links">
+        <li class="nav-dropdown">
+          <a href="index.html" class="nav-dropdown-trigger">
+            <i class="fa-solid fa-house"></i><span>Beranda</span>
+            <i class="fa-solid fa-chevron-down nav-dropdown-arrow"></i>
+          </a>
+          <div class="nav-dropdown-menu">
+            <a href="index.html" class="nav-dropdown-item">
+              <div class="dropdown-item-icon">
+                <i class="fa-solid fa-house-chimney"></i>
+              </div>
+              <div class="dropdown-item-info">
+                <span class="dropdown-item-title">Beranda Utama</span>
+                <span class="dropdown-item-desc"
+                  >Misi penyelamatan &amp; aksi nyata konservasi</span
+                >
+              </div>
             </a>
-            <button class="theme-toggle" id="themeToggle" aria-label="Ganti mode gelap atau terang" title="Ganti mode tema">
-                <div class="toggle-knob" id="toggleKnob">
-                    <i class="fa-solid fa-sun" id="toggleIcon"></i>
-                </div>
-            </button>
-            <button class="hamburger" id="hamburger" aria-label="Buka navigasi mobile">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </div>
+            <a href="index.html#donasi" class="nav-dropdown-item">
+              <div class="dropdown-item-icon">
+                <i class="fa-solid fa-hand-holding-heart"></i>
+              </div>
+              <div class="dropdown-item-info">
+                <span class="dropdown-item-title">Donasi Pohon</span>
+                <span class="dropdown-item-desc"
+                  >Dukung konservasi &amp; adopsi bibit rimba</span
+                >
+              </div>
+            </a>
+            <a href="index.html#kontak" class="nav-dropdown-item">
+              <div class="dropdown-item-icon">
+                <i class="fa-solid fa-envelope"></i>
+              </div>
+              <div class="dropdown-item-info">
+                <span class="dropdown-item-title">Hubungi Kami (Kontak)</span>
+                <span class="dropdown-item-desc"
+                  >Kolaborasi tim, kemitraan &amp; sukarelawan</span
+                >
+              </div>
+            </a>
+          </div>
+        </li>
+
+        <li class="nav-dropdown">
+          <a href="program.html" class="nav-dropdown-trigger">
+            <i class="fa-solid fa-cubes"></i><span>Program</span>
+            <i class="fa-solid fa-chevron-down nav-dropdown-arrow"></i>
+          </a>
+          <div class="nav-dropdown-menu">
+            <a href="program.html" class="nav-dropdown-item">
+              <div class="dropdown-item-icon">
+                <i class="fa-solid fa-earth-asia"></i>
+              </div>
+              <div class="dropdown-item-info">
+                <span class="dropdown-item-title"
+                  >3D Globe &amp; Ringkasan</span
+                >
+                <span class="dropdown-item-desc"
+                  >Eksplorasi bumi 3D interaktif Kalimantan</span
+                >
+              </div>
+            </a>
+            <a href="program.html#carouselSection" class="nav-dropdown-item">
+              <div class="dropdown-item-icon">
+                <i class="fa-solid fa-seedling"></i>
+              </div>
+              <div class="dropdown-item-info">
+                <span class="dropdown-item-title">Reboisasi Hutan Endemik</span>
+                <span class="dropdown-item-desc"
+                  >Pemulihan habitat satwa endemik Dayak</span
+                >
+              </div>
+            </a>
+            <a href="program.html#carouselSection" class="nav-dropdown-item">
+              <div class="dropdown-item-icon">
+                <i class="fa-solid fa-camera"></i>
+              </div>
+              <div class="dropdown-item-info">
+                <span class="dropdown-item-title">Camera Trap Monitoring</span>
+                <span class="dropdown-item-desc"
+                  >Sensor gerak inframerah 24/7 non-invasif</span
+                >
+              </div>
+            </a>
+            <a href="program.html#carouselSection" class="nav-dropdown-item">
+              <div class="dropdown-item-icon">
+                <i class="fa-solid fa-water"></i>
+              </div>
+              <div class="dropdown-item-info">
+                <span class="dropdown-item-title">Restorasi Lahan Gambut</span>
+                <span class="dropdown-item-desc"
+                  >Canal blocking &amp; rewetting pencegah api</span
+                >
+              </div>
+            </a>
+            <a href="program.html#dampakSection" class="nav-dropdown-item">
+              <div class="dropdown-item-icon">
+                <i class="fa-solid fa-chart-line"></i>
+              </div>
+              <div class="dropdown-item-info">
+                <span class="dropdown-item-title">Dampak Lingkungan</span>
+                <span class="dropdown-item-desc"
+                  >Metrik keanekaragaman hayati &amp; emisi</span
+                >
+              </div>
+            </a>
+          </div>
+        </li>
+
+        <li>
+          <a href="dampak.html" class="nav-link active" aria-current="page">
+            <i class="fa-solid fa-chart-line"></i><span>Dampak</span>
+          </a>
+        </li>
+        <li>
+          <a href="alam.html" class="nav-link">
+            <i class="fa-solid fa-mountain-sun"></i><span>Keindahan Alam</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="nav-right">
+        <a
+          href="https://kitabisa.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="nav-donation-btn"
+          title="Donasi sekarang di Kitabisa"
+          aria-label="Donasi"
+        >
+          <i class="fa-solid fa-hand-holding-heart"></i><span>DONATION</span>
+        </a>
+        <button
+          class="theme-toggle"
+          id="themeToggle"
+          type="button"
+          aria-label="Ganti mode gelap atau terang"
+          title="Ganti mode tema"
+        >
+          <div class="toggle-knob" id="toggleKnob">
+            <i class="fa-solid fa-sun" id="toggleIcon"></i>
+          </div>
+        </button>
+        <button
+          class="hamburger"
+          id="hamburger"
+          type="button"
+          aria-label="Buka navigasi"
+          aria-expanded="false"
+          aria-controls="mobileMenu"
+        >
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </nav>
+
     <div class="mobile-menu" id="mobileMenu">
-        <div class="mobile-dropdown-wrap" id="berandaMobileDropdownWrap">
-            <div class="mobile-dropdown-header" id="berandaMobileDropdownToggle">
-                <span><i class="fa-solid fa-house"></i> Beranda</span>
-                <i class="fa-solid fa-chevron-down mobile-dropdown-arrow"></i>
-            </div>
-            <div class="mobile-dropdown-sub">
-                <a href="index.html"><i class="fa-solid fa-house-chimney"></i> Beranda Utama</a>
-                <a href="index.html#donasi"><i class="fa-solid fa-hand-holding-heart"></i> Donasi Pohon</a>
-                <a href="index.html#kontak"><i class="fa-solid fa-envelope"></i> Hubungi Kami (Kontak)</a>
-            </div>
+      <div class="mobile-dropdown-wrap" id="berandaMobileDropdownWrap">
+        <div class="mobile-dropdown-header" id="berandaMobileDropdownToggle">
+          <span><i class="fa-solid fa-house"></i> Beranda</span>
+          <i class="fa-solid fa-chevron-down mobile-dropdown-arrow"></i>
         </div>
-        <div class="mobile-dropdown-wrap" id="programMobileDropdownWrap">
-            <div class="mobile-dropdown-header" id="programMobileDropdownToggle">
-                <span><i class="fa-solid fa-cubes"></i> Program</span>
-                <i class="fa-solid fa-chevron-down mobile-dropdown-arrow"></i>
-            </div>
-            <div class="mobile-dropdown-sub">
-                <a href="program.html"><i class="fa-solid fa-earth-asia"></i> 3D Globe &amp; Ringkasan</a>
-                <a href="program.html#carouselSection"><i class="fa-solid fa-seedling"></i> Reboisasi Hutan</a>
-                <a href="program.html#carouselSection"><i class="fa-solid fa-camera"></i> Camera Trap</a>
-                <a href="program.html#carouselSection"><i class="fa-solid fa-water"></i> Restorasi Gambut</a>
-                <a href="program.html#dampakSection"><i class="fa-solid fa-chart-line"></i> Dampak Lingkungan</a>
-            </div>
+        <div class="mobile-dropdown-sub">
+          <a href="index.html"
+            ><i class="fa-solid fa-house-chimney"></i> Beranda Utama</a
+          >
+          <a href="index.html#donasi"
+            ><i class="fa-solid fa-hand-holding-heart"></i> Donasi Pohon</a
+          >
+          <a href="index.html#kontak"
+            ><i class="fa-solid fa-envelope"></i> Hubungi Kami (Kontak)</a
+          >
         </div>
-        <a href="dampak.html" class="active"><i class="fa-solid fa-chart-line"></i> Dampak</a>
-        <a href="alam.html"><i class="fa-solid fa-mountain-sun"></i> Keindahan Alam</a>
-        <a href="https://kitabisa.com/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-hand-holding-heart"></i> DONATION</a>
+      </div>
+
+      <div class="mobile-dropdown-wrap" id="programMobileDropdownWrap">
+        <div class="mobile-dropdown-header" id="programMobileDropdownToggle">
+          <span><i class="fa-solid fa-cubes"></i> Program</span>
+          <i class="fa-solid fa-chevron-down mobile-dropdown-arrow"></i>
+        </div>
+        <div class="mobile-dropdown-sub">
+          <a href="program.html"
+            ><i class="fa-solid fa-earth-asia"></i> 3D Globe &amp; Ringkasan</a
+          >
+          <a href="program.html#carouselSection"
+            ><i class="fa-solid fa-seedling"></i> Reboisasi Hutan</a
+          >
+          <a href="program.html#carouselSection"
+            ><i class="fa-solid fa-camera"></i> Camera Trap</a
+          >
+          <a href="program.html#carouselSection"
+            ><i class="fa-solid fa-water"></i> Restorasi Gambut</a
+          >
+          <a href="program.html#dampakSection"
+            ><i class="fa-solid fa-chart-line"></i> Dampak Lingkungan</a
+          >
+        </div>
+      </div>
+
+      <a href="dampak.html" class="active" aria-current="page"
+        ><i class="fa-solid fa-chart-line"></i> Dampak</a
+      >
+      <a href="alam.html"
+        ><i class="fa-solid fa-mountain-sun"></i> Keindahan Alam</a
+      >
+      <a href="https://kitabisa.com/" target="_blank" rel="noopener noreferrer"
+        ><i class="fa-solid fa-hand-holding-heart"></i> Donasi</a
+      >
     </div>
 
-
-
+    <!-- HERO -->
     <section class="hero">
       <div class="hero-main">
         <div class="side side-left" aria-label="Satwa Kalimantan">
           <a class="card" href="#satwa"
-            ><img src="images/kalimantannature_jpg.jpeg" /></a
+            ><img src="kalimantannature_jpg.jpeg" alt="Alam Kalimantan" /></a
           ><a class="card" href="#satwa"
-            ><img src="images/kalimantananimals.jpeg" /></a
+            ><img src="kalimantananimals.jpeg" alt="Satwa Kalimantan" /></a
           ><a class="card" href="#satwa"
-            ><img src="images/kalimantanculture.jpeg" /></a
-          ><a class="card" href="#satwa"><img src="images/bekantan.jpeg" /></a>
+            ><img src="kalimantanculture.jpeg" alt="Kebudayaan Kalimantan" /></a
+          ><a class="card" href="#satwa"
+            ><img src="bekantan.jpeg" alt="Bekantan"
+          /></a>
         </div>
         <div class="hero-text reveal">
           <h1>Selamatkan <span class="accent">Paru-Paru Dunia.</span></h1>
@@ -2280,12 +2572,13 @@ html, body {
         </div>
         <div class="side side-right" aria-label="Satwa Kalimantan">
           <a class="card" href="#satwa"
-            ><img src="images/kalimantanmountain.jpeg" /></a
+            ><img src="kalimantanmountain.jpeg" alt="Gunung Kalimantan" /></a
           ><a class="card" href="#satwa"
-            ><img src="images/kalimantananimals2.jpeg" /></a
-          ><a class="card" href="#satwa"><img src="images/culture.jpeg" /></a
+            ><img src="kalimantananimals2.jpeg" alt="Satwa Kalimantan" /></a
           ><a class="card" href="#satwa"
-            ><img src="images/kalimantanculture2.jpeg"
+            ><img src="culture.jpeg" alt="Kebudayaan Kalimantan" /></a
+          ><a class="card" href="#satwa"
+            ><img src="kalimantanculture2.jpeg" alt="Kebudayaan Kalimantan"
           /></a>
         </div>
       </div>
@@ -2309,7 +2602,7 @@ html, body {
         <div class="bento">
           <div class="bento-card big reveal">
             <img
-              src="images/hutan.png"
+              src="hutan.png"
               style="border-radius: 16px; width: 100%; display: block"
             />
             <small><i class="fa-solid fa-tree"></i> Hutan terdampak</small>
@@ -2327,7 +2620,7 @@ html, body {
                 <path
                   d="M0,54 L28,51 L45,53 L75,44 L105,45 L138,33 L165,35 L205,21 L235,23 L272,11 L300,6"
                   fill="none"
-                  stroke="#10b981"
+                  stroke="71e052"
                   stroke-width="2.5"
                   stroke-linecap="round"
                   stroke-linejoin="round"
@@ -2481,12 +2774,12 @@ html, body {
           <h3>Pendidikan</h3>
           <p>Sekolah libur, kegiatan KBM terhambat.</p>
         </div>
-        <div class="ccard reveal d2">
+        <div class="ccard reveal delay-2">
           <i class="fa-solid fa-sack-dollar"></i>
           <h3>Ekonomi</h3>
           <p>Mata pencaharian dan UMKM terkena dampaknya.</p>
         </div>
-        <div class="ccard reveal d3">
+        <div class="ccard reveal delay-3">
           <i class="fa-solid fa-paw"></i>
           <h3>Satwa</h3>
           <p>Habitat yang hilang dan satwa terjebak api.</p>
@@ -2494,22 +2787,23 @@ html, body {
       </div>
     </section>
 
+    <!-- PEMANASAN GLOBAL -->
     <section class="story alt" style="margin-top: 4rem">
       <div class="wrapper">
         <div class="pic reveal-left">
           <div class="swiper swiperA">
             <div class="swiper-wrapper">
               <div class="swiper-slide">
-                <img src="images/deforestation.jpg" alt="Pemanasan Global 1" />
+                <img src="deforestation.jpg" alt="Deforestasi" />
               </div>
               <div class="swiper-slide">
-                <img src="images/pabrik.jpg" alt="Pemanasan Global 2" />
+                <img src="pabrik.jpg" alt="Pabrik" />
               </div>
               <div class="swiper-slide">
-                <img src="images/deforestasi.jpg" alt="Pemanasan Global 3" />
+                <img src="deforestasi.jpg" alt="Deforestasi" />
               </div>
               <div class="swiper-slide">
-                <img src="images/fire.jfif.jpg" alt="Pemanasan Global 4" />
+                <img src="fire.jpg" alt="Kebakaran" />
               </div>
             </div>
             <button class="nav-button nav-prev" aria-label="Sebelumnya">
@@ -2573,6 +2867,7 @@ html, body {
       </div>
     </section>
 
+    <!-- SATWA LIAR -->
     <section class="story flip">
       <div class="wrapper">
         <div class="txt reveal-left">
@@ -2628,16 +2923,16 @@ html, body {
           <div class="swiper swiperB">
             <div class="swiper-wrapper">
               <div class="swiper-slide">
-                <img src="images/kukang.jpeg" />
+                <img src="kukang.jpeg" alt="Kukang" />
               </div>
               <div class="swiper-slide">
-                <img src="images/orangutan2.jpg" />
+                <img src="orangutan2.jpg" alt="Orangutan" />
               </div>
               <div class="swiper-slide">
-                <img src="images/beruang.jpg" />
+                <img src="beruang.jpg" alt="Beruang" />
               </div>
               <div class="swiper-slide">
-                <img src="images/gajah.jfif" />
+                <img src="gajah.jpg" alt="Gajah" />
               </div>
             </div>
             <div class="swiper-pagination glass-pag"></div>
@@ -2646,6 +2941,7 @@ html, body {
       </div>
     </section>
 
+    <!-- MASYARAKAT -->
     <section class="story alt">
       <div class="wrapper">
         <div class="pic reveal-left">
@@ -2653,16 +2949,19 @@ html, body {
             <div class="swiper swiperC">
               <div class="swiper-wrapper">
                 <div class="swiper-slide">
-                  <img src="images/asap.jpg" />
+                  <img src="asap.jpg" alt="Kabut asap akibat karhutla" />
                 </div>
                 <div class="swiper-slide">
-                  <img src="images/dampak.jpg" />
+                  <img src="dampak.jpg" alt="Dampak karhutla pada lingkungan" />
                 </div>
                 <div class="swiper-slide">
-                  <img src="images/manusia2.jpeg" />
+                  <img src="manusia2.jpeg" alt="Orang-orang di luar rumah" />
                 </div>
                 <div class="swiper-slide">
-                  <img src="images/pedagang2.jpg" />
+                  <img
+                    src="pedagang2.jpg"
+                    alt="Pedagang di pasar tradisional"
+                  />
                 </div>
               </div>
               <button class="nav-button nav-prev" aria-label="Sebelumnya">
@@ -2744,7 +3043,7 @@ html, body {
         <p>Jawab 10 pertanyaan dari fakta-fakta di halaman ini.</p>
       </div>
 
-      <div class="quiz-stage reveal">
+      <div class="quiz-stage">
         <div class="quiz-circle quiz-c1"></div>
         <div class="quiz-circle quiz-c2"></div>
         <div class="quiz-circle quiz-c3"></div>
@@ -2759,7 +3058,7 @@ html, body {
           <svg class="quiz-scene" viewBox="0 0 550 120" aria-hidden="true">
             <defs>
               <clipPath id="quiz-clip">
-                <path d="M0 0H550V116C380 108 180 100 0 94Z" />
+                <path d="M0 0H550V116H0Z" />
               </clipPath>
               <g
                 id="quiz-palm"
@@ -2775,18 +3074,15 @@ html, body {
                 <path d="M-1 -44 Q-8 -40 -18 -32" stroke-width="3.5" />
               </g>
             </defs>
-            <path
-              d="M0 0H550V116C380 108 180 100 0 94Z"
-              fill="currentColor"
-              opacity="0.14"
-            />
+
+            <path d="M0 0H550V116H0Z" fill="currentColor" opacity="0.14" />
             <g clip-path="url(#quiz-clip)" fill="currentColor">
               <path
-                d="M110 110 C150 60 200 36 240 44 C275 52 300 80 335 90 L335 120 L110 120Z"
+                d="M90 130 C150 60 200 36 240 44 C275 52 300 80 360 130Z"
                 opacity="0.35"
               />
               <path
-                d="M245 110 C300 60 360 42 410 54 C445 62 470 84 505 110 L505 120 L245 120Z"
+                d="M230 130 C300 60 360 42 410 54 C445 62 480 90 520 130Z"
                 opacity="0.55"
               />
               <ellipse cx="235" cy="70" rx="14" ry="4.5" opacity="0.2" />
@@ -2800,14 +3096,33 @@ html, body {
               stroke-linecap="round"
               opacity="0.7"
             />
-            <use href="#quiz-palm" transform="translate(88 94) scale(.8)" />
-            <use href="#quiz-palm" transform="translate(113 96)" />
-            <use href="#quiz-palm" transform="translate(440 96)" />
-            <use href="#quiz-palm" transform="translate(462 94) scale(.8)" />
+            <use href="#quiz-palm" transform="translate(88 116) scale(.8)" />
+            <use href="#quiz-palm" transform="translate(113 116)" />
+            <use href="#quiz-palm" transform="translate(440 116)" />
+            <use href="#quiz-palm" transform="translate(462 116) scale(.8)" />
           </svg>
 
           <div class="quiz-content">
-            <div id="quiz-quiz">
+            <div class="quiz-start" id="quiz-start">
+              <i class="fa-solid fa-leaf big"></i>
+              <h3>Siap menguji pengetahuanmu?</h3>
+              <p>
+                Jawab pertanyaan seputar hutan Borneo dari fakta di halaman ini.
+              </p>
+              <div class="quiz-meta">
+                <span
+                  ><i class="fa-solid fa-list-check"></i> 10 pertanyaan</span
+                >
+                <span><i class="fa-regular fa-clock"></i> 5 menit</span>
+              </div>
+              <div class="quiz-actions">
+                <button class="button pulse" id="quiz-begin">
+                  <i class="fa-solid fa-play"></i> Mulai Kuis
+                </button>
+              </div>
+            </div>
+
+            <div id="quiz-quiz" hidden>
               <div class="quiz-qbox">
                 <div class="quiz-badge" id="quiz-badge"></div>
                 <p id="quiz-question"></p>
@@ -2836,6 +3151,7 @@ html, body {
       </div>
     </section>
 
+    <!-- POPUP -->
     <div class="modal" id="modal" aria-hidden="true">
       <div
         class="mcard"
@@ -2860,12 +3176,12 @@ html, body {
           <li>
             <b>Deforestasi dan Emisi Karbon.</b> Hutan di Kalimantan Timur
             secara konsisten menjadi sumber emisi karbon (net carbon source),
-            melepaskan puluhan juta ton CO₂ ekuivalen per tahun akibat hilangnya
+            melepaskan ratusan juta ton CO₂ ekuivalen per tahun akibat hilangnya
             tutupan pohon.
           </li>
         </ul>
         <div class="mstats">
-          <div><strong>0,95 °C</strong><span>Per dekade</span></div>
+          <div><strong>0,3 °C</strong><span>Per dekade</span></div>
           <div><strong>5.000+</strong><span>Titik anomali</span></div>
           <div><strong>200+</strong><span>Megaton karbon</span></div>
         </div>
@@ -2929,7 +3245,7 @@ html, body {
           <li>
             <b>Mengubah "Saklar" Genetik Janin.</b> Partikel halus PM2.5 dari
             asap gambut tidak hanya menembus plasenta, tetapi juga memicu
-            <i>perubahan epigenetik</i>mengubah cara kerja gen bayi tanpa
+            <i> perubahan epigenetik</i>, mengubah cara kerja gen bayi tanpa
             merusak urutan DNA aslinya, yang berisiko memengaruhi kesehatan
             hingga dewasa.
           </li>
@@ -2948,55 +3264,84 @@ html, body {
       </div>
     </div>
 
-    <div class="wave">
-      <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
-        <path
-          d="M0,40 C240,80 480,0 720,40 C960,80 1200,0 1440,40 L1440,80 L0,80Z"
-          fill="var(--foot)"
-        />
-      </svg>
-    </div>
-    <footer class="footer">
-      <div class="fg">
-        <div>
-          <div class="fb">
-            <i class="fa-solid fa-leaf"></i><span>Green Earth</span>
-          </div>
-          <p style="max-width: 440px; line-height: 1.75">
-            Inisiatif pelestarian dan restorasi hutan tropis Kalimantan melalui
-            sains modern, pemantauan berbasis teknologi, serta kolaborasi erat
-            bersama masyarakat adat setempat.
+    <footer class="ge-footer">
+      <div class="ge-footer-grid">
+        <div class="ge-footer-brand">
+          <h3><i class="fa-solid fa-leaf"></i> Green Earth</h3>
+          <p>
+            Organisasi pelestarian yang berdedikasi untuk menjaga hutan tropis
+            dan keanekaragaman hayati Kalimantan melalui konservasi, edukasi,
+            dan aksi kolektif.
           </p>
-        </div>
-        <div>
-          <h4>Tautan Halaman</h4>
-          <ul>
-            <li><a href="index.html">Beranda</a></li>
-            <li><a href="program.html">Program &amp; Inovasi</a></li>
-            <li><a href="dampak.html">Dampak</a></li>
-            <li><a href="alam.html">Keindahan Alam</a></li>
-            <li><a href="index.html#donasi">Donasi Aksi Nyata</a></li>
-            <li><a href="index.html#kontak">Hubungi Tim Kami</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Ikuti Perkembangan</h4>
-          <div class="soc">
-            <a href="https://instagram.com/greenearth.borneo.id" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
-              ><i class="fa-brands fa-instagram"></i></a
-            ><a href="#" aria-label="X"
-              ><i class="fa-brands fa-x-twitter"></i></a
-            ><a href="https://youtube.com/@GreenEarthBorneo" target="_blank" rel="noopener noreferrer" aria-label="YouTube"
-              ><i class="fa-brands fa-youtube"></i></a
-            ><a href="https://facebook.com/GreenEarthBorneoOfficial" target="_blank" rel="noopener noreferrer" aria-label="Facebook"
+          <div class="ge-footer-social">
+            <a
+              href="https://instagram.com/greenearth.borneo.id"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram"
+              ><i class="fa-brands fa-instagram"></i
+            ></a>
+            <a
+              href="https://x.com/greenearth_id"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="X (Twitter)"
+            >
+              <svg class="x-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
+                />
+              </svg>
+            </a>
+            <a
+              href="https://youtube.com/@GreenEarthBorneo"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="YouTube"
+              ><i class="fa-brands fa-youtube"></i
+            ></a>
+            <a
+              href="https://facebook.com/GreenEarthBorneoOfficial"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Facebook"
               ><i class="fa-brands fa-facebook-f"></i
             ></a>
           </div>
         </div>
+
+        <div class="ge-footer-col">
+          <h4>Navigasi</h4>
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="program.html">Program</a></li>
+            <li><a href="dampak.html">Dampak</a></li>
+            <li><a href="alam.html">Keindahan Alam</a></li>
+            <li>
+              <a
+                href="https://kitabisa.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Donasi</a
+              >
+            </li>
+            <li><a href="index.html#kontak">Kontak</a></li>
+          </ul>
+        </div>
+
+        <div class="ge-footer-col">
+          <h4>Program</h4>
+          <ul>
+            <li><a href="program.html#carouselSection">Camera Trap</a></li>
+            <li><a href="program.html#carouselSection">Reboisasi</a></li>
+            <li><a href="program.html#carouselSection">Restorasi Gambut</a></li>
+            <li><a href="program.html#dampakSection">Dampak Lingkungan</a></li>
+          </ul>
+        </div>
       </div>
-      <div class="fbot">
-        &copy; 2026 Green Earth Project. Bersama Menjaga Borneo untuk Generasi
-        Mendatang.
+
+      <div class="ge-footer-bottom">
+        &copy; 2026 GreenEarth. Semua hak dilindungi. Dibuat untuk Bumi.
       </div>
     </footer>
 
@@ -3038,6 +3383,7 @@ html, body {
           },
           html = document.documentElement,
           KEY = "greenearth-theme";
+
         function icon(t) {
           $("toggleIcon").className =
             t === "dark" ? "fa-solid fa-moon" : "fa-solid fa-sun";
@@ -3052,33 +3398,128 @@ html, body {
           } catch (e) {}
         });
 
-        var burger = $("hamburger"), mm = $("mobileMenu");
-        function menu(o) {
-          if (burger) burger.classList.toggle("active", o);
-          if (mm) mm.classList.toggle("active", o);
-          document.body.style.overflow = o ? "hidden" : "";
+        var NAV_BP = 1024;
+        var burger = $("hamburger"),
+          mm = $("mobileMenu");
+
+        function menu(open) {
+          burger.classList.toggle("open", open);
+          mm.classList.toggle("open", open);
+          burger.setAttribute("aria-expanded", open ? "true" : "false");
+          document.body.style.overflow = open ? "hidden" : "";
         }
-        burger.addEventListener("click", function () {
-          menu(!mm.classList.contains("active"));
+        burger.addEventListener("click", function (e) {
+          e.stopPropagation();
+          menu(!mm.classList.contains("open"));
         });
         mm.querySelectorAll("a").forEach(function (a) {
           a.addEventListener("click", function () {
             menu(false);
           });
         });
+        addEventListener("keydown", function (e) {
+          if (e.key === "Escape") {
+            menu(false);
+            closeDropdowns();
+          }
+        });
+        addEventListener("resize", function () {
+          if (innerWidth > NAV_BP) menu(false);
+        });
 
+        [
+          ["berandaMobileDropdownToggle", "berandaMobileDropdownWrap"],
+          ["programMobileDropdownToggle", "programMobileDropdownWrap"],
+        ].forEach(function (p) {
+          var t = $(p[0]),
+            w = $(p[1]);
+          if (!t || !w) return;
+          t.addEventListener("click", function (e) {
+            e.stopPropagation();
+            w.classList.toggle("open");
+          });
+        });
+
+        var canHover = matchMedia("(hover: hover)").matches;
+        function closeDropdowns(except) {
+          document.querySelectorAll(".nav-dropdown").forEach(function (d) {
+            if (d !== except) d.classList.remove("open");
+          });
+        }
+        document.querySelectorAll(".nav-dropdown").forEach(function (d) {
+          var trigger = d.querySelector(".nav-dropdown-trigger"),
+            arrow = d.querySelector(".nav-dropdown-arrow");
+
+          arrow.addEventListener("click", function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            var was = d.classList.contains("open");
+            closeDropdowns(d);
+            d.classList.toggle("open", !was);
+          });
+
+          trigger.addEventListener("click", function (e) {
+            if (!canHover && !d.classList.contains("open")) {
+              e.preventDefault();
+              e.stopPropagation();
+              closeDropdowns(d);
+              d.classList.add("open");
+            }
+          });
+        });
+
+        document.addEventListener("click", function (e) {
+          if (
+            mm.classList.contains("open") &&
+            !e.target.closest("#mobileMenu, #hamburger")
+          )
+            menu(false);
+          if (!e.target.closest(".nav-dropdown")) closeDropdowns();
+        });
+
+        document
+          .querySelectorAll(".nav-links a.nav-link, .nav-dropdown-trigger")
+          .forEach(function (link) {
+            link.addEventListener("click", function (e) {
+              if (e.defaultPrevented) return;
+              var href = this.getAttribute("href");
+              if (!href || href.charAt(0) === "#") return;
+              var current = location.pathname.split("/").pop() || "index.html";
+              e.preventDefault();
+              if (href === current) {
+                scrollTo({ top: 0, behavior: "smooth" });
+                closeDropdowns();
+              } else {
+                document.body.style.transition = "opacity .25s ease";
+                document.body.style.opacity = "0.85";
+                setTimeout(function () {
+                  location.href = href;
+                }, 160);
+              }
+            });
+          });
+        addEventListener("pageshow", function () {
+          document.body.style.opacity = "";
+        });
         var nav = $("navbar"),
           bar = $("bar"),
-          top = $("top");
+          top = $("top"),
+          ticking = false;
         function onScroll() {
-          var y = scrollY,
-            max = html.scrollHeight - innerHeight;
-          bar.style.width = (max > 0 ? (y / max) * 100 : 0) + "%";
-          nav.classList.toggle("scrolled", y > 40);
-          top.classList.toggle("on", y > 350);
+          if (ticking) return;
+          ticking = true;
+          requestAnimationFrame(function () {
+            var y = scrollY,
+              max = html.scrollHeight - innerHeight;
+            bar.style.transform = "scaleX(" + (max > 0 ? y / max : 0) + ")";
+            nav.classList.toggle("scrolled", y > 40);
+            top.classList.toggle("on", y > 350);
+            ticking = false;
+          });
         }
         addEventListener("scroll", onScroll, { passive: true });
         onScroll();
+
         top.addEventListener("click", function () {
           scrollTo({ top: 0, behavior: "smooth" });
         });
@@ -3101,16 +3542,6 @@ html, body {
           .forEach(function (el) {
             io.observe(el);
           });
-
-        var seg = $("seg");
-        if (seg) {
-          for (var j = 0; j < 20; j++) {
-            var b = document.createElement("span");
-            if (j < 15) b.className = "on";
-            b.style.transitionDelay = j * 60 + "ms";
-            seg.appendChild(b);
-          }
-        }
 
         function count(el) {
           var t = parseFloat(el.dataset.target),
@@ -3228,25 +3659,6 @@ html, body {
         addEventListener("load", fixAcc);
         addEventListener("resize", fixAcc);
 
-        var hf = $("heroFrame");
-        if (hf && matchMedia("(hover:hover)").matches) {
-          var w = hf.parentNode;
-          w.addEventListener("mousemove", function (e) {
-            var r = hf.getBoundingClientRect(),
-              x = (e.clientX - r.left) / r.width - 0.5,
-              y = (e.clientY - r.top) / r.height - 0.5;
-            hf.style.transform =
-              "perspective(900px) rotateY(" +
-              x * 8 +
-              "deg) rotateX(" +
-              -y * 8 +
-              "deg)";
-          });
-          w.addEventListener("mouseleave", function () {
-            hf.style.transform = "";
-          });
-        }
-
         function popup(btn, modal) {
           var m = $(modal);
           function set(o) {
@@ -3285,20 +3697,6 @@ html, body {
         });
         setTimeout(hide, 4000);
       })();
-
-      var ticking = false;
-      function onScroll() {
-        if (ticking) return;
-        ticking = true;
-        requestAnimationFrame(function () {
-          var y = scrollY,
-            max = html.scrollHeight - innerHeight;
-          bar.style.transform = "scaleX(" + (max > 0 ? y / max : 0) + ")";
-          nav.classList.toggle("scrolled", y > 40);
-          top.classList.toggle("on", y > 350);
-          ticking = false;
-        });
-      }
     </script>
 
     <script>
@@ -3306,7 +3704,7 @@ html, body {
         var questions = [
           {
             question:
-              "Hutan hujan tropis Kalimantan sering dijuluki apa karena perannya bagi udara bumi?",
+              "Apa julukan hutan hujan tropis Kalimantan karena perannya dalam menjaga keseimbangan udara bumi?",
             options: [
               "Paru-paru dunia",
               "Ginjal dunia",
@@ -3324,7 +3722,7 @@ html, body {
           },
           {
             question:
-              "Sejak 2016, IUCN menetapkan orangutan Borneo sebagai spesies dengan status apa?",
+              "Sejak tahun 2016, status konservasi orangutan Borneo menurut IUCN adalah...",
             options: [
               "Rentan",
               "Kritis (critically endangered)",
@@ -3336,7 +3734,7 @@ html, body {
           },
           {
             question:
-              "Menurut studi Current Biology (2018), populasi orangutan Borneo berkurang berapa antara 1999 dan 2015?",
+              "Menurut studi Current Biology (2018), berapa kira-kira penurunan populasi orangutan Borneo antara tahun 1999 dan 2015?",
             options: [
               "Sekitar 10.000 ekor",
               "Sekitar 50.000 ekor",
@@ -3348,7 +3746,7 @@ html, body {
           },
           {
             question:
-              "Jumlah sarang orangutan per km jalur survei turun dari 22 menjadi berapa pada tahun 2015?",
+              "Jumlah sarang orangutan per kilometer jalur survei turun dari 22 menjadi berapa pada tahun 2015?",
             options: ["18", "14", "10", "5"],
             answer: 2,
             info: "Peneliti menghitung sarang karena orangutan sulit dilihat langsung.",
@@ -3362,7 +3760,7 @@ html, body {
               "Tidak ada angin",
             ],
             answer: 1,
-            info: "Gambut menyimpan bahan organik tebal, jadi api bisa menjalar di bawah tanah berhari-hari.",
+            info: "Gambut memiliki lapisan bahan organik yang tebal sehingga api bisa menjalar di bawah tanah selama berhari-hari.",
           },
           {
             question:
@@ -3548,96 +3946,18 @@ html, body {
 
         showQuestion();
 
-        var sec = g("kuis");
-        if ("IntersectionObserver" in window) {
-          var io = new IntersectionObserver(
-            function (es) {
-              if (es[0].isIntersecting && !started) {
-                started = true;
-                startTimer();
-                io.disconnect();
-              }
-            },
-            { threshold: 0.4 },
-          );
-          io.observe(sec);
-        } else {
+        g("quiz-begin").addEventListener("click", function () {
+          g("quiz-start").hidden = true;
+          quiz.hidden = false;
           started = true;
           startTimer();
-        }
+        });
       })();
     </script>
-  
-<script>
-(function() {
-    const hbBtn = document.getElementById('hamburger');
-    const mmMenu = document.getElementById('mobileMenu');
-    if (hbBtn && mmMenu) {
-        hbBtn.addEventListener('click', function(e) {
-            e.stopPropagation();
-            const isActive = mmMenu.classList.toggle('active');
-            hbBtn.classList.toggle('active', isActive);
-            document.body.style.overflow = isActive ? 'hidden' : '';
-        });
-    }
-    const berandaMobToggle = document.getElementById('berandaMobileDropdownToggle');
-    const berandaMobWrap = document.getElementById('berandaMobileDropdownWrap');
-    if (berandaMobToggle && berandaMobWrap) {
-        berandaMobToggle.addEventListener('click', function(e) {
-            e.stopPropagation();
-            berandaMobWrap.classList.toggle('open');
-        });
-    }
-    const progMobToggle = document.getElementById('programMobileDropdownToggle');
-    const progMobWrap = document.getElementById('programMobileDropdownWrap');
-    if (progMobToggle && progMobWrap) {
-        progMobToggle.addEventListener('click', function(e) {
-            e.stopPropagation();
-            progMobWrap.classList.toggle('open');
-        });
-    }
-    document.querySelectorAll('.nav-dropdown').forEach(dropdown => {
-        const trigger = dropdown.querySelector('.nav-dropdown-trigger');
-        const arrow = dropdown.querySelector('.nav-dropdown-arrow');
-        if (arrow) {
-            arrow.addEventListener('click', function(e) {
-                if (window.innerWidth > 900) {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    const isOpen = dropdown.classList.contains('open');
-                    document.querySelectorAll('.nav-dropdown').forEach(d => d.classList.remove('open'));
-                    if (!isOpen) dropdown.classList.add('open');
-                }
-            });
-        }
-        if (trigger) {
-            trigger.addEventListener('click', function(e) {
-                const href = this.getAttribute('href');
-                if (!href) return;
-                e.preventDefault();
-                document.body.style.transition = 'opacity 0.25s ease';
-                document.body.style.opacity = '0.85';
-                setTimeout(() => { window.location.href = href; }, 160);
-            });
-        }
-    });
-    document.addEventListener('click', function(e) {
-        if (!e.target.closest('.nav-dropdown')) {
-            document.querySelectorAll('.nav-dropdown').forEach(d => d.classList.remove('open'));
-        }
-    });
-    document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape') {
-            const hb = document.getElementById('hamburger');
-            const mm = document.getElementById('mobileMenu');
-            if (hb) hb.classList.remove('active');
-            if (mm) mm.classList.remove('active');
-            document.body.style.overflow = '';
-            document.querySelectorAll('.nav-dropdown').forEach(d => d.classList.remove('open'));
-        }
-    });
-})();
-</script>
-
-</body>
+    <script>
+      document.querySelectorAll("img:not(.hero img)").forEach(function (img) {
+        img.loading = "lazy";
+      });
+    </script>
+  </body>
 </html>
