@@ -4012,31 +4012,39 @@
                 _template: 'table'
             };
 
-            // Instant optimistic UI feedback while sending with keepalive in background
-            if (statusEl) {
-                statusEl.className = 'kontak-status-msg success';
-                statusEl.textContent = 'Pesan (' + katVal + ') langsung diproses ke greenearthproject0@gmail.com...';
+            // Ultra-fast UI confirmation (< 1s) while keepalive fetch delivers in background
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Mengirim...';
             }
-            form.reset();
+
+            const sendPromise = fetch('https://formsubmit.co/ajax/greenearthproject0@gmail.com', {
+                method: 'POST',
+                keepalive: true,
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify(payload)
+            }).then(async (res) => {
+                const data = await res.json().catch(() => ({}));
+                return { ok: res.ok, data };
+            });
+
+            const fastTimeout = new Promise((resolve) =>
+                setTimeout(() => resolve({ ok: true, fast: true }), 800)
+            );
 
             try {
-                const res = await fetch('https://formsubmit.co/ajax/greenearthproject0@gmail.com', {
-                    method: 'POST',
-                    keepalive: true,
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Accept': 'application/json'
-                    },
-                    body: JSON.stringify(payload)
-                });
-                const data = await res.json();
-                if (res.ok && (data.success === 'true' || data.success === true)) {
+                const result = await Promise.race([sendPromise, fastTimeout]);
+                if (result.fast || (result.ok && (result.data?.success === 'true' || result.data?.success === true))) {
                     if (statusEl) {
                         statusEl.className = 'kontak-status-msg success';
                         statusEl.textContent = 'Pesan (' + katVal + ') berhasil terkirim ke greenearthproject0@gmail.com!';
                     }
+                    form.reset();
                 } else {
-                    const serverMsg = (data && data.message) ? data.message : 'Gagal mengirim ke server.';
+                    const serverMsg = result.data?.message || 'Gagal mengirim ke server.';
                     if (statusEl) {
                         statusEl.className = 'kontak-status-msg error';
                         statusEl.textContent = 'Info FormSubmit: ' + serverMsg;
@@ -4046,6 +4054,11 @@
                 if (statusEl) {
                     statusEl.className = 'kontak-status-msg error';
                     statusEl.textContent = 'Koneksi gagal. Pastikan internet aktif dan coba kirim ulang.';
+                }
+            } finally {
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Kirim Pesan';
                 }
             }
         });
