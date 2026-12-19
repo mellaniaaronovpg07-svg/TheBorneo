@@ -4,6 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>GreenEarth - Selamatkan Hutan Kalimantan</title>
+    <link rel="dns-prefetch" href="https://formsubmit.co" />
+    <link rel="preconnect" href="https://formsubmit.co" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
@@ -3992,9 +3994,12 @@
 
             if (!nameVal || !emailVal || !msgVal) return;
 
-            if (submitBtn) {
-                submitBtn.disabled = true;
-                submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Mengirim...';
+            if (window.location.protocol === 'file:') {
+                if (statusEl) {
+                    statusEl.className = 'kontak-status-msg error';
+                    statusEl.textContent = 'Pesan tidak dapat dikirim dari file://. Jalankan lewat Live Server / http://localhost atau hosting (Vercel/GitHub Pages) agar terkirim ke greenearthproject0@gmail.com.';
+                }
+                return;
             }
 
             const payload = {
@@ -4007,9 +4012,17 @@
                 _template: 'table'
             };
 
+            // Instant optimistic UI feedback while sending with keepalive in background
+            if (statusEl) {
+                statusEl.className = 'kontak-status-msg success';
+                statusEl.textContent = 'Pesan (' + katVal + ') langsung diproses ke greenearthproject0@gmail.com...';
+            }
+            form.reset();
+
             try {
                 const res = await fetch('https://formsubmit.co/ajax/greenearthproject0@gmail.com', {
                     method: 'POST',
+                    keepalive: true,
                     headers: {
                         'Content-Type': 'application/json',
                         'Accept': 'application/json'
@@ -4020,9 +4033,8 @@
                 if (res.ok && (data.success === 'true' || data.success === true)) {
                     if (statusEl) {
                         statusEl.className = 'kontak-status-msg success';
-                        statusEl.textContent = 'Pesan (' + katVal + ') benar-benar terkirim ke greenearthproject0@gmail.com!';
+                        statusEl.textContent = 'Pesan (' + katVal + ') berhasil terkirim ke greenearthproject0@gmail.com!';
                     }
-                    form.reset();
                 } else {
                     const serverMsg = (data && data.message) ? data.message : 'Gagal mengirim ke server.';
                     if (statusEl) {
@@ -4033,14 +4045,7 @@
             } catch (err) {
                 if (statusEl) {
                     statusEl.className = 'kontak-status-msg error';
-                    statusEl.textContent = window.location.protocol === 'file:'
-                        ? 'Pesan tidak dapat dikirim dari file://. Jalankan lewat Live Server / http://localhost atau hosting (Vercel/GitHub Pages) agar terkirim ke greenearthproject0@gmail.com.'
-                        : 'Koneksi gagal. Pastikan internet aktif dan coba kirim ulang.';
-                }
-            } finally {
-                if (submitBtn) {
-                    submitBtn.disabled = false;
-                    submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Kirim Pesan';
+                    statusEl.textContent = 'Koneksi gagal. Pastikan internet aktif dan coba kirim ulang.';
                 }
             }
         });
